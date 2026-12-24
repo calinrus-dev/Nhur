@@ -4,6 +4,20 @@
 
 Cada etapa termina con un resultado verificable.
 
+## Una red para cualquier comunidad
+
+Decidido el 24 de diciembre de 2026. Nhur es una red social de código abierto para comunidades de cualquier tema, y el rol es uno de sus usos. [La decisión](decisions/0004-any-community.md) explica por qué y [Producto](PRODUCT.md#para-quién), para quién. La base ya sirve: hay siete tipos de comunidad con su punto de partida y las Máscaras y los dados son opciones de cada Canal. Lo que queda es que se note al llegar.
+
+Pendiente, en este orden:
+
+1. Invitar a un Entorno con un enlace. Sin eso, a una comunidad que ya existe le cuesta mudarse. Aceptación: una persona sin cuenta abre el enlace, ve a qué la invitan, se registra y acaba dentro.
+2. La primera impresión. En la pantalla de entrada, en el asistente, en los intereses de la bienvenida y en los Entornos de la demostración el rol va delante o pesa más que el resto. Aceptación: ningún tema ocupa más de uno de los tres primeros sitios, y la demostración trae al menos una comunidad de estudio, una de música y una de juegos con contenido.
+3. Recorrer la app entera como una comunidad de estudio, sin rol, y apuntar cada sitio donde aparezca una palabra o un control que no venga a cuento.
+4. Contador de seguidores y una clasificación de miembros que cada Entorno pueda apagar.
+5. Stickers propios de un Entorno.
+
+La voz entre personas sigue después, porque necesita un servidor de medios. [Comunicación](#3-comunicación-y-archivos-compartidos).
+
 ## Plan de evolución acordado el 29 de noviembre de 2026
 
 El recorrido prioritario es recibir un enlace, entender dónde lleva, acceder con la identidad y permisos adecuados, conversar y crear. Los cambios visuales se prueban en esos recorridos. Una función compartida entra en beta cuando dos cuentas pueden completar la acción y una tercera sin permiso no puede leerla, encontrarla ni recibir una previsualización.
@@ -67,7 +81,7 @@ El chat integra texto, citas, burbujas, emojis, stickers, imagen/archivo y graba
 
 Aceptación: revisar escritorio y móvil con controles útiles visibles; comprobar navegar → unirse → conversar → crear → guardar/reabrir → publicar. Registrar resultados en [QA](UI_QA.md). Exportar Android/iOS no equivale a probar el dispositivo.
 
-La siguiente prueba de beta se centra en un recorrido completo con comunidades de anime, rol y aficiones de nicho. La persona recién llegada encuentra un Entorno, entiende sus reglas, se une y envía un primer mensaje. Quien vuelve debe poder retomar el hilo y encontrar una Entrada anterior. Los criterios de salida incluyen probar el recorrido en móvil y escritorio con el servicio alojado y comprobar que las acciones de moderación y los cambios de pertenencia se reflejan en ambas cuentas.
+La siguiente prueba de beta se centra en un recorrido completo con comunidades de temas distintos, por ejemplo una de estudio, una de anime y una de rol. La persona recién llegada encuentra un Entorno, entiende sus reglas, se une y envía un primer mensaje. Quien vuelve debe poder retomar el hilo y encontrar una Entrada anterior. Los criterios de salida incluyen probar el recorrido en móvil y escritorio con el servicio alojado y comprobar que las acciones de moderación y los cambios de pertenencia se reflejan en ambas cuentas.
 
 El editor pasó las pruebas web de altura reducida, zoom, regreso a la posición de edición y publicación. En Android físico se probaron el teclado, la reapertura del borrador y la publicación en la demo al 160 %. Quedan la galería y repetir el recorrido con dos cuentas en un proyecto alojado. [QA del editor](UI_QA.md#editor-móvil-del-29-de-noviembre-de-2026).
 

@@ -8,6 +8,8 @@ In December 2025 Amino shut down. We had no decent way to take out what we had w
 
 Amino had serious problems too. Moderation could be arbitrary, some corners were very badly run, and very young people had little protection. I don't want to rebuild that. I want a community to have its own home again, and this time to be able to leave with its things if the home fails. The one who fails could be me, which is why the code is open.
 
+I came from roleplay, but Nhur is for any community. Roleplay has its own tools, and someone who wants a place to study, talk about music or show their drawings has to be able to build it without feeling they walked into somebody else's app.
+
 Below is what Nhur promises, where to check it, and what is not true yet. Reviewed on 24 December 2026. If the code contradicts this page, that is a bug and you can report it as one. "Today" means it is in the repository: the newest server rules have automated tests and have run on a hosted service with test accounts, but not yet with real people.
 
 ## Your community is yours
