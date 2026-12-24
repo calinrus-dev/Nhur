@@ -30,7 +30,7 @@ export function MemberName({ name, look = "plain", live = false, style, ...text 
   if (!worn) return <T {...base} style={style}>{name}</T>;
   const { stops, light } = worn;
   if (stops.length === 1) {
-    const halo = theme.light === "reduced" ? null : { textShadowColor: withAlpha(light, theme.scheme === "dark" ? 0.85 : 0.35), textShadowRadius: 9, textShadowOffset: { width: 0, height: 0 } };
+    const halo = !theme.effects.glow ? null : { textShadowColor: withAlpha(light, theme.scheme === "dark" ? 0.85 : 0.35), textShadowRadius: 9, textShadowOffset: { width: 0, height: 0 } };
     return <T {...base} color={stops[0]} style={[halo, style]}>{name}</T>;
   }
   return <T {...base} stops={stops} live={live} glow={live ? light : undefined} style={style}>{name}</T>;

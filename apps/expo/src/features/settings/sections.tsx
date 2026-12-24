@@ -15,7 +15,8 @@ import { changeLanguage, languages, useLanguage, useText, type Language } from "
 import { changeDevicePrefs, useDevicePrefs } from "@/hooks/use-device-prefs";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Avatar, Button, Card, Chip, confirm, Empty, Notice, routes, Row, Segmented, Slider, Switch, T, toast } from "@/ui";
-import { Density, Light } from "./look";
+import { EffectsCard } from "./effects";
+import { Density } from "./look";
 
 function usePrivacy() {
   const { update } = useSocialActions(), privacy = useSocialSelector(ownPrivacy);
@@ -52,7 +53,7 @@ export function Accessibility() {
       <Card style={{ padding: 8 }}>
         <Toggle title={t.contrast} subtitle={t.contrastLine} value={contrast} onChange={(next) => changeDevicePrefs(() => ({ contrast: next }))} />
       </Card>
-      <Light />
+      <EffectsCard />
       <Density />
       <Card>
         <T variant="subheading">{t.device}</T>

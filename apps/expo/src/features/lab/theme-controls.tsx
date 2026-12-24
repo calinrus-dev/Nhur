@@ -5,8 +5,8 @@ import {
   type BackdropKind, type BubbleFill, type BubbleShape, type CornerStyle, type GlassLevel, type ThemeFont, type ThemeSpec,
 } from "@nhur/domain";
 import { resolveGlowTheme } from "@nhur/ui";
-import { useSocialActions, useSocialSelector } from "@/features/social/social-context";
-import { BackdropPreview, Card, Chip, ColorPicker, Divider, Glass, GlowEdge, Picture, Press, Section, Segmented, Slider, T, ThemeProvider, toast, useTheme } from "@/ui";
+import { BackdropPreview, Card, Chip, ColorPicker, Divider, Glass, GlowEdge, Picture, Press, Section, Segmented, Slider, T, ThemeProvider, useTheme } from "@/ui";
+import { EffectsCard } from "@/features/settings/effects";
 import type { SampleTheme } from "./sample-themes";
 
 type Spec = Required<ThemeSpec>;
@@ -19,7 +19,6 @@ const fontNames: Record<ThemeFont, string> = { outfit: "Outfit", grotesk: "Grote
 const bubbleNames: Record<BubbleShape, string> = { soft: "Suave", tail: "Con pico", pill: "Píldora", square: "Cuadrada", cut: "Cortada" };
 const fillNames: Record<BubbleFill, string> = { gradient: "Degradado", glass: "Cristal", solid: "Liso", outline: "Contorno", neon: "Neón" };
 const options = <V extends string>(values: readonly V[], names: Record<V, string>) => values.map((value) => ({ value, label: names[value] }));
-const lights = [{ value: "reduced", label: "Calma" }, { value: "balanced", label: "Equilibrio" }, { value: "immersive", label: "Inmersivo" }] as const;
 const colorRoles = [{ value: "accent", label: "Principal" }, { value: "accentAlt", label: "Segundo" }, { value: "canvas", label: "Lienzo" }] as const;
 const pictures = ["asset:dragon", "asset:planet", "asset:valley", "asset:pixel", "asset:world", "asset:role"];
 const percent = (value: number) => `${Math.round(value * 100)} %`;
@@ -27,7 +26,7 @@ const percent = (value: number) => `${Math.round(value * 100)} %`;
 /** Poster of a whole look: its background, its letters and its gradient. */
 export function ThemePoster({ sample, selected, width, onPress }: { sample: SampleTheme; selected: boolean; width: number; onPress: () => void }) {
   return (
-    <ThemeProvider theme={resolveGlowTheme([sample.theme], { light: "balanced", reduceMotion: true })}>
+    <ThemeProvider theme={resolveGlowTheme([sample.theme], { effects: { glass: true, glow: true, motion: false }, reduceMotion: true })}>
       <Poster sample={sample} selected={selected} width={width} onPress={onPress} />
     </ThemeProvider>
   );
@@ -47,24 +46,7 @@ function Poster({ sample, selected, width, onPress }: { sample: SampleTheme; sel
 }
 
 /** Belongs to this device, so changing it here changes the whole app. */
-export function LightControl() {
-  const light = useSocialSelector((s) => s.mode);
-  const { update } = useSocialActions();
-  const choose = async (mode: typeof light) => {
-    const result = await update((state) => ({ ...state, mode }));
-    if (!result.ok) toast.error(result.error.message);
-  };
-  return (
-    <Card>
-      <Labeled title="Nivel de luz">
-        <Segmented label="Nivel de luz" options={lights} value={light} onChange={(mode) => void choose(mode)} />
-      </Labeled>
-      <T variant="caption" tone="muted">
-        {light === "reduced" ? "Limpio, mate y quieto. Lo mínimo de batería." : light === "balanced" ? "Cristal y una luz suave que respira." : "Bordes con luz, color que fluye y partículas."}
-      </T>
-    </Card>
-  );
-}
+export const LightControl = () => <EffectsCard />;
 
 function Labeled({ title, children }: { title: string; children: ReactNode }) {
   return (

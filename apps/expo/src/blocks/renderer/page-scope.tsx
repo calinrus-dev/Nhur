@@ -12,10 +12,10 @@ export const usePageScale = () => useContext(ScaleContext);
 export function pageTheme(theme: GlowTheme, { paper, accent, font }: PageStyle): GlowTheme {
   if (!paper && !accent) return font ? { ...theme, font } : theme;
   const resolved = resolveGlowTheme(
-    [{ canvas: paper ?? theme.canvas, accent: accent ?? theme.accent, ...(accent ? {} : { accentAlt: theme.accentAlt }), font: font ?? theme.font, corners: theme.corners, glass: theme.glass, bubble: theme.bubble, bubbleFill: theme.bubbleFill }],
-    { light: theme.light, reduceMotion: !theme.motion },
+    [{ canvas: paper ?? theme.canvas, accent: accent ?? theme.accent, ...(accent ? {} : { accentAlt: theme.accentAlt }), font: font ?? (theme.font === "base" ? undefined : theme.font), corners: theme.corners, glass: theme.glass, bubble: theme.bubble, bubbleFill: theme.bubbleFill }],
+    { effects: theme.effects, reduceMotion: !theme.motion },
   );
-  // Both already carry the level of light of the person.
+  // Both already carry the effects of the person.
   return { ...resolved, glow: theme.glow, backdrop: theme.backdrop };
 }
 /** Everything inside takes the look of the page, both while writing and while reading. */

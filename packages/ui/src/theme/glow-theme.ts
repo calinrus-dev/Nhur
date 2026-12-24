@@ -1,8 +1,18 @@
 import type { BackdropKind, BubbleFill, BubbleShape, CornerStyle, GlassLevel, ThemeFont, ThemeSpec } from "@nhur/domain";
 import { colorHsl, contrastRatio, hexToRgb, hueColor, legible, luminance, rgbHex, type Rgb } from "./color";
 
-/** `reduced` is static and opaque, `balanced` adds glass and soft light, `immersive` adds running edges, particles and flowing colour. */
+/** What each person turns on by themselves. All off is a solid interface, which has to stand on its own. */
+export interface Effects {
+  /** Transparency and blur of bars, sheets and cards. */
+  glass: boolean;
+  /** Halos, neon and the light of each place. */
+  glow: boolean;
+  /** Living backgrounds, particles and showy transitions. */
+  motion: boolean;
+}
+/** How much life the effects add up to: `reduced` is plain and still, and `immersive`, with light that moves, brings running edges and flowing colour. */
 export type LightLevel = "reduced" | "balanced" | "immersive";
+const lightLevel = ({ glow, motion }: Effects): LightLevel => (glow && motion ? "immersive" : glow || motion ? "balanced" : "reduced");
 
 export const mixHex = (from: string, to: string, amount: number) => {
   const a = hexToRgb(from), b = hexToRgb(to);
@@ -17,6 +27,8 @@ export interface GlowTheme {
   /** Whether the canvas is dark or light. Ink, lines and fills already follow it. */
   scheme: "dark" | "light";
   light: LightLevel;
+  /** As the person has them. What a place asks for never turns one on. */
+  effects: Effects;
   /** Decorative motion is welcome. Feedback to a touch may always animate. */
   motion: boolean;
   /** Ends of the signature gradient. */
@@ -59,7 +71,8 @@ export interface GlowTheme {
   glow: number;
   corners: CornerStyle;
   radius: { xs: number; sm: number; md: number; lg: number; xl: number; pill: number };
-  font: ThemeFont;
+  /** `base` where nobody chose one: the letter of Nhur. */
+  font: ThemeFont | "base";
   backdrop: { kind: BackdropKind; image: string | null; dim: number; blur: number };
   bubble: BubbleShape;
   bubbleFill: BubbleFill;
@@ -141,12 +154,12 @@ export function lightLimit(theme: Pick<GlowTheme, "canvas" | "inkMuted">, color:
 }
 
 /**
- * Later layers win. Accessibility and the person's light level are applied last and cannot be overridden.
+ * Later layers win. Accessibility and the effects of the person are applied last and cannot be overridden.
  * Whatever the layers choose, text keeps at least 4.5:1 over the canvas, its surfaces and the gradient.
  */
 export function resolveGlowTheme(
   layers: (ThemeSpec | null | undefined)[],
-  environment: { light: LightLevel; reduceMotion: boolean },
+  { effects, reduceMotion }: { effects: Effects; reduceMotion: boolean },
 ): GlowTheme {
   const spec: Required<ThemeSpec> = { ...globalThemeSpec };
   for (const layer of layers) {
@@ -157,8 +170,8 @@ export function resolveGlowTheme(
       if (value !== undefined) Object.assign(spec, { [key]: value });
     }
   }
-  const light = environment.light;
-  const glass: GlassLevel = light === "reduced" ? "none" : spec.glass;
+  const light = lightLevel(effects);
+  const glass: GlassLevel = effects.glass ? spec.glass : "none";
   const { dark, canvas } = readableCanvas(mixHex(spec.canvas, spec.accent, 0.025));
   const surface = mixHex(canvas, white, dark ? 0.06 : 0.55);
   const raised = dark ? mixHex(mixHex(canvas, white, 0.1), spec.accent, 0.015) : mixHex(canvas, white, 0.82);
@@ -175,7 +188,8 @@ export function resolveGlowTheme(
   return {
     scheme: dark ? "dark" : "light",
     light,
-    motion: light !== "reduced" && !environment.reduceMotion,
+    effects,
+    motion: effects.motion && !reduceMotion,
     accent,
     accentAlt,
     onAccent,
@@ -205,10 +219,10 @@ export function resolveGlowTheme(
     glass,
     glassBlur: blur[glass],
     // The person asked for light, so even a sober place gives some.
-    glow: light === "reduced" ? 0 : light === "immersive" ? Math.min(1, 0.4 + spec.glow * 0.75) : spec.glow,
+    glow: !effects.glow ? 0 : light === "immersive" ? Math.min(1, 0.4 + spec.glow * 0.75) : spec.glow,
     corners: spec.corners,
     radius: corners[spec.corners],
-    font: spec.font,
+    font: layers.some((layer) => layer?.font) ? spec.font : "base",
     backdrop: {
       kind: light === "reduced" ? "plain" : spec.backdrop,
       image: spec.backdropImage,

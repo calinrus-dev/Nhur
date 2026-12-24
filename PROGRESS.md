@@ -13,6 +13,7 @@ Revisión del 24 de diciembre de 2026. En desarrollo, sin versión pública.
 | Copias y mudanzas | Cuenta, Entorno, Canal o chat en un zip que se lee en cualquier navegador, con o sin archivos, y que se puede volver a traer. Un Canal puede hacerse Entorno. [Formato](docs/ARCHIVE_FORMAT.md) | Medir copias grandes en un teléfono modesto |
 | Reutilizar | Packs, plantillas y bloques guardados que se copian entre Entornos y se comparten con un código | Catálogo público |
 | Glow y Glow Up | Solo cambian el aspecto. Se notan en nombre, marco, aura, Entradas y burbujas | Compras reales |
+| Efectos y letra | Cristal, brillos y movimiento por separado sobre una base sólida, con cuatro combinaciones con nombre. Onest para leer y para los títulos de Nhur | Medir cada combinación en un teléfono modesto y bajarlas con ahorro de batería |
 | Idiomas | Catálogo en español e inglés para los controles comunes, el estado y casi todos los Ajustes, con el idioma a elegir en Ajustes. El lint rechaza un texto nuevo fuera del catálogo | Los textos de 259 archivos, los errores del servidor, seguir el idioma del teléfono y que alguien que hable inglés lo revise |
 | Código abierto | AGPL-3.0, [acuerdo de aportaciones](CLA.md), [filosofía](docs/PHILOSOPHY.es.md), [guía para montarlo](docs/SELF_HOSTING.md) y licencias dentro de la app | Añadir las licencias de las librerías nativas |
 

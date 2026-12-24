@@ -14,7 +14,7 @@ import Animated, {
 } from "react-native-reanimated";
 import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { mixHex, withAlpha } from "@nhur/ui";
-import { useSocialSelector } from "@/features/social/social-context";
+import { useEffects } from "@/hooks/use-effects";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { gradient, mark } from "./gradient";
 import { useTheme } from "./theme";
@@ -29,7 +29,7 @@ const ClockContext = createContext<GlowClock | null>(null);
 /** One clock for every ambient light, so the whole screen breathes together. */
 export function GlowClockProvider({ children }: PropsWithChildren) {
   const breath = useSharedValue(0.5), flow = useSharedValue(0);
-  const running = useSocialSelector((s) => s.mode !== "reduced");
+  const { motion: running } = useEffects().effects;
   const reduced = useReducedMotion();
   useEffect(() => {
     if (!running || reduced) return;

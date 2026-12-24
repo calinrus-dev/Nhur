@@ -11,17 +11,23 @@ Un tema es un `ThemeSpec` (`packages/domain/src/social/theme-spec.ts`) con todos
 3. El Canal.
 4. Una pantalla concreta, como la ficha de una Máscara.
 
-Después se aplican el nivel de luz de la persona, su tamaño de letra, su contraste y la accesibilidad del sistema, que nadie puede anular. Las pantallas leen el resultado con `useTheme()`. No hay colores fijos en las pantallas, salvo blanco o negro translúcido sobre una imagen.
+Después se aplican los efectos de la persona, su tamaño de letra, su contraste y la accesibilidad del sistema, que nadie puede anular. Las pantallas leen el resultado con `useTheme()`. No hay colores fijos en las pantallas, salvo blanco o negro translúcido sobre una imagen.
 
-### Niveles de luz
+### Cristal, brillos y movimiento
 
-| Nivel | Qué cambia |
-| --- | --- |
-| Calma (`reduced`) | Superficies opacas, sin desenfoque, brillo ni movimiento de fondo |
-| Equilibrio (`balanced`) | Cristal, halos suaves y fondos que respiran |
-| Inmersivo (`immersive`) | Partículas, bordes con luz, títulos con los colores del sitio y más color |
+La base es sólida y tiene que ser bonita sin nada encima. Cada persona enciende tres cosas por separado, gratis con cualquier plan, y se guardan en su aparato:
 
-El nivel de luz es una preferencia de cada persona, gratis con cualquier plan. **Glow y Glow Up son solo los nombres de los planes**: nunca nombran un nivel de luz.
+| Efecto | Qué enciende | En el tema |
+| --- | --- | --- |
+| Cristal | Transparencia y desenfoque de barras, hojas y tarjetas | `glass`, `glassBlur` |
+| Brillos | Halos, neón, bordes con luz y auras | `glow` |
+| Movimiento | Fondos animados, partículas y transiciones vistosas | `motion` |
+
+Un lugar propone cuánto cristal y cuánta luz lleva, pero no enciende lo que la persona ha apagado. Cuatro combinaciones tienen nombre: Sólida, ninguno; Calma, solo cristal; Equilibrio, cristal y brillos; e Inmersivo, los tres. Mientras nadie elige, `useEffects()` decide por la memoria del aparato. Quien había elegido Calma o Inmersivo en el ajuste anterior conserva lo que veía.
+
+`theme.light` resume cuánta vida suman los brillos y el movimiento: `reduced` sin ninguno, `balanced` con uno e `immersive` con los dos, que es cuando hay partículas y bordes que corren. Lo que solo depende de un efecto mira ese efecto en `theme.effects`.
+
+**Glow y Glow Up son solo los nombres de los planes**: nunca nombran un efecto ni una combinación.
 
 ## Superficies
 
@@ -48,7 +54,7 @@ Dentro de una tarjeta no va otro cristal: van filas, `wash`, `fill` y líneas fi
 
 ## Texto
 
-`<T variant>` con `display`, `title`, `heading`, `subheading`, `body`, `callout`, `label`, `caption` y `micro`. **Outfit** pone los títulos grandes de Nhur y **Figtree** todo lo que se lee. Las dos viajan en el arranque; las demás familias se cargan cuando un tema las pide. La letra de un Entorno cambia sus títulos, y también el cuerpo si su familia tiene una versión cómoda de leer.
+`<T variant>` con `display`, `title`, `heading`, `subheading`, `body`, `callout`, `label`, `caption` y `micro`. **Onest** es la letra de Nhur, en los títulos y en todo lo que se lee, y viaja en el arranque. Tiene latino y cirílico. Las demás familias se cargan cuando un tema o una Entrada las pide. La letra de un Entorno cambia sus títulos, y también el cuerpo si su familia tiene una versión cómoda de leer.
 
 `T` ya aplica el tamaño que elige cada persona, también a un `fontSize` escrito en `style`. Un `TextInput` multiplica el suyo por `useTextScale()`. Lo que encaja en un dibujo, como las iniciales de un retrato, usa `allowFontScaling={false}`.
 
@@ -60,12 +66,12 @@ Dentro de una tarjeta no va otro cristal: van filas, `wash`, `fill` y líneas fi
 | `RoleName`, `RoleBadge`, `RoleCrest` | Dentro de un Entorno: nombre con el color del rol, placa y escudo. El estilo que la persona eligió para su nombre gana al color del rol |
 | `MemberAvatar` | Todo retrato, con su marco o, sin él, el anillo de su plan |
 | `AvatarFrame` | Los marcos. Se mueven desde 72 puntos; en listas están quietos |
-| `Aura` | Luz y partículas detrás de un perfil, una ficha o una Entrada. En Calma queda solo el color |
+| `Aura` | Luz y partículas detrás de un perfil, una ficha o una Entrada. Sin brillos ni movimiento queda solo el color |
 | `Bubble` | La burbuja del chat. La Tienda y el estudio enseñan esta misma, no una copia |
 
 Marcos, nombres, auras y burbujas son cosméticos. Un plan nunca cambia lo que alguien puede hacer, ganar o recibir.
 
-La luz de un plan va donde escribe esa persona: el borde de sus burbujas y de sus Entradas se enciende con Glow y, con Glow Up, además la cruza una banda de luz (`Sweep`). En Calma no hay ninguna de las dos.
+La luz de un plan va donde escribe esa persona: el borde de sus burbujas y de sus Entradas se enciende con Glow y, con Glow Up, además la cruza una banda de luz (`Sweep`). Sin brillos no hay ninguna de las dos.
 
 En web, `LegendList` recorta cada fila en su borde. `global.css` lo desactiva para que esa luz no acabe cortada en seco.
 
@@ -79,7 +85,7 @@ En web, `LegendList` recorta cada fila en su borde. `global.css` lo desactiva pa
 
 Muelles compartidos en `ui/motion.ts`: `snappy` para toques, `smooth` para hojas y paneles, `bouncy` para lo que merece atención. Las entradas y salidas comunes están en `moves`. Los gestos, el teclado y los bucles de luz corren en el hilo de interfaz con Reanimated; `Animated` de React Native no se usa. Un solo reloj (`useGlowClock`) acompasa los halos.
 
-Todo bucle decorativo mira `theme.motion`: se detiene en Calma y cuando el sistema pide reducir el movimiento. La respuesta a un toque puede animarse siempre. Lo que señala un enlace, como un mensaje o un comentario, se ilumina con `FlashLight`.
+Todo bucle decorativo mira `theme.motion`: se detiene con el movimiento apagado y cuando el sistema pide reducir el movimiento. La respuesta a un toque puede animarse siempre. Lo que señala un enlace, como un mensaje o un comentario, se ilumina con `FlashLight`.
 
 ## Pantallas
 

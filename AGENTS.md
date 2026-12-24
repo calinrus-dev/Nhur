@@ -13,7 +13,7 @@ Nhur is an open-source social network for communities of any kind, built with Ex
 - English code: Global, Spaces, Channels, Entries, ChannelMask, Block.
 - Do not call Entornos servers/groups or Entradas posts.
 - Community describes people; Entorno names the product place.
-- VisualMode (reduced/balanced/immersive) reads Calma, Equilibrio, Inmersivo and is free. Glow and Glow Up only name the plans, and a plan only changes how someone looks.
+- Glass, glow and motion (Cristal, Brillos, Movimiento) are three switches of each person, free and kept on the device: `useEffects()`. Sólida, Calma, Equilibrio and Inmersivo name four of their combinations. A Space never turns on what someone turned off. Glow and Glow Up only name the plans, and a plan only changes how someone looks.
 - «Chat» never names a Channel. If whoever enters the Space reads it, it is a Channel; if only the invited do, it is a chat.
 - Describe benefits directly; do not market Nhur through a literal comparison to another platform.
 

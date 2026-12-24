@@ -4,7 +4,7 @@ import type { Block } from "@nhur/domain";
 import { sliceRich, textSegments, type RichSlice } from "@nhur/blocks";
 import { ListMark, noticeBox, noticeLook, Tick } from "@/blocks/renderer/marks";
 import { usePageScale } from "@/blocks/renderer/page-scope";
-import { monospace, richStyle, richSurface, textInk } from "@/blocks/renderer/rich-text";
+import { monospace, richStyle, richSurface, textInk, useWrittenFont } from "@/blocks/renderer/rich-text";
 import { Icon, Picture, Press, useFonts, useTheme } from "@/ui";
 import { useComposer } from "./composer";
 import { LINE_LIMIT, lineProps, lineLength, readLines, readRich, textOf, type ChecklistItem } from "./document";
@@ -36,6 +36,7 @@ export function RichField({ block, line, label, placeholder, dim = false, box, s
   const { id, props } = block, { content, marks } = readRich(block, line), target = { node: id, line };
   // A list only gives its lines their colour. The rest of the format is in each one.
   const own = line === undefined ? props : { color: props.color };
+  useWrittenFont(own.font);
   const base = richStyle(own, { theme, ink: dim || props.textStyle === "caption" ? theme.inkMuted : theme.ink, fonts, scale });
   const ink = (color: string) => textInk(theme, color, own.backgroundColor);
   // In a browser the letters must keep their width to stay under the cursor, so bold only gets thicker.

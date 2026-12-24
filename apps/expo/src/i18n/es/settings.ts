@@ -5,7 +5,7 @@ export const settings = {
   editProfile: "Editar tu perfil",
   /** `holds` is what each part contains, as people would look for it. */
   places: {
-    look: { title: "Aspecto", detail: "Colores, nivel de luz y densidad", holds: ["Tu color", "Código HEX", "Segundo color del degradado", "Nivel de luz", "Calma, Equilibrio e Inmersivo", "Densidad de Global", "Tema"] },
+    look: { title: "Aspecto", detail: "Colores, efectos y densidad", holds: ["Tu color", "Código HEX", "Segundo color del degradado", "Cristal", "Brillos", "Movimiento", "Sólida, Calma, Equilibrio e Inmersivo", "Nivel de luz", "Densidad de Global", "Tema"] },
     accessibility: { title: "Accesibilidad", detail: "Tamaño de letra, contraste y movimiento", holds: ["Reducir movimiento", "Tamaño de letra", "Contraste alto"] },
     language: { title: "Idioma", detail: "En qué idioma te habla Nhur", holds: ["Español", "English", "Inglés", "Traducción"] },
     alerts: { title: "Avisos y sonido", detail: "Cuándo te avisa Nhur, y con qué sonido", holds: ["Avisos flotantes", "Sonidos", "Volumen", "Notificaciones", "Silenciar"] },
@@ -17,13 +17,6 @@ export const settings = {
     help: { title: "Ayuda", detail: "Cómo se mueve uno por Nhur", holds: ["Global, Entornos y Chats", "Qué es un Canal", "Qué es una Máscara", "Qué significan el número y el punto", "Código abierto", "Licencias"] },
   },
   look: {
-    light: "Nivel de luz",
-    lights: { reduced: "Calma", balanced: "Equilibrio", immersive: "Inmersivo" },
-    lightLines: {
-      reduced: "Sin transparencias ni movimiento de fondo. La que menos batería gasta.",
-      balanced: "Cristal, luz suave y fondos que respiran.",
-      immersive: "Partículas, bordes que fluyen y todo el color de cada Entorno.",
-    },
     feed: "Entradas en Global",
     density: "Densidad de Global",
     comfortable: "Cómodas",
@@ -49,6 +42,16 @@ export const settings = {
     original: "Volver a los de Nhur",
     preview: "Vista previa de tus colores",
     sample: { line: "Así te ven y así lees", progress: "Ejemplo de progreso", publish: "Publicar", tag: "#TuEtiqueta", link: "Un enlace" },
+  },
+  effects: {
+    title: "Efectos",
+    line: "Mandas tú. Un Entorno propone su aspecto, pero no enciende lo que has apagado.",
+    combos: { solid: "Sólida", calm: "Calma", balanced: "Equilibrio", immersive: "Inmersivo" },
+    glass: { title: "Cristal", line: "Barras, hojas y tarjetas que dejan ver lo de detrás" },
+    glow: { title: "Brillos", line: "Halos, neón y la luz de cada Entorno" },
+    motion: { title: "Movimiento", line: "Fondos animados, partículas y transiciones vistosas" },
+    motionReduced: "Tu dispositivo pide menos movimiento, así que los fondos se quedan quietos",
+    byDevice: "Nhur lo ha elegido según tu aparato. Cámbialo cuando quieras.",
   },
   accessibility: {
     size: "Tamaño de letra",

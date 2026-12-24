@@ -38,13 +38,10 @@ const subscribe = () => () => {};
 const useHydrated = () => useSyncExternalStore(subscribe, () => true, () => false);
 export default function RootLayout() {
   const [loaded, error] = useFonts({
-    Figtree_400Regular: require("@expo-google-fonts/figtree/400Regular/Figtree_400Regular.ttf"),
-    Figtree_500Medium: require("@expo-google-fonts/figtree/500Medium/Figtree_500Medium.ttf"),
-    Figtree_600SemiBold: require("@expo-google-fonts/figtree/600SemiBold/Figtree_600SemiBold.ttf"),
-    Outfit_400Regular: require("@expo-google-fonts/outfit/400Regular/Outfit_400Regular.ttf"),
-    Outfit_500Medium: require("@expo-google-fonts/outfit/500Medium/Outfit_500Medium.ttf"),
-    Outfit_600SemiBold: require("@expo-google-fonts/outfit/600SemiBold/Outfit_600SemiBold.ttf"),
-    Outfit_700Bold: require("@expo-google-fonts/outfit/700Bold/Outfit_700Bold.ttf"),
+    Onest_400Regular: require("@expo-google-fonts/onest/400Regular/Onest_400Regular.ttf"),
+    Onest_500Medium: require("@expo-google-fonts/onest/500Medium/Onest_500Medium.ttf"),
+    Onest_600SemiBold: require("@expo-google-fonts/onest/600SemiBold/Onest_600SemiBold.ttf"),
+    Onest_700Bold: require("@expo-google-fonts/onest/700Bold/Onest_700Bold.ttf"),
   });
   useEffect(() => {
     if (loaded || error) void SplashScreen.hideAsync();

@@ -3,14 +3,14 @@ import { StyleSheet, View } from "react-native";
 import type { PictureRef, ThemePreset, ThemeSpec } from "@nhur/domain";
 import { resolveGlowTheme, withAlpha } from "@nhur/ui";
 import { Bubble, bubbleLook } from "@/features/chat/bubble";
-import { useSocialSelector } from "@/features/social/social-context";
+import { useEffects } from "@/hooks/use-effects";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Avatar, Backdrop, Button, Counter, Glass, GlowEdge, glowShadow, gradient, Icon, Picture, Press, T, ThemeProvider, useTheme, type IconName } from "@/ui";
 
 /** Shows its content with a look that has not been saved. `still` stops ambient motion where many are shown at once. */
 export function ThemeStage({ theme, still = false, children }: PropsWithChildren<{ theme: ThemeSpec; still?: boolean }>) {
-  const light = useSocialSelector((s) => s.mode), reduceMotion = useReducedMotion();
-  return <ThemeProvider theme={resolveGlowTheme([theme], { light, reduceMotion: reduceMotion || still })}>{children}</ThemeProvider>;
+  const { effects } = useEffects(), reduceMotion = useReducedMotion();
+  return <ThemeProvider theme={resolveGlowTheme([theme], { effects, reduceMotion: reduceMotion || still })}>{children}</ThemeProvider>;
 }
 
 /** The bubble of the chat with the shape and the fill of this theme. */

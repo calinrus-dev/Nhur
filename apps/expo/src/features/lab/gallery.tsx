@@ -3,7 +3,6 @@ import { View } from "react-native";
 import { auras, avatarFrames, glassLevels, nameStyles, type Cosmetics } from "@nhur/domain";
 import { contrastRatio, resolveGlowTheme } from "@nhur/ui";
 import { Bubble } from "@/features/chat/bubble";
-import { useSocialSelector } from "@/features/social/social-context";
 import {
   ActionSheet, AnimatedNumber, Aura, Avatar, AvatarStack, Badge, Button, Card, Carousel, celebrate, Chip, confirm, Divider, Empty, Field, Glass, GlowEdge, Halo, Icon, IconButton,
   LevelBadge, MemberName, Notice, PageTabs, Picture, Progress, readingRatio, Row, SearchField, Section, Segmented, Sheet, Skeleton, Slider, Switch, T, ThemeProvider, toast, useTheme,
@@ -117,7 +116,7 @@ function Controls() {
 
 const glassNames = { none: "Sólido", subtle: "Sutil", medium: "Medio", heavy: "Denso" } as const;
 function Materials({ cover, spec }: { cover: string; spec: Parameters<typeof resolveGlowTheme>[0][number] }) {
-  const theme = useTheme(), light = useSocialSelector((s) => s.mode);
+  const theme = useTheme();
   return (
     <Section title="Cristal y luz" subtitle="Los cuatro niveles sobre la misma imagen">
       <View style={{ borderRadius: theme.radius.lg, borderCurve: "continuous", overflow: "hidden", padding: 14, gap: 10 }}>
@@ -125,7 +124,7 @@ function Materials({ cover, spec }: { cover: string; spec: Parameters<typeof res
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
           {glassLevels.map((glass) => (
             <View key={glass} style={{ flexGrow: 1, flexBasis: "44%" }}>
-              <ThemeProvider theme={resolveGlowTheme([spec, { glass }], { light, reduceMotion: !theme.motion })}>
+              <ThemeProvider theme={resolveGlowTheme([spec, { glass }], { effects: theme.effects, reduceMotion: !theme.motion })}>
                 <Glass overlay style={{ padding: 14, minHeight: 92, justifyContent: "flex-end" }}>
                   <T variant="subheading">{glassNames[glass]}</T>
                   <T variant="caption" tone="muted">Se lee encima de todo</T>

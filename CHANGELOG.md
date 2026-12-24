@@ -3,6 +3,8 @@
 ## Unreleased
 
 - Added a catalog of texts in Spanish and English, starting with Settings, the status and the common controls. The language is chosen in Settings, and lint rejects any new text outside the catalog.
+- Glass, glow and motion are three separate switches over a solid interface, with four named combinations. The device picks one until the person does, and a Space can no longer turn on what someone turned off.
+- Onest is the letter of Nhur, with Latin and Cyrillic. Spaces keep the letter they chose for their titles.
 - Privacy in Settings opens again. It was left blank because its options looked new every time they were read.
 
 ## 2026-12-24 — Daily life, care and open source

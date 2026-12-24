@@ -18,6 +18,7 @@ export function strongTheme(theme: ReadingTheme): ReadingTheme {
     ...theme,
     strong: true,
     light: "reduced",
+    effects: { ...theme.effects, glass: false, glow: false },
     accent,
     accentAlt,
     accentInk: reads(theme.accentInk),

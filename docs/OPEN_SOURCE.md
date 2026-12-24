@@ -55,7 +55,7 @@ The emoji names in `apps/expo/src/features/chat/emoji-data.ts` come from Unicode
 
 ## Fonts
 
-Caveat, Cinzel, Figtree, JetBrains Mono, Lora, Outfit, Pixelify Sans and Space Grotesk come from the `@expo-google-fonts` packages. The fonts use the SIL Open Font License 1.1 and the package code is MIT. Each package carries its `LICENSE_FONT`. They stay under the OFL, not the AGPL.
+Caveat, Cinzel, JetBrains Mono, Lora, Onest, Outfit, Pixelify Sans and Space Grotesk come from the `@expo-google-fonts` packages. The fonts use the SIL Open Font License 1.1 and the package code is MIT. Each package carries its `LICENSE_FONT`. They stay under the OFL, not the AGPL.
 
 Distributed builds carry the notices of the fonts, Unicode and the packages of the JavaScript bundle in Settings, under **Código y licencias**. [notices.mjs](../scripts/notices.mjs) writes them from the source maps of the web and Android exports; run it again when a dependency changes. The native libraries that Gradle and CocoaPods add on their own are not in that list yet, and they have to be before the app is distributed.
 

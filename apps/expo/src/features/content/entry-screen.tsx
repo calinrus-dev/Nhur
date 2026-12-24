@@ -95,7 +95,7 @@ export function EntryScreen() {
 function EntryPage({ entry, startAtComments, pointed }: { entry: SocialEntry; startAtComments: boolean; /** Comment that the link points to. */ pointed?: string }) {
   const router = useRouter(), space = useSpace(entry.spaceId), wide = useWide();
   const { plan, cosmetics } = useMember(entry.authorId, entry.spaceId, entry.authorName);
-  const immersive = useSocialSelector((s) => s.mode === "immersive");
+  const immersive = useTheme().light === "immersive";
   // The page carries the aura of whoever wrote it.
   const aura = cosmetics?.aura ?? (plan === "glow_up" || immersive ? "sparks" : undefined);
   const parts = entryParts(entry.body), format = entryFormatOf(entry), tags = entryTags(entry);
