@@ -13,7 +13,7 @@ Decidido el 24 de diciembre de 2026. Nhur es una red social de código abierto p
 Una sola cola. Cada tanda se prueba en un teléfono antes de empezar la siguiente, y lo que se decide en una no se rehace en otra.
 
 1. **El cierre al abrir Perfil en Android.** En un teléfono con Android 17, tocar Perfil cierra la app. Era el botón de cristal de la portada, que desenfocaba el contenedor donde está él mismo y se dibujaba sin fin. Corregido en `apps/expo/src/ui/glass.tsx` para toda la app; falta probarlo en el teléfono con un APK nuevo. Aceptación: veinte aperturas seguidas de Perfil sin cierres, en ese teléfono.
-2. **Maquetas.** Dos o tres formas de navegar, con la portada de un Entorno, un chat y un perfil, para elegir una. De aquí salen también la base sólida, las letras y dos ambientes de muestra. No se escribe código de la app hasta elegir.
+2. **Maquetas.** Hecho. Se compararon tres formas de navegar y se eligió [una para móvil, tablet y PC](decisions/0005-adaptive-navigation.md), con la base sólida, las letras y dos ambientes de muestra.
 3. **Cimientos.** La navegación elegida, los textos en catálogo con español e inglés, la base sólida con cristal, brillos y movimiento por separado, la tipografía, los tamaños de letra y de pantalla, los gestos, la vibración y las animaciones comunes. Todo lo demás se apoya aquí.
 4. **Lo de cada día.** Global, la portada de un Entorno, el chat, los avisos y el perfil con sus apartados, con deslizar y mantener pulsado.
 5. **Crear.** El editor de Entradas con tipos, plantillas y enlaces, copiar y pegar, los destacados, montar un Entorno en un minuto y editar Canales y perfiles. Después, escribir entre varios y páginas dentro de páginas.
@@ -32,11 +32,11 @@ Lo que se pide a tres de ellas:
 
 ### La interfaz definitiva
 
-Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfono. El [mapa](EXPERIENCE_MAP.md) queda abierto en este punto y recogerá el resultado.
+La navegación se decidió con maquetas y se prueba en un teléfono según se construye. El [mapa](EXPERIENCE_MAP.md) recogerá el resultado.
 
-- Dónde va cada cosa. Está mezclado: en el móvil conviven la barra de abajo, un panel que sale por la izquierda y el Perfil, y los tres enseñan cosas tuyas. Hay que decidir qué va abajo, si el panel se queda, cómo se cambia de Entorno y cómo es la portada de uno. Cada destino tiene una sola entrada principal.
+- Dónde va cada cosa. Está decidido: [cinco destinos fijos con los Entornos a su lado, y dentro de un Entorno los paneles se recogen](decisions/0005-adaptive-navigation.md). El panel que salía de tu cara desaparece. Cada destino tiene una sola entrada principal.
 - El paso de Global a Entornos se siente raro, y la tarjeta «Así se mueve uno por aquí» explica con texto lo que debería entenderse al verlo.
-- El panel no sigue al dedo al abrirse. `EdgeSwipe` reconoce el gesto y lanza una animación aparte; al cerrar sí lo sigue. Si el panel se queda, se mueve con el dedo en los dos sentidos.
+- El panel no sigue al dedo al abrirse. `EdgeSwipe` reconoce el gesto y lanza una animación aparte; al cerrar sí lo sigue. Se quita con el panel; los gestos que queden se mueven con el dedo en los dos sentidos.
 - Todo lo que se pulsa vibra, porque `Press` trae `haptic = "tap"` de serie. La vibración se reserva para lo que cambia algo: enviar, reaccionar, fichar o confirmar.
 - Los textos se cortan, por ejemplo Responder, Copiar y Fijar en el menú de un mensaje. El teléfono de prueba usa la letra al 160 % y hay 159 textos limitados a una línea en 82 archivos. Un control con texto crece, pasa a otra línea o se recoloca, y las Entradas no se rompen en ningún ancho. Se comprueba a 320, 412 y 840 puntos, con la letra al 100 %, al 130 % y al 160 %.
 - Faltan gestos. Un aviso se desliza para marcarlo como leído o quitarlo, igual que ya se desliza un chat de la lista. Se revisa qué más se resuelve deslizando: cambiar de pestaña, cerrar una hoja, volver o responder. El mismo gesto hace lo mismo en toda la app, sigue al dedo, se puede deshacer y tiene un botón equivalente.
@@ -102,6 +102,7 @@ Aceptación: ningún tema ocupa más de uno de los tres primeros sitios, alguien
 
 #### Tipografía
 
+- La base sale de las maquetas: Onest para leer y para los controles, y el título de cada Entorno con la letra de su ambiente. Las de muestra son Sofia Sans Extra Condensed y Spectral. Las tres tienen latino y cirílico; Figtree y Outfit, las de ahora, no tienen cirílico. El árabe necesitará otra.
 - Se revisa la escala completa: tamaños, grosores, interlineado y longitud de línea, con una letra de interfaz que se lea bien en pequeño y otra para los títulos. Hoy hay ocho letras para elegir y la escala es la misma para todas.
 - Más letras y mejor escogidas, por familias: limpias, con remate, redondas, de máquina, a mano y de fantasía. Cada una se ve con una frase antes de elegirla, y se comprueba que tenga los caracteres de los idiomas que ofrece la app.
 - Cada persona elige la letra de su nombre y la de sus burbujas, aparte de la que usa para leer la app.
