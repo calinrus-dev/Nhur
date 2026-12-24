@@ -8,9 +8,10 @@ import { Outbox } from "@/features/activity/outbox";
 import { usePushSwitch } from "@/features/activity/push";
 import { canConfigureBots } from "@/features/bots/access";
 import { AppMap } from "@/features/shell/app-map";
-import { openStatus, presenceNames } from "@/features/shell/status-sheet";
+import { openStatus } from "@/features/shell/status-sheet";
 import { DeleteAccount } from "@/features/social/delete-account";
 import { useSocialActions, useSocialSelector, useSocialStatus } from "@/features/social/social-context";
+import { changeLanguage, languages, useLanguage, useText, type Language } from "@/i18n";
 import { changeDevicePrefs, useDevicePrefs } from "@/hooks/use-device-prefs";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { Avatar, Button, Card, Chip, confirm, Empty, Notice, routes, Row, Segmented, Slider, Switch, T, toast } from "@/ui";
@@ -40,65 +41,63 @@ function Toggle({ title, subtitle, value, onChange }: { title: string; subtitle:
 
 export function Accessibility() {
   const reduced = useReducedMotion();
-  const size = useDevicePrefs((prefs) => prefs.textSize), contrast = useDevicePrefs((prefs) => prefs.contrast);
+  const size = useDevicePrefs((prefs) => prefs.textSize), contrast = useDevicePrefs((prefs) => prefs.contrast), { accessibility: t } = useText().settings;
   return (
     <>
       <Card>
-        <T variant="subheading">Tamaño de letra</T>
-        <Segmented label="Tamaño de letra" value={size} onChange={(textSize) => changeDevicePrefs(() => ({ textSize }))} options={[{ value: "normal", label: "Normal" }, { value: "large", label: "Grande" }, { value: "largest", label: "Muy grande" }]} />
-        <T variant="callout" tone="muted">Así leerás los mensajes, las Entradas y el resto de la app.</T>
+        <T variant="subheading">{t.size}</T>
+        <Segmented label={t.size} value={size} onChange={(textSize) => changeDevicePrefs(() => ({ textSize }))} options={(["normal", "large", "largest"] as const).map((value) => ({ value, label: t.sizes[value] }))} />
+        <T variant="callout" tone="muted">{t.sizeSample}</T>
       </Card>
       <Card style={{ padding: 8 }}>
-        <Toggle title="Contraste alto" subtitle="Texto y líneas más marcados, fondos lisos y sin cristal" value={contrast} onChange={(next) => changeDevicePrefs(() => ({ contrast: next }))} />
+        <Toggle title={t.contrast} subtitle={t.contrastLine} value={contrast} onChange={(next) => changeDevicePrefs(() => ({ contrast: next }))} />
       </Card>
       <Light />
       <Density />
       <Card>
-        <T variant="subheading">Lo que manda tu dispositivo</T>
-        <T variant="callout" tone="muted">
-          {reduced ? "Tienes activado reducir movimiento: Nhur ya no anima fondos ni luces." : "Si activas reducir movimiento en tu dispositivo, Nhur deja de animar fondos y luces."}
-        </T>
-        <T variant="callout" tone="muted">{Platform.OS === "web" ? "Además del tamaño que elijas aquí, cuenta el zoom de tu navegador." : "El tamaño que elijas aquí se suma al de tu dispositivo."}</T>
-        {Platform.OS === "android" && <Button size="sm" variant="glass" icon="external" onPress={() => void Linking.sendIntent("android.settings.ACCESSIBILITY_SETTINGS").catch(() => toast.error("No se han podido abrir los ajustes del dispositivo."))}>Abrir accesibilidad de Android</Button>}
+        <T variant="subheading">{t.device}</T>
+        <T variant="callout" tone="muted">{reduced ? t.motionReduced : t.motionFree}</T>
+        <T variant="callout" tone="muted">{Platform.OS === "web" ? t.sizeWeb : t.sizePhone}</T>
+        {Platform.OS === "android" && <Button size="sm" variant="glass" icon="external" onPress={() => void Linking.sendIntent("android.settings.ACCESSIBILITY_SETTINGS").catch(() => toast.error(t.cannotOpen))}>{t.openAndroid}</Button>}
       </Card>
     </>
   );
 }
 
-const cues: [SoundCue, string][] = [["navigate", "Navegar"], ["send", "Enviar"], ["notification", "Aviso"], ["call", "Llamada"]];
+const cues: SoundCue[] = ["navigate", "send", "notification", "call"];
 export function Alerts() {
-  const play = useSound(), { privacy, change } = usePrivacy(), banners = useDevicePrefs((prefs) => prefs.banners), push = usePushSwitch();
+  const play = useSound(), { privacy, change } = usePrivacy(), banners = useDevicePrefs((prefs) => prefs.banners), push = usePushSwitch(), { alerts: t } = useText().settings;
   return (
     <>
       {push && (
         <Card style={{ padding: 8 }}>
-          <Toggle title="Avisos con Nhur cerrado" subtitle="Solo si alguien te habla a ti. Nada de novedades" value={push.on} onChange={(on) => void push.change(on)} />
-          {push.denied && <Row icon="alert" title="Tu teléfono los tiene apagados" subtitle="Enciéndelos en sus ajustes" onPress={() => void Linking.openSettings()} />}
-          <T variant="caption" tone="faint" style={{ paddingHorizontal: 12, paddingBottom: 6 }}>Para llegar a tu teléfono, el aviso pasa por Expo y por Google o Apple.</T>
+          <Toggle title={t.closed} subtitle={t.closedLine} value={push.on} onChange={(on) => void push.change(on)} />
+          {push.denied && <Row icon="alert" title={t.denied} subtitle={t.deniedLine} onPress={() => void Linking.openSettings()} />}
+          <T variant="caption" tone="faint" style={{ paddingHorizontal: 12, paddingBottom: 6 }}>{t.route}</T>
         </Card>
       )}
       <Card style={{ padding: 8 }}>
-        <Toggle title="Avisos flotantes" subtitle="Aparecen arriba mientras estás en otra pantalla" value={banners} onChange={(next) => changeDevicePrefs(() => ({ banners: next }))} />
+        <Toggle title={t.banners} subtitle={t.bannersLine} value={banners} onChange={(next) => changeDevicePrefs(() => ({ banners: next }))} />
       </Card>
       <Card>
-        <View style={{ margin: -8 }}><Toggle title="Sonidos" subtitle="Tonos cortos al enviar, recibir y navegar" value={privacy.sounds} onChange={(sounds) => change({ sounds })} /></View>
+        <View style={{ margin: -8 }}><Toggle title={t.sounds} subtitle={t.soundsLine} value={privacy.sounds} onChange={(sounds) => change({ sounds })} /></View>
         {privacy.sounds && (
           <>
-            <Slider label="Volumen" value={privacy.soundVolume} step={0.05} onChange={(soundVolume) => change({ soundVolume })} format={(value) => `${Math.round(value * 100)} %`} />
+            <Slider label={t.volume} value={privacy.soundVolume} step={0.05} onChange={(soundVolume) => change({ soundVolume })} format={(value) => t.percent(Math.round(value * 100))} />
             <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-              {cues.map(([cue, label]) => <Chip key={cue} icon="play" onPress={() => play(cue)}>{label}</Chip>)}
+              {cues.map((cue) => <Chip key={cue} icon="play" onPress={() => play(cue)}>{t.cues[cue]}</Chip>)}
             </View>
           </>
         )}
       </Card>
-      <Notice icon="bellOff">Para callar una sola conversación, silénciala desde Chats y tampoco avisará.</Notice>
+      <Notice icon="bellOff">{t.mute}</Notice>
     </>
   );
 }
 
 const named = <V extends string>(values: readonly V[], names: Record<V, string>) => values.map((value) => [value, names[value]] as const);
 export function Privacy() {
-  const { mutate } = useSocialActions(), { demo } = useSocialStatus(), { privacy, change } = usePrivacy();
+  const { mutate } = useSocialActions(), { demo } = useSocialStatus(), { privacy, change } = usePrivacy(), { settings: { privacy: t }, shell } = useText();
   const policy = useSocialSelector(ownDirectPolicy), offered = useSocialSelector(privacyOptions);
   async function changePolicy(next: DirectPolicy) {
     const result = await mutate({ type: "direct_policy", policy: next });
@@ -106,59 +105,63 @@ export function Privacy() {
   }
   return (
     <>
-      <Card style={{ padding: 8 }}><Row icon="circle" title="Tu estado" subtitle={presenceNames[privacy.status]} onPress={openStatus} /></Card>
+      <Card style={{ padding: 8 }}><Row icon="circle" title={t.status} subtitle={shell.presence[privacy.status]} onPress={openStatus} /></Card>
       {demo ? (
-        <Choice title="Quién puede escribirte" value={privacy.directMessages} onChange={(directMessages) => change({ directMessages })} options={named(offered.directMessages, { everyone: "Cualquiera", invite: "Con invitación", nobody: "Nadie" })} />
+        <Choice title={t.write} value={privacy.directMessages} onChange={(directMessages) => change({ directMessages })} options={named(offered.directMessages, t.directMessages)} />
       ) : (
-        <Choice title="Quién puede escribirte" value={policy} onChange={(next) => void changePolicy(next)} options={named(offered.directPolicy, { shared: "Gente de tus Entornos", existing: "Solo quien ya habla contigo", closed: "Nadie" })} />
+        <Choice title={t.write} value={policy} onChange={(next) => void changePolicy(next)} options={named(offered.directPolicy, t.directPolicy)} />
       )}
-      <Choice title="Quién ve si estás conectado" value={privacy.presence} onChange={(presence) => change({ presence })} options={named(offered.presence, { everyone: "Todos", mutual: "Gente que sigues y te sigue", private: "Solo en directos", nobody: "Nadie" })} />
-      <Choice title="Confirmación de lectura" detail="Las que ya enviaste se quedan como están" value={privacy.receipts} onChange={(receipts) => change({ receipts })} options={named(offered.receipts, { all: "Siempre", mutual: "Gente que sigues y te sigue", private: "Solo en directos", none: "Nunca" })} />
-      <Notice icon="mask">Una Máscara cambia cómo te ven en un Canal. Tus permisos y tus responsabilidades siguen siendo de tu cuenta.</Notice>
+      <Choice title={t.presence} value={privacy.presence} onChange={(presence) => change({ presence })} options={named(offered.presence, t.presenceOptions)} />
+      <Choice title={t.receipts} detail={t.receiptsLine} value={privacy.receipts} onChange={(receipts) => change({ receipts })} options={named(offered.receipts, t.receiptsOptions)} />
+      <Notice icon="mask">{t.mask}</Notice>
     </>
   );
 }
 
 export function Blocked() {
-  const { mutate } = useSocialActions();
+  const { mutate } = useSocialActions(), { blocked: t } = useText().settings;
   const blocked = useSocialSelector((s) => s.blocked), accounts = useSocialSelector((s) => s.blockedAccounts);
-  if (!blocked.length) return <Empty icon="userCheck" title="Nadie bloqueado" body="Si bloqueas a alguien, dejas de ver lo que publica y no puede escribirte." />;
+  if (!blocked.length) return <Empty icon="userCheck" {...t.none} />;
   async function unblock(userId: string, name: string) {
     const result = await mutate({ type: "unblock", userId });
-    if (result.ok) toast.success(`Has desbloqueado a ${name}`);
+    if (result.ok) toast.success(t.done(name));
     else toast.error(result.error.message);
   }
   return (
     <Card style={{ padding: 8 }}>
       {blocked.map((userId) => {
-        const name = accounts?.find((account) => account.userId === userId)?.name ?? `Cuenta ${userId.slice(-6)}`;
-        return <Row key={userId} left={<Avatar name={name} size={38} />} title={name} right={<Button size="sm" variant="glass" onPress={() => void unblock(userId, name)}>Desbloquear</Button>} />;
+        const name = accounts?.find((account) => account.userId === userId)?.name ?? t.unnamed(userId.slice(-6));
+        return <Row key={userId} left={<Avatar name={name} size={38} />} title={name} right={<Button size="sm" variant="glass" onPress={() => void unblock(userId, name)}>{t.unblock}</Button>} />;
       })}
     </Card>
   );
 }
 
-const answers = [
-  ["¿Canal o chat?", "Si lo lee quien entra en el Entorno, es un Canal. Si solo lo lee quien tú invitas, es un chat."],
-  ["¿Mensaje, Entrada o wiki?", "Lo que pasa es un mensaje. Lo que publicas es una Entrada. Lo que se consulta es una página de wiki."],
-  ["¿Qué es una Máscara?", "Un personaje de un Entorno. Se elige al ir a hablar, tocando tu cara junto al texto. Tu perfil sigues siendo tú."],
-  ["¿Qué dicen el número y el punto?", "El número es para ti: alguien te ha hablado, mencionado o respondido. El punto solo dice que hay algo nuevo."],
-  ["¿Qué crea el +?", "Crea donde estás. Dentro de un Entorno, algo de ese Entorno; fuera, algo tuyo."],
-] as const;
 export function Help() {
-  const router = useRouter();
+  const router = useRouter(), { help, licences } = useText().settings;
   return (
     <>
       <Card><AppMap /></Card>
       <Card style={{ gap: 16 }}>
-        {answers.map(([question, answer]) => (
+        {help.answers.map(([question, answer]) => (
           <View key={question} style={{ gap: 3 }}>
             <T variant="subheading">{question}</T>
             <T variant="callout" tone="muted">{answer}</T>
           </View>
         ))}
       </Card>
-      <Card style={{ padding: 8 }}><Row icon="code" title="Código y licencias" subtitle="Nhur es código abierto" onPress={() => router.push(routes.licenses())} /></Card>
+      <Card style={{ padding: 8 }}><Row icon="code" title={licences.title} subtitle={licences.open} onPress={() => router.push(routes.licenses())} /></Card>
+    </>
+  );
+}
+
+const offered = Object.keys(languages) as Language[];
+export function LanguageChoice() {
+  const language = useLanguage(), { language: t } = useText().settings;
+  return (
+    <>
+      <Choice title={t.choose} detail={t.line} value={language} onChange={changeLanguage} options={offered.map((code) => [code, languages[code].name] as const)} />
+      {!languages[language].whole && <Notice>{t.partial}</Notice>}
     </>
   );
 }
@@ -170,12 +173,12 @@ export function Pending() {
 export function Account() {
   const session = useSession(), router = useRouter(), { demo } = useSocialStatus();
   const ownerId = useSocialSelector((s) => s.ownerId), waiting = useSocialSelector((s) => s.outbox.length);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false), { account: t } = useText();
   async function leave() {
     const accepted = demo || (await confirm({
-      title: "¿Cerrar la sesión?",
-      body: waiting ? `Tienes ${waiting} ${waiting === 1 ? "cambio" : "cambios"} sin enviar. Se guardan aquí y saldrán cuando vuelvas a entrar.` : "Podrás volver a entrar cuando quieras.",
-      action: "Cerrar sesión",
+      title: t.logOutAsk,
+      body: waiting ? t.logOutWaiting(waiting) : t.logOutLine,
+      action: t.logOut,
     }));
     if (!accepted) return;
     setBusy(true);
@@ -186,17 +189,17 @@ export function Account() {
   }
   return (
     <>
-      {demo && <Notice>Estás en la demostración. Todo se guarda en este dispositivo.</Notice>}
+      {demo && <Notice>{t.demo}</Notice>}
       <Card style={{ padding: 8 }}>
-        <Row icon="edit" title="Editar tu perfil" subtitle="Nombre, foto, portada y biografía" onPress={() => router.push(routes.editProfile())} />
-        {!demo && <Row icon="key" title="Cambiar la contraseña" subtitle="Te enviamos un enlace al correo" onPress={() => router.push("/forgot-password")} />}
-        {canConfigureBots(ownerId, demo) && <Row icon="bot" title="Bots" subtitle="Ayudantes para tus Entornos" onPress={() => router.push("/bots")} />}
-        <Row icon="archive" title="Tus datos" subtitle="Guarda una copia de lo tuyo o trae una" onPress={() => router.push(routes.export())} />
-        <Row icon="wand" title="Laboratorio visual" subtitle="Galería de temas, letras y luces" onPress={() => router.push(routes.lab())} />
+        <Row icon="edit" title={t.profile} subtitle={t.profileLine} onPress={() => router.push(routes.editProfile())} />
+        {!demo && <Row icon="key" title={t.password} subtitle={t.passwordLine} onPress={() => router.push("/forgot-password")} />}
+        {canConfigureBots(ownerId, demo) && <Row icon="bot" title={t.bots} subtitle={t.botsLine} onPress={() => router.push("/bots")} />}
+        <Row icon="archive" title={t.data} subtitle={t.dataLine} onPress={() => router.push(routes.export())} />
+        <Row icon="wand" title={t.lab} subtitle={t.labLine} onPress={() => router.push(routes.lab())} />
       </Card>
-      <Button full variant="glass" icon="logout" loading={busy} onPress={() => void leave()}>{demo ? "Salir de la demostración" : "Cerrar sesión"}</Button>
+      <Button full variant="glass" icon="logout" loading={busy} onPress={() => void leave()}>{demo ? t.leaveDemo : t.logOut}</Button>
       {!demo && <DeleteAccount key={ownerId} />}
-      <T variant="caption" tone="faint" align="center">Nhur · versión en desarrollo</T>
+      <T variant="caption" tone="faint" align="center">{t.version}</T>
     </>
   );
 }

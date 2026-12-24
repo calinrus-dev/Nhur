@@ -27,6 +27,7 @@ import { Rail } from "@/features/shell/rail";
 import { ConnectionPill, FirstFrame, LoadingVeil } from "@/features/shell/status";
 import { PlacesHost } from "@/features/shell/places";
 import { StatusSheetHost } from "@/features/shell/status-sheet";
+import { LanguageLoader } from "@/i18n";
 import { DevicePrefsLoader } from "@/hooks/use-device-prefs";
 import { CelebrationHost, ConfirmHost, GlowClockProvider, PortalHost, ThemeScope, ToastHost, useTheme, useWide } from "@/ui";
 import "@/global.css";
@@ -68,6 +69,7 @@ export default function RootLayout() {
                     {hydrated ? <Shell /> : <FirstFrame />}
                     <ConnectionPill />
                     <LoadingVeil />
+                    <LanguageLoader />
                     <DevicePrefsLoader />
                     <DrawerHost />
                     <CreateHost />

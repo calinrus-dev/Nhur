@@ -200,6 +200,8 @@ describe("care", () => {
     expect(ownPrivacy({ ...teen, privacy: { ...teen.privacy!, presence: "nobody" } }).presence).toBe("nobody");
     expect(ownDirectPolicy(teen)).toBe("existing");
     expect(privacyOptions(teen).directPolicy).not.toContain("shared");
+    // A screen that reads them again must not take them for new.
+    expect(privacyOptions({ ...teen })).toBe(privacyOptions(teen));
     rejects(teen, { type: "direct_policy", policy: "shared" });
     expect(applyMutation(teen, { type: "direct_policy", policy: "closed" }).ok).toBe(true);
     expect([21, 22, 7, 8].map((hour) => quietHour(teen, hour))).toEqual([false, true, true, false]);

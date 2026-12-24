@@ -6,6 +6,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { scheduleOnRN } from "react-native-worklets";
 import { create } from "zustand";
 import { withAlpha } from "@nhur/ui";
+import { useText } from "@/i18n";
 import { IconButton } from "./button";
 import { Glass } from "./glass";
 import { gradient } from "./gradient";
@@ -82,7 +83,7 @@ function useFocusTrap(id: string, open: boolean) {
 }
 
 function SheetSurface({ open, onClose, onGone, title, subtitle, footer, size = "auto", scroll = true, children }: PropsWithChildren<SheetProps & { onGone: () => void }>) {
-  const theme = useTheme(), insets = useSafeAreaInsets(), frame = useWindowDimensions();
+  const theme = useTheme(), insets = useSafeAreaInsets(), frame = useWindowDimensions(), { kit } = useText();
   const id = useId();
   const wide = frame.width >= 760, tall = size === "tall";
   const above = useStack(({ ids }) => (ids.includes(id) ? ids.length - 1 - ids.indexOf(id) : 0));
@@ -173,13 +174,13 @@ function SheetSurface({ open, onClose, onGone, title, subtitle, footer, size = "
   return (
     <View style={[StyleSheet.absoluteFill, wide ? s.centre : s.bottom]} accessibilityViewIsModal pointerEvents={open ? "auto" : "none"}>
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: theme.scrim }, scrim]}>
-        <Pressable accessibilityLabel="Cerrar" tabIndex={-1} style={StyleSheet.absoluteFill} onPress={onClose} />
+        <Pressable accessibilityLabel={kit.close} tabIndex={-1} style={StyleSheet.absoluteFill} onPress={onClose} />
       </Animated.View>
       <Animated.View
         ref={panelRef}
         role="dialog"
         aria-modal
-        aria-label={title ?? "Panel"}
+        aria-label={title ?? kit.panel}
         tabIndex={web ? -1 : undefined}
         onAccessibilityEscape={onClose}
         style={[s.panel, web && s.quiet, panel]}
@@ -197,7 +198,7 @@ function SheetSurface({ open, onClose, onGone, title, subtitle, footer, size = "
                       <T variant="heading">{title}</T>
                       {!!subtitle && <T variant="caption" tone="muted">{subtitle}</T>}
                     </View>
-                    <IconButton icon="close" label="Cerrar" size="sm" onPress={onClose} />
+                    <IconButton icon="close" label={kit.close} size="sm" onPress={onClose} />
                   </View>
                 )}
               </View>

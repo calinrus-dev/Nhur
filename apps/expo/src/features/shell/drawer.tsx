@@ -12,8 +12,9 @@ import { StreakFlame } from "@/features/rewards/flame";
 import { daysText } from "@/features/rewards/streaks";
 import { useVisits } from "@/features/rewards/use-visits";
 import { useSocialActions, useSocialSelector } from "@/features/social/social-context";
+import { useText } from "@/i18n";
 import { AvatarStack, durations, easeOut, Glass, Icon, MemberAvatar, MemberName, Press, routes, Row, Segmented, springs, T, useTheme } from "@/ui";
-import { openStatus, presenceNames } from "./status-sheet";
+import { openStatus } from "./status-sheet";
 
 const useDrawer = create<{ open: boolean }>(() => ({ open: false }));
 /** Side panel with what is yours and nobody else sees. */
@@ -123,7 +124,7 @@ function Panel() {
   const masks = useSocialSelector((s) => (s.masks ?? []).filter((mask) => mask.ownerId === s.ownerId && !mask.archived));
   const status = useSocialSelector((s) => s.profile.card?.status), presence = useSocialSelector((s) => s.privacy?.status ?? "online");
   const mode = useSocialSelector((s) => s.mode);
-  const { streak, done, visits } = useVisits();
+  const { streak, done, visits } = useVisits(), { presence: presenceNames } = useText().shell;
   const go = (href: Href) => {
     close();
     router.push(href);

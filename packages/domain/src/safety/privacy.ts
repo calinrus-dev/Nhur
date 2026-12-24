@@ -10,17 +10,17 @@ export const defaultPrivacy: PrivacyPreferences = {
   sounds: false,
   soundVolume: 0.5,
 };
+// Kept apart so each reading gives the same lists: a selector that finds new ones every time never settles.
+const forMinors = {
+  presence: ["mutual", "private", "nobody"], receipts: ["mutual", "private", "none"],
+  directMessages: ["invite", "nobody"], directPolicy: ["existing", "closed"],
+} as const;
+const forAdults = {
+  presence: ["everyone", "private", "nobody"], receipts: ["all", "private", "none"],
+  directMessages: ["everyone", "invite", "nobody"], directPolicy: ["shared", "existing", "closed"],
+} as const;
 /** Options from more open to more closed. A minor cannot choose the ones that open to strangers. */
-export const privacyOptions = (state: Pick<SocialState, "age">) =>
-  isMinor(state)
-    ? ({
-        presence: ["mutual", "private", "nobody"], receipts: ["mutual", "private", "none"],
-        directMessages: ["invite", "nobody"], directPolicy: ["existing", "closed"],
-      } as const)
-    : ({
-        presence: ["everyone", "private", "nobody"], receipts: ["all", "private", "none"],
-        directMessages: ["everyone", "invite", "nobody"], directPolicy: ["shared", "existing", "closed"],
-      } as const);
+export const privacyOptions = (state: Pick<SocialState, "age">) => (isMinor(state) ? forMinors : forAdults);
 /** What really applies to this account: its choice, or the closest one that its age allows. */
 export function ownPrivacy(state: Pick<SocialState, "age" | "privacy">): PrivacyPreferences {
   const chosen = state.privacy ?? defaultPrivacy;

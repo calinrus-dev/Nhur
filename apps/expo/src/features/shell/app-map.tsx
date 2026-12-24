@@ -1,25 +1,21 @@
 import { View } from "react-native";
+import { useText } from "@/i18n";
 import { changeDevicePrefs, useDevicePrefs, useDevicePrefsReady } from "@/hooks/use-device-prefs";
-import { Button, Card, Icon, T, useTheme, type IconName } from "@/ui";
+import { Button, Card, Icon, T, useTheme } from "@/ui";
 
-const places: { icon: IconName; title: string; line: string }[] = [
-  { icon: "global", title: "Global es la plaza", line: "Lo que publica la gente de todo Nhur." },
-  { icon: "spaces", title: "Cada Entorno es una casa", line: "Con sus Canales para hablar, su wiki y su gente." },
-  { icon: "chats", title: "Los Chats son tuyos", line: "Mensajes privados, solo con quien tú eliges." },
-];
 /** The whole app in three lines. */
 export function AppMap() {
-  const theme = useTheme();
+  const theme = useTheme(), { map } = useText().shell;
   return (
     <View style={{ gap: 14 }}>
-      {places.map(({ icon, title, line }) => (
-        <View key={icon} style={{ flexDirection: "row", alignItems: "center", gap: 13 }}>
+      {(["global", "spaces", "chats"] as const).map((place) => (
+        <View key={place} style={{ flexDirection: "row", alignItems: "center", gap: 13 }}>
           <View style={{ width: 42, height: 42, borderRadius: theme.radius.sm, alignItems: "center", justifyContent: "center", backgroundColor: theme.wash }}>
-            <Icon name={icon} size={21} color={theme.accentInk} />
+            <Icon name={place} size={21} color={theme.accentInk} />
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
-            <T variant="label" weight="semibold">{title}</T>
-            <T variant="caption" tone="muted">{line}</T>
+            <T variant="label" weight="semibold">{map[place][0]}</T>
+            <T variant="caption" tone="muted">{map[place][1]}</T>
           </View>
         </View>
       ))}
@@ -28,13 +24,13 @@ export function AppMap() {
 }
 /** Shown until it is closed once. Afterwards it stays in Settings, in Help. */
 export function FirstMap() {
-  const seen = useDevicePrefs((prefs) => prefs.mapSeen), ready = useDevicePrefsReady();
+  const seen = useDevicePrefs((prefs) => prefs.mapSeen), ready = useDevicePrefsReady(), { map } = useText().shell;
   if (!ready || seen) return null;
   return (
     <Card>
-      <T variant="heading">Así se mueve uno por aquí</T>
+      <T variant="heading">{map.title}</T>
       <AppMap />
-      <Button size="sm" variant="glass" onPress={() => changeDevicePrefs(() => ({ mapSeen: true }))}>Entendido</Button>
+      <Button size="sm" variant="glass" onPress={() => changeDevicePrefs(() => ({ mapSeen: true }))}>{map.done}</Button>
     </Card>
   );
 }

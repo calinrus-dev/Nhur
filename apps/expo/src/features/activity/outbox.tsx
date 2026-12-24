@@ -2,33 +2,17 @@ import { useState } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
 import { randomUUID } from "expo-crypto";
-import { relativeTime, type OutboxItem } from "@nhur/domain";
+import type { OutboxItem } from "@nhur/domain";
 import { useSocialActions, useSocialSelector, useSocialStatus } from "@/features/social/social-context";
+import { useFormat, useText } from "@/i18n";
 import { Button, Empty, Notice, Row, toast } from "@/ui";
 
-const operations: Partial<Record<OutboxItem["payload"]["type"], string>> = {
-  create_space: "Crear un Entorno",
-  create_channel: "Crear un Canal",
-  join: "Entrar en un Entorno",
-  entry: "Publicar una Entrada",
-  entry_edit: "Editar una Entrada",
-  message: "Enviar un mensaje",
-  direct_message: "Enviar un directo",
-  profile: "Actualizar tu perfil",
-  profile_card: "Actualizar tu perfil",
-  report: "Enviar una denuncia",
-  comment_save: "Comentar",
-  check_in: "Fichar en un Entorno",
-  mask_save: "Guardar una Máscara",
-  space_update: "Cambiar un Entorno",
-  channel_update: "Cambiar un Canal",
-  wiki_page_save: "Guardar una página de la wiki",
-};
 /** Changes waiting to reach the server. */
 export function Outbox({ onLeave }: { onLeave?: () => void }) {
   const router = useRouter(), { demo, online } = useSocialStatus(), { update, sync } = useSocialActions();
   const queue = useSocialSelector((s) => s.outbox), synced = useSocialSelector((s) => s.lastSyncedAt);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState(false), { outbox: t } = useText().account, { ago } = useFormat();
+  const names: Partial<Record<OutboxItem["payload"]["type"], string>> = t.operations;
   async function retry() {
     setBusy(true);
     const result = await update((s) => ({ ...s, outbox: s.outbox.map((item) => ({ ...item, attempts: 0, nextAttemptAt: 0, status: "pending" as const, error: null })) }));
@@ -45,17 +29,17 @@ export function Outbox({ onLeave }: { onLeave?: () => void }) {
     router.push({ pathname: "/compose", params: { draft: id } });
   }
   if (!queue.length)
-    return <Empty icon="checkAll" title="Nada pendiente" body={demo ? "En la demostración no se envía nada fuera de este dispositivo." : synced ? `Todo enviado. Última actualización ${relativeTime(synced).toLowerCase()}.` : "Todo lo que hagas saldrá en cuanto haya conexión."} />;
+    return <Empty icon="checkAll" title={t.empty} body={demo ? t.emptyDemo : synced ? t.emptySynced(ago(synced).toLowerCase()) : t.emptyOffline} />;
   return (
     <View style={{ gap: 12 }}>
       {queue.map((item) => (
         <View key={item.id} style={{ gap: 8 }}>
-          <Row icon={item.status === "failed" ? "alert" : "clock"} danger={item.status === "failed"} title={operations[item.payload.type] ?? "Guardar un cambio"} subtitle={item.status === "failed" ? "Necesita que lo revises" : item.attempts ? `${item.attempts} intentos` : online ? "En cola" : "Saldrá cuando vuelva la conexión"} />
+          <Row icon={item.status === "failed" ? "alert" : "clock"} danger={item.status === "failed"} title={names[item.payload.type] ?? t.other} subtitle={item.status === "failed" ? t.failed : item.attempts ? t.attempts(item.attempts) : online ? t.queued : t.offline} />
           {!!item.error && <Notice tone="danger">{item.error}</Notice>}
-          {item.status === "failed" && item.payload.type === "entry" && <Button size="sm" variant="glass" icon="feather" onPress={() => void recover(item)}>Pasarla a borradores</Button>}
+          {item.status === "failed" && item.payload.type === "entry" && <Button size="sm" variant="glass" icon="feather" onPress={() => void recover(item)}>{t.toDrafts}</Button>}
         </View>
       ))}
-      <Button full variant="glass" icon="refresh" loading={busy} onPress={() => void retry()}>Reintentar ahora</Button>
+      <Button full variant="glass" icon="refresh" loading={busy} onPress={() => void retry()}>{t.retry}</Button>
     </View>
   );
 }

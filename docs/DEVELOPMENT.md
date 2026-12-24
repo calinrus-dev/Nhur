@@ -52,11 +52,21 @@ Run `npm run export:web` and `npm run export:native` before merging changes to r
 
 Use `npm run check:expo` after dependency edits. For SDK-compatible updates use `npx expo install --fix`, review package.json and package-lock.json, and rerun checks.
 
+## Texts and languages
+
+What a person reads or hears lives in `apps/expo/src/i18n`, with one folder for each language. Components read it with `useText()`, code outside of them with `text()`, and numbers and dates go through `useFormat()`. A text with a value inside is a function, so each language orders its words and its plurals.
+
+Write each language as someone who speaks it would say it, instead of translating word by word. The names stay fixed: Entorno is Space, Canal is Channel, Entrada is Entry and Máscara is Mask. A text missing in one language does not compile.
+
+Lint fails when a text stays outside the catalog. The files that still have theirs inside are in `scripts/text-pending.json`: take a file out when you move its texts, and never add one. The demonstration and the gallery at `/lab` are left out.
+
+A language that is not complete says so in Settings and nobody gets it without choosing it.
+
 ## Working agreement
 
 One deliverable per change, in a branch with a descriptive name. Preserve unrelated work. Commit lockfile changes with dependency changes.
 
-Use English identifiers and technical contracts; Spanish product copy. See [Contributing](../CONTRIBUTING.md) and [Architecture](ARCHITECTURE.md).
+Use English identifiers and technical contracts. Product copy goes in the catalog, in Spanish and English. See [Contributing](../CONTRIBUTING.md) and [Architecture](ARCHITECTURE.md).
 
 ## Troubleshooting
 
