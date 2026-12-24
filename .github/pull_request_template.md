@@ -16,4 +16,4 @@ Mention migrations, offline behavior, authorization, accessibility, or rollout d
 ## Agreement
 
 - [ ] First contribution: I accept the [contributor agreement](https://github.com/calinrus-dev/Nhur/blob/main/CLA.md). What I send stays mine, and Nhur keeps it for good.
-- [ ] Every commit is signed with `git commit -s`, and I have named anything here that is not mine or that a tool generated.
+- [ ] Every commit is signed with `git commit -s` (`Signed-off-by:`), and if an AI model materially contributed, I ended the PR with one line naming the exact model (`AI: <exact model>`, e.g. `AI: Claude Opus 5.6`)—no `Co-Authored-By:` or `Generated with` footers.
