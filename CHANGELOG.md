@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- New navigation with five destinations, Home, Explore, Chats, Notices and You, and the Spaces beside them. A Space fills the window with its five parts, and the menu and its Channels fold into buttons that can be pinned from 600 points. Existing links still lead to their place.
+- Whoever looks after a Space finds everything in Team, with the cases that wait.
 - Added a catalog of texts in Spanish and English, starting with Settings, the status and the common controls. The language is chosen in Settings, and lint rejects any new text outside the catalog.
 - Glass, glow and motion are three separate switches over a solid interface, with four named combinations. The device picks one until the person does, and a Space can no longer turn on what someone turned off.
 - Onest is the letter of Nhur, with Latin and Cyrillic. Spaces keep the letter they chose for their titles.

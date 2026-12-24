@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { maskIsShut, ratingRole, type SocialMask } from "@nhur/domain";
 import { openCopySheet } from "@/features/packs";
 import { openExport } from "@/features/portability";

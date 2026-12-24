@@ -10,8 +10,9 @@ export default function TabsLayout() {
       screenOptions={{ headerShown: false, animation: theme.motion ? "shift" : "none", sceneStyle: { backgroundColor: theme.canvas } }}
     >
       <Tabs.Screen name="global" />
-      <Tabs.Screen name="spaces" />
+      <Tabs.Screen name="explore" />
       <Tabs.Screen name="chats" />
+      <Tabs.Screen name="notifications" />
       <Tabs.Screen name="profile" />
     </Tabs>
   );

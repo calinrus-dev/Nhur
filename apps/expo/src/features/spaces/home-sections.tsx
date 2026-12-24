@@ -1,6 +1,6 @@
 import { createContext, useContext, useState, type PropsWithChildren, type ReactNode } from "react";
 import { Linking, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import {
   canReadEntry,
   homeSectionNames,

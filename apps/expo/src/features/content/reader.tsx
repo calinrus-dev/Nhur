@@ -28,7 +28,6 @@ export interface ReaderProps {
   aside?: ReactNode;
   actions?: ReactNode;
   footer?: ReactNode;
-  dock?: ReactNode;
   /** Opens the page at what follows the text. */
   startAfter?: boolean;
   /** What covers the page until it is opened. An Entry finds its own by `entryId`. */
@@ -74,7 +73,7 @@ export function Reader({ veil: given, ...props }: ReaderProps) {
     />
   );
 }
-function Page({ title, spaceId, channelId, actions, footer, dock, ...page }: Omit<ReaderProps, "veil">) {
+function Page({ title, spaceId, channelId, actions, footer, ...page }: Omit<ReaderProps, "veil">) {
   const progress = useSharedValue(0), wide = useWide();
   const [index, setIndex] = useState(false);
   const sections = page.blocks ? documentSections(page.blocks) : [];
@@ -85,7 +84,6 @@ function Page({ title, spaceId, channelId, actions, footer, dock, ...page }: Omi
       channelId={channelId}
       scroll={false}
       footer={footer}
-      dock={dock}
       header={
         <ReaderHeader title={title} progress={progress}>
           {!wide && sections.length > 2 && <IconButton icon="list" label="Índice" onPress={() => setIndex(true)} />}
@@ -114,7 +112,7 @@ function ReaderHeader({ title, progress, children }: { title: string; progress: 
     </View>
   );
 }
-function ReaderPage({ picture, hero, lead, blocks, locked, entryId, after, aside, startAfter = false, progress, index, onIndex }: Omit<ReaderProps, "veil" | "title" | "spaceId" | "channelId" | "actions" | "footer" | "dock"> & {
+function ReaderPage({ picture, hero, lead, blocks, locked, entryId, after, aside, startAfter = false, progress, index, onIndex }: Omit<ReaderProps, "veil" | "title" | "spaceId" | "channelId" | "actions" | "footer"> & {
   progress: SharedValue<number>;
   index: boolean;
   onIndex: (open: boolean) => void;

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { LegendList } from "@legendapp/list/react-native";
 import { randomUUID } from "expo-crypto";
 import { create } from "zustand";
@@ -8,7 +8,7 @@ import { foldText, groupLimits, type SocialConversation } from "@nhur/domain";
 import { useConversationList } from "@/data/social/selectors";
 import { useAreaReady } from "@/features/social/areas";
 import { useSocialActions, useSocialSelector, useSocialStatus } from "@/features/social/social-context";
-import { Button, Chip, confirm, Empty, Field, Icon, MemberAvatar, Press, routes, Row, ScrollRow, SearchField, Sheet, T, toast, useTheme, useWide } from "@/ui";
+import { Button, Chip, confirm, Empty, Field, Icon, MemberAvatar, Press, routes, Row, ScrollRow, SearchField, Sheet, T, toast, useTheme } from "@/ui";
 import { useMemberNames } from "./people";
 
 type Mode = { kind: "direct" } | { kind: "group"; id: string | null };
@@ -20,8 +20,8 @@ const close = () => useNewChat.setState({ open: false });
 
 /** Wide screens open private conversations next to their list. */
 export function useOpenChat() {
-  const router = useRouter(), wide = useWide();
-  return (id: string) => router.push(wide ? routes.chats(id) : routes.chat(id));
+  const router = useRouter();
+  return (id: string) => router.push(routes.chat(id));
 }
 
 export function NewChatHost() {

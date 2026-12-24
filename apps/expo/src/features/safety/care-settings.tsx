@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import {
   reasonNames, sensitiveReasons, setSensitiveChoice,
   type AgeRecord, type SensitiveChoice, type SensitiveReason, type SocialState,

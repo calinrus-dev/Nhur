@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { backdropKinds, identityLimits as max, type BackdropKind, type PictureRef, type ThemeSpec } from "@nhur/domain";
 import { useSocialActions, useSocialSelector, useSocialStatus } from "@/features/social/social-context";
 import { useIsMember, useOwnerId, useSpace } from "@/data/social/selectors";

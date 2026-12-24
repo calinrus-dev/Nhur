@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import Head from "expo-router/head";
 import { Button, Empty, routes, Screen, ScreenHeader } from "@/ui";
 
@@ -9,7 +9,7 @@ export default function NotFoundScreen() {
       <Head>
         <meta name="robots" content="noindex" />
       </Head>
-      <Empty icon="compass" title="Aquí no hay nada" body="El enlace puede estar incompleto o haber cambiado." action={{ children: "Ir a Global", onPress: () => router.replace(routes.global()) }} />
+      <Empty icon="compass" title="Aquí no hay nada" body="El enlace puede estar incompleto o haber cambiado." action={{ children: "Ir a Inicio", onPress: () => router.replace(routes.global()) }} />
       <Button variant="ghost" icon="search" onPress={() => router.replace(routes.search())} style={{ alignSelf: "center" }}>Buscar en Nhur</Button>
     </Screen>
   );

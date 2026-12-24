@@ -1,14 +1,15 @@
-import { useEffect, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams } from "expo-router";
+import { useIsFocused, useLocalSearchParams } from "expo-router";
 import { LegendList } from "@legendapp/list/react-native";
 import { changeConversationFolders, conversationKey, foldText, hasConversationMark, markConversation, messageLine, messageSpeaker, personalFolders, type ConversationMark, type SocialState } from "@nhur/domain";
 import { useConversationList, type ConversationSummary } from "@/data/social/selectors";
 import { MainHeader } from "@/features/shell/headers";
 import { useSignals } from "@/features/shell/unread";
+import { useRouter } from "@/hooks/use-router";
+import { useText } from "@/i18n";
 import { useSocialActions, useSocialSelector, useSocialStatus } from "@/features/social/social-context";
-import { ActionSheet, Button, Empty, IconButton, PageTabs, Screen, SearchField, Skeleton, T, useScreen, useScreenScroll, useTheme, useWide, type IconName } from "@/ui";
-import { Conversation } from "./conversation";
+import { ActionSheet, Button, Empty, IconButton, PageTabs, routes, Screen, SearchField, Skeleton, T, useScreen, useScreenScroll, useTheme, type IconName } from "@/ui";
 import { InboxRow } from "./inbox-row";
 import { FolderSheet, useLocalChange } from "./inbox-sheets";
 import { openNewMessage, useOpenChat } from "./new-chat";
@@ -16,9 +17,19 @@ import { openNewMessage, useOpenChat } from "./new-chat";
 type Filter = "all" | "unread" | "groups" | `folder:${string}`;
 
 export function InboxScreen() {
-  const wide = useWide(), theme = useTheme(), openChat = useOpenChat();
+  const openChat = useOpenChat(), router = useRouter(), { nav: t } = useText();
   const { open } = useLocalSearchParams<{ open?: string }>();
-  const selected = wide ? open : undefined;
+  // Addresses that used to open a conversation beside the list.
+  const { ready } = useSocialStatus(), focused = useIsFocused(), forwarded = useRef<string>(undefined);
+  const forward = useEffectEvent((id: string) => {
+    // On the way back it is already seen, and the address is cleaned.
+    if (forwarded.current === id) return router.setParams({ open: undefined });
+    forwarded.current = id;
+    router.push(routes.chat(id));
+  });
+  useEffect(() => {
+    if (open && focused && ready) forward(open);
+  }, [focused, open, ready]);
   const [wantedFilter, setFilter] = useState<Filter>("all");
   const everything = useConversationList(), folders = useSocialSelector(personalFolders);
   // Channels live in their Space. Here there are only people.
@@ -31,29 +42,16 @@ export function InboxScreen() {
   ];
   // A folder can disappear, or the last group be left, while it is chosen.
   const filter = tabs.some((tab) => tab.value === wantedFilter) ? wantedFilter : "all";
-  const inbox = (
+  return (
     <Screen
-      title="Chats"
+      title={t.places.chats}
       scroll={false}
       dock
-      header={<MainHeader title="Chats" right={wide && <IconButton icon="edit" label="Nuevo mensaje" onPress={openNewMessage} />} />}
+      header={<MainHeader title={t.places.chats} right={<IconButton icon="edit" label={t.write} onPress={openNewMessage} />} />}
       sticky={<PageTabs label="Filtrar chats" options={tabs} value={filter} onChange={setFilter} />}
     >
-      <InboxList filter={filter} everything={everything} chats={chats} selected={selected} onOpen={openChat} />
+      <InboxList filter={filter} everything={everything} chats={chats} onOpen={openChat} />
     </Screen>
-  );
-  if (!wide) return inbox;
-  return (
-    <View style={{ flex: 1, flexDirection: "row", backgroundColor: theme.canvas }}>
-      <View style={{ width: 384, borderRightWidth: 1, borderRightColor: theme.line }}>{inbox}</View>
-      <View style={{ flex: 1, minWidth: 0 }}>
-        {selected ? <Conversation id={selected} embedded /> : (
-          <Screen title="Chats" contentStyle={{ flexGrow: 1, justifyContent: "center" }}>
-            <Empty icon="chats" title="Elige una conversación" body="Se abre aquí, al lado de la lista." action={{ children: "Nuevo mensaje", icon: "edit", onPress: openNewMessage }} />
-          </Screen>
-        )}
-      </View>
-    </View>
   );
 }
 
@@ -69,7 +67,7 @@ function useMinute() {
 type Item = { kind: "title"; id: string; title: string } | { kind: "chat"; id: string; chat: ConversationSummary };
 /** With fewer, looking is faster than writing. */
 const SEARCH_FROM = 8;
-function InboxList({ filter, everything, chats, selected, onOpen }: { filter: Filter; everything: ConversationSummary[]; chats: ConversationSummary[]; selected?: string; onOpen: (id: string) => void }) {
+function InboxList({ filter, everything, chats, onOpen }: { filter: Filter; everything: ConversationSummary[]; chats: ConversationSummary[]; onOpen: (id: string) => void }) {
   const theme = useTheme(), { top, bottom } = useScreen(), onScroll = useScreenScroll();
   const { ready } = useSocialStatus(), { markConversationRead } = useSocialActions(), change = useLocalChange();
   const folders = useSocialSelector(personalFolders), signals = useSignals();
@@ -120,7 +118,7 @@ function InboxList({ filter, everything, chats, selected, onOpen }: { filter: Fi
     <>
       <LegendList
         data={rows}
-        extraData={[selected, pinned, muted, signals, now]}
+        extraData={[pinned, muted, signals, now]}
         getItemType={(item) => item.kind}
         keyExtractor={(item) => item.id}
         estimatedItemSize={84}
@@ -157,7 +155,6 @@ function InboxList({ filter, everything, chats, selected, onOpen }: { filter: Fi
                 pinned={pinned.includes(item.id)}
                 muted={muted.includes(item.id)}
                 calls={item.kind !== "channel" || !!signals.channels[item.id]?.calls}
-                selected={selected === item.id}
                 live={index < 10}
                 onOpen={() => onOpen(item.id)}
                 onMore={() => { setMenu(item); setMenuOpen(true); }}

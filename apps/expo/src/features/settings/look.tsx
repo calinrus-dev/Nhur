@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import type { Appearance, ThemeSpec } from "@nhur/domain";
 import { globalThemeSpec, mixHex } from "@nhur/ui";
 import { useMember, useOwnerId } from "@/data/social/selectors";

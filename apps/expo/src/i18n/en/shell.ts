@@ -14,9 +14,7 @@ export const shell: Catalog["shell"] = {
     ideas: [["🌙", "Drawing"], ["✍️", "Writing"], ["🎲", "In a game"], ["🎧", "Listening to music"], ["📚", "Studying"], ["☕", "Back soon"], ["💬", "Up for a chat"], ["😴", "Resting"]],
   },
   map: {
-    title: "How to get around",
-    done: "Got it",
-    global: ["Global is the town square", "What people post all over Nhur."],
+    global: ["Home brings it together", "What waits for you and what people post. Your Spaces sit next to it."],
     spaces: ["Every Space is a home", "With Channels to talk in, a wiki and its own people."],
     chats: ["Chats are yours", "Private messages, only with people you choose."],
   },

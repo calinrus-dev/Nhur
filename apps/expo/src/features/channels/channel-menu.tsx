@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { create } from "zustand";
 import { hasConversationMark, hasSpacePermission, markConversation } from "@nhur/domain";
 import { useChannel, useConversationList } from "@/data/social/selectors";

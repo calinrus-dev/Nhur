@@ -32,13 +32,11 @@ Lo que se pide a tres de ellas:
 
 ### La interfaz definitiva
 
-La navegación se decidió con maquetas y se prueba en un teléfono según se construye. El [mapa](EXPERIENCE_MAP.md) recogerá el resultado.
+La navegación se decidió con maquetas y ya está en la app. El [mapa](EXPERIENCE_MAP.md) la describe, y falta probarla en un teléfono y una tablet.
 
-- Dónde va cada cosa. Está decidido: [cinco destinos fijos con los Entornos a su lado, y dentro de un Entorno los paneles se recogen](decisions/0005-adaptive-navigation.md). El panel que salía de tu cara desaparece. Cada destino tiene una sola entrada principal.
-- El paso de Global a Entornos se siente raro, y la tarjeta «Así se mueve uno por aquí» explica con texto lo que debería entenderse al verlo.
-- El panel no sigue al dedo al abrirse. `EdgeSwipe` reconoce el gesto y lanza una animación aparte; al cerrar sí lo sigue. Se quita con el panel; los gestos que queden se mueven con el dedo en los dos sentidos.
+- Dónde va cada cosa. Hecho: [cinco destinos fijos con los Entornos a su lado, y dentro de un Entorno los paneles se recogen](decisions/0005-adaptive-navigation.md). El panel que salía de tu cara ha desaparecido. Falta que cada persona ordene sus Entornos.
 - Hecho: la vibración se reserva para lo que cambia algo, como enviar, reaccionar o fichar. Antes vibraba todo lo que se pulsaba.
-- Los textos se cortaban. Desde el 24 de diciembre de 2026 los controles comunes crecen, pasan a otra línea o se recolocan, y en 24 pantallas medidas en navegador solo queda corto el rótulo de la barra de abajo, que cambia con la navegación. Falta comprobar las Entradas en todos los anchos y verlo en el teléfono de prueba, que usa la letra al 160 %. Se comprueba a 320, 412 y 840 puntos, con la letra al 100 %, al 130 % y al 160 %.
+- Los textos se cortaban. Desde el 24 de diciembre de 2026 los controles comunes crecen, pasan a otra línea o se recolocan, y en las pantallas medidas en navegador solo lleva puntos suspensivos lo que escribe la gente. Falta comprobar las Entradas en todos los anchos y verlo en el teléfono de prueba, que usa la letra al 160 %. Se comprueba a 320, 412 y 840 puntos, con la letra al 100 %, al 130 % y al 160 %.
 - Faltan gestos. Un aviso ya se desliza para marcarlo como leído, igual que un chat de la lista; falta poder quitarlo. Se revisa qué más se resuelve deslizando: cambiar de pestaña, cerrar una hoja, volver o responder. El mismo gesto hace lo mismo en toda la app, sigue al dedo, se puede deshacer y tiene un botón equivalente.
 - Mantener pulsado abre siempre lo que esa persona puede hacer con lo que tiene debajo: un mensaje, una Entrada, un Canal, un Entorno, alguien de la lista o un aviso. El menú sale de sus [permisos](GOVERNANCE.md): quien modera ve retirar, silenciar o fijar, y a quien no puede no se le enseñan apagadas. Las mismas acciones están también en un botón visible.
 - Las animaciones cuentan de dónde sale algo y adónde va, y se cortan si la persona toca otra cosa. Se apagan con el movimiento reducido.
@@ -54,7 +52,7 @@ Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a 
 
 #### Idiomas
 
-El catálogo existe desde el 24 de diciembre de 2026, con español e inglés en los controles comunes, el estado y casi todos los Ajustes. El inglés se elige en Ajustes y avisa de que está a medias; falta que lo lea alguien que lo hable. Quedan 259 archivos con sus textos dentro, apuntados en `scripts/text-pending.json`, y la CI falla si aparece uno nuevo. Seguir el idioma del teléfono espera a que el inglés esté completo, para que nadie se encuentre media app en cada idioma. La regla para lo que falta: lo que se rehaga nace ya con sus textos en un catálogo, y así no se toca dos veces.
+El catálogo existe desde el 24 de diciembre de 2026, con español e inglés en los controles comunes, el estado y casi todos los Ajustes. El inglés se elige en Ajustes y avisa de que está a medias; falta que lo lea alguien que lo hable. Quedan 249 archivos con sus textos dentro, apuntados en `scripts/text-pending.json`, y la CI falla si aparece uno nuevo. Seguir el idioma del teléfono espera a que el inglés esté completo, para que nadie se encuentre media app en cada idioma. La regla para lo que falta: lo que se rehaga nace ya con sus textos en un catálogo, y así no se toca dos veces.
 
 - Primero español e inglés, completos los dos. Después portugués de Brasil, y luego francés, ruso y alemán. El árabe va al final porque cambia el sentido de lectura, pero desde el principio se maqueta con inicio y fin en vez de izquierda y derecha. Son los siete idiomas que tuvo [Amino](https://en.wikipedia.org/wiki/Amino_(app)); el orden se revisa con la gente que llegue.
 - Los textos de ahora no se traducen. Los de la interfaz se escriben de nuevo con cada pantalla que se rehace, y los de la demostración, desde cero.

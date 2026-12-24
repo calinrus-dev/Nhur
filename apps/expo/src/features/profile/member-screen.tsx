@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { Redirect, useLocalSearchParams } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import { useMember, useOwnerId, useSpace } from "@/data/social/selectors";
 import { useSocialActions, useSocialSelector } from "@/features/social/social-context";
 import { shareLink } from "@/features/content/share";
-import { ActionSheet, Button, Empty, IconButton, PageTabs, routes, Screen, ScreenHeader, toast, useWide } from "@/ui";
+import { ActionSheet, Button, Empty, IconButton, PageTabs, Relocate, routes, Screen, ScreenHeader, toast, useWide } from "@/ui";
 import { InCommon } from "./in-common";
 import { InviteTo, useInvitableSpaces } from "./invite-to";
 import { ReportSheet, useBlock, useFollow, useTeamActions } from "./person-parts";
@@ -28,7 +28,7 @@ export function MemberScreen() {
   const [panel, setPanel] = useState<"menu" | "report" | "invite" | null>(null);
   const close = () => setPanel(null);
 
-  if (userId && userId === ownerId) return <Redirect href={routes.profile(spaceId)} />;
+  if (userId && userId === ownerId) return <Relocate href={routes.profile(spaceId)} />;
   const unblock = async () => {
     const result = await mutate({ type: "unblock", userId });
     if (!result.ok) toast.error(result.error.message);
@@ -39,7 +39,7 @@ export function MemberScreen() {
         {blocked ? (
           <Empty icon="ban" title="Has bloqueado esta cuenta" body="No verás nada suyo hasta que la desbloquees." action={{ children: "Desbloquear", onPress: () => void unblock() }} />
         ) : (
-          <Empty icon="user" title="Perfil no disponible" body="El enlace no indica a quién quieres ver." action={{ children: "Ir a Global", href: routes.global() }} />
+          <Empty icon="user" title="Perfil no disponible" body="El enlace no indica a quién quieres ver." action={{ children: "Ir a Inicio", href: routes.global() }} />
         )}
       </Screen>
     );

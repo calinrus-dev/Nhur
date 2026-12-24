@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter, type Href } from "expo-router";
+import type { Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import {
   hasSpacePermission, permissionNames, plainPieces, planPieces, previewIds, replacingSteps, type PackPlan, type PlanStep, type SocialSpace, type SocialState,

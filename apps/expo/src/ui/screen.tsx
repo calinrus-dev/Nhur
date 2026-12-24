@@ -1,30 +1,33 @@
-import { createContext, useCallback, useContext, useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from "react";
 import { Platform, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from "react-native";
-import { useFocusEffect, useIsFocused, useRouter, type Href } from "expo-router";
+import { useIsFocused, type Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import Head from "expo-router/head";
 import { StatusBar } from "expo-status-bar";
-import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue, type SharedValue } from "react-native-reanimated";
+import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue, withTiming, type SharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { create } from "zustand";
 import type { ThemeSpec } from "@nhur/domain";
 import { useText } from "@/i18n";
-import { useViewportWidth } from "@/hooks/use-viewport-width";
 import { Backdrop, BackdropPlayback } from "./backdrop";
 import { IconButton } from "./button";
 import { Glass, GlassTarget, GlassTargetContext, useGlassStage, Veil } from "./glass";
 import { LightSweep, ScrollLightContext } from "./glow";
+import { durations } from "./motion";
+import { usePane } from "./size";
 import { T } from "./text";
 import { ThemeScope, useLetterScale, useTheme } from "./theme";
 
 const web = Platform.OS === "web";
-/** From this width the app shows its side rail instead of the floating dock. */
-export const WIDE = 900;
-export const useWide = () => useViewportWidth() >= WIDE;
+/** Off for a page that is beside the one in view, such as the next Space while the finger moves. */
+export const PageActiveContext = createContext(true);
+/** Height of the bar of destinations, which grows with the letters and folds inside a Space. Zero where there is none. */
+export const useDockHeight = create<{ height: number }>(() => ({ height: 0 }));
 /** Room for a title of two lines, or a title and what goes under it, whatever the size of the letters. */
 const useBars = () => {
   const letters = useLetterScale();
   return { header: Math.max(58, Math.round(46 * letters + 12)), sticky: Math.max(50, Math.round(20 * letters + 26)) };
 };
-const DOCK_HEIGHT = 84;
 /** How far above a floating bar the content starts to go out. */
 const VEIL = 30;
 
@@ -35,6 +38,8 @@ interface ScreenFrame {
   /** Of the whole screen, without the side navigation. */
   width: number;
   scrollY: SharedValue<number>;
+  /** Material behind the top bars: its height, and how far down the page it starts to be needed. */
+  bar: { height: number; from: number };
 }
 const FrameContext = createContext<ScreenFrame | null>(null);
 export function useScreen() {
@@ -78,10 +83,12 @@ export interface ScreenProps {
   header?: ReactNode;
   /** Bar pinned to the bottom, above the safe area. */
   footer?: ReactNode;
+  /** Large top that goes away with the scroll. The fixed row travels under it until it reaches the top bar. */
+  cover?: ReactNode;
   /** Row fixed under the header, usually `<PageTabs />`. The content already leaves room for it. */
   sticky?: ReactNode;
-  /** `true` leaves room for the dock of the main tabs. A node, such as `<SpaceDock />`, is drawn floating here. */
-  dock?: boolean | ReactNode;
+  /** Leaves room for the bar of destinations. */
+  dock?: boolean;
   /** Turn off when the content is a list or manages its own scroll; then read `useScreen()`. */
   scroll?: boolean;
   /** Step of an assistant. Each one starts at its top. */
@@ -96,39 +103,48 @@ export function Screen({ spaceId, channelId, theme, ...props }: PropsWithChildre
     </ThemeScope>
   );
 }
-function ScreenBody({ title, header, sticky, footer, dock = false, scroll = true, step = 0, maxWidth = 760, contentStyle, children }: PropsWithChildren<Omit<ScreenProps, "spaceId" | "channelId" | "theme">>) {
-  const insets = useSafeAreaInsets(), wide = useWide(), theme = useTheme(), heights = useBars();
-  const focused = useIsFocused();
+function ScreenBody({ title, header, cover, sticky, footer, dock = false, scroll = true, step = 0, maxWidth = 760, contentStyle, children }: PropsWithChildren<Omit<ScreenProps, "spaceId" | "channelId" | "theme">>) {
+  const insets = useSafeAreaInsets(), theme = useTheme(), heights = useBars(), dockHeight = useDockHeight((state) => state.height);
+  const inFront = useIsFocused(), active = useContext(PageActiveContext), focused = inFront && active;
   const target = useRef<View | null>(null);
   const scrollY = useSharedValue(0);
-  const [footerHeight, setFooterHeight] = useState(0), [width, setWidth] = useState(0);
-  useFocusEffect(useCallback(() => useGlassStage.setState({ target }), []));
-  useEffect(() => scrollY.set(0), [scrollY, step]);
+  const [footerHeight, setFooterHeight] = useState(0), [width, setWidth] = useState(0), [coverHeight, setCoverHeight] = useState(0);
+  useEffect(() => {
+    if (focused) useGlassStage.setState({ target });
+  }, [focused]);
+  // Another part of the same place starts at its top, and the cover comes back with it.
+  useEffect(() => scrollY.set(coverHeight > 0 && theme.motion ? withTiming(0, { duration: durations.base }) : 0), [scrollY, step]); // eslint-disable-line react-hooks/exhaustive-deps
   // Text selection and the keyboard focus of the browser take the colour of the place.
   useEffect(() => {
     if (focused && web) document.documentElement.style.setProperty("--nhur-accent", theme.accentInk);
   }, [focused, theme.accentInk]);
-  const bars = insets.top + (header ? heights.header : 0);
+  const fixed = insets.top + (header ? heights.header : 0), bars = cover ? Math.max(coverHeight, fixed) : fixed;
+  const bar = { height: fixed + (sticky ? heights.sticky : 0), from: bars - fixed };
   const top = bars + (sticky ? heights.sticky : 0);
-  const bottom = footer ? footerHeight : (dock && !wide ? DOCK_HEIGHT : 16) + insets.bottom;
+  const bottom = footer ? footerHeight : dock && dockHeight ? dockHeight : 16 + insets.bottom;
   const onScroll = useAnimatedScrollHandler((event) => scrollY.set(event.contentOffset.y));
+  const leaving = useAnimatedStyle(() => ({ transform: [{ translateY: -Math.min(scrollY.get(), coverHeight) }] }));
+  const row = useAnimatedStyle(() => ({ transform: [{ translateY: Math.max(-scrollY.get(), fixed - bars) }] }));
   const topBars = (
     <GlassTargetContext.Provider value={target}>
-      {!header && sticky && <View style={[s.header, { height: top, pointerEvents: "none" }]}><BarGlass height={top} /></View>}
-      {header && <View style={[s.header, { height: bars }]}>{header}</View>}
+      {cover && <Animated.View onLayout={(event) => setCoverHeight(Math.round(event.nativeEvent.layout.height))} style={[s.header, { pointerEvents: "box-none" }, leaving]}>{cover}</Animated.View>}
+      {!header && sticky && <View style={[s.header, { height: bar.height, pointerEvents: "none" }]}><BarGlass /></View>}
+      {header && <View style={[s.header, { height: fixed }]}>{header}</View>}
       {sticky && (
-        <View style={[s.header, { top: bars, height: heights.sticky, justifyContent: "center" }]}>
+        <Animated.View style={[s.header, { top: bars, height: heights.sticky, justifyContent: "center" }, !!cover && row]}>
           <View style={{ width: "100%", maxWidth, alignSelf: "center", paddingHorizontal: 16 }}>{sticky}</View>
-        </View>
+        </Animated.View>
       )}
     </GlassTargetContext.Provider>
   );
   return (
-    <FrameContext.Provider value={{ top, bottom, width, scrollY }}>
+    <FrameContext.Provider value={{ top, bottom, width, scrollY, bar }}>
       <ScrollLightContext.Provider value={scrollY}>
-        <Head>
-          <title>{`${title} · Nhur`}</title>
-        </Head>
+        {active && (
+          <Head>
+            <title>{`${title} · Nhur`}</title>
+          </Head>
+        )}
         {focused && <StatusBar style={theme.scheme === "dark" ? "light" : "dark"} />}
         {/* Light drawn past the edges would make mobile browsers zoom the whole page out. */}
         <View role="main" onLayout={(event) => setWidth(event.nativeEvent.layout.width)} style={{ flex: 1, overflow: "hidden" }}>
@@ -158,15 +174,10 @@ function ScreenBody({ title, header, sticky, footer, dock = false, scroll = true
           </GlassTarget>
           {!web && topBars}
           <GlassTargetContext.Provider value={target}>
-            {footer ? footerHeight > 0 && <Veil height={footerHeight + VEIL} /> : dock && !wide && <Veil height={bottom + VEIL} />}
+            {footer ? footerHeight > 0 && <Veil height={footerHeight + VEIL} /> : dock && dockHeight > 0 && theme.glass !== "none" && <Veil height={bottom + VEIL} />}
             {footer && (
               <View style={s.footer} onLayout={(event) => setFooterHeight(event.nativeEvent.layout.height)}>
                 {footer}
-              </View>
-            )}
-            {dock && dock !== true && (
-              <View pointerEvents="box-none" style={s.footer}>
-                {dock}
               </View>
             )}
           </GlassTargetContext.Provider>
@@ -178,9 +189,9 @@ function ScreenBody({ title, header, sticky, footer, dock = false, scroll = true
 }
 
 /** Material of the top bars. Clear at the start of the page, glass once the content slides under it. */
-function BarGlass({ height }: { height: number }) {
-  const theme = useTheme(), { scrollY } = useScreen();
-  const presence = useDerivedValue(() => interpolate(scrollY.get(), [2, 30], [0, 1], "clamp"));
+function BarGlass() {
+  const theme = useTheme(), { scrollY, bar: { height, from } } = useScreen();
+  const presence = useDerivedValue(() => interpolate(scrollY.get(), from ? [from - 24, from] : [2, 30], [0, 1], "clamp"));
   const line = useAnimatedStyle(() => ({ opacity: presence.get() }));
   return (
     <View style={{ position: "absolute", top: 0, left: 0, right: 0, height, pointerEvents: "none" }}>
@@ -219,11 +230,11 @@ export function ScreenHeader({
   /** Replaces the title. */
   children?: ReactNode;
 }) {
-  const router = useRouter(), insets = useSafeAreaInsets(), { top } = useScreen(), { kit } = useText(), { header: height } = useBars();
+  const router = useRouter(), insets = useSafeAreaInsets(), pane = usePane(), { kit } = useText(), { header: height } = useBars();
   return (
     <View style={{ flex: 1, paddingTop: insets.top }}>
-      <BarGlass height={top} />
-      <View style={[s.bar, { height }, !back && !left && !children && { paddingLeft: 16 }]}>
+      <BarGlass />
+      <View style={[s.bar, { height, paddingLeft: 10 + pane.left, paddingRight: 10 + pane.right }, !back && !left && !children && { paddingLeft: 16 + pane.left }]}>
         {back && <IconButton icon="back" label={kit.back} onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback))} />}
         {left}
         <View style={{ flex: 1, minWidth: 0 }}>

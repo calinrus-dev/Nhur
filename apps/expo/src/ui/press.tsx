@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent, useRef, useState, type ReactNode } from "react";
 import { Platform, Pressable, StyleSheet, type View, type AccessibilityRole, type GestureResponderEvent, type Insets, type StyleProp, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, withTiming, type SharedValue } from "react-native-reanimated";
-import { useRouter, type Href } from "expo-router";
+import type { Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { gradient } from "./gradient";
 import { haptics } from "./haptics";
 import { easeOut, springs } from "./motion";

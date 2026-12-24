@@ -1,0 +1,27 @@
+import type { Catalog } from "../es";
+
+export const team: Catalog["team"] = {
+  title: "Team",
+  closed: "This is for the team",
+  closedLine: "Only people who look after this Space can open it.",
+  moderation: "Moderation",
+  moderationWaiting: (count) => (count === 1 ? "1 case to review" : `${count} cases to review`),
+  moderationClear: "Reports, appeals, measures and filters. All clear",
+  people: "People",
+  membersLine: "Who is here, their roles and any measure they need",
+  roles: "Roles",
+  rolesLine: "What each one can do",
+  invite: "Invite",
+  inviteLine: "A code to bring someone in",
+  place: "The place",
+  channelsLine: "Create, arrange and group them",
+  look: "Studio",
+  lookLine: "Look, front page, rules and levels",
+  copy: "Copy it or make a pack",
+  copyLine: "Its structure and look, without its people",
+  bring: "Bring pieces in",
+  bringLine: "From a pack, a template or the last thing you copied",
+  agreed: "What was agreed",
+  rules: "Rules, votes and activity",
+  rulesLine: "What gets decided here and the measures taken",
+};

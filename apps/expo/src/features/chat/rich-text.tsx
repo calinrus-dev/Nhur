@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Linking, Text, View, type TextStyle } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { parseRichText, type SocialMessage } from "@nhur/domain";
 import { withAlpha } from "@nhur/ui";
 import { useMemberNames } from "./people";

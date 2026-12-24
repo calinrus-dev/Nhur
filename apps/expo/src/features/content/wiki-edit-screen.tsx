@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useNavigation, useRouter, type Href } from "expo-router";
+import { useLocalSearchParams, useNavigation, type Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { usePreventRemove } from "expo-router/react-navigation";
 import { KeyboardStickyView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

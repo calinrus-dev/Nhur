@@ -6,12 +6,12 @@ import { startReading } from "@/features/chat/reading";
 import { SocialContextProvider, type SocialActions, type SocialStore } from "@/features/social/social-context";
 import { PushHost, pushHref } from "./push";
 
-const mockRouter = { push: jest.fn(), setParams: jest.fn() }, mockPlace: { pathname: string; id?: string } = { pathname: "/global" };
+const mockRouter = { push: jest.fn(), dismissTo: jest.fn(), setParams: jest.fn() }, mockPlace: { pathname: string; id?: string } = { pathname: "/global" };
 const mockPhone = { touched: undefined as unknown, askPermission: jest.fn(), clearAllNotices: jest.fn(async () => {}), forgetTouched: jest.fn() };
 const mockServer = { registerDevice: jest.fn() };
 const mockPrefs: { push: boolean | null } = { push: null };
 const mockConfirm = jest.fn(), mockOpenMeasure = jest.fn();
-jest.mock("expo-router", () => ({ useRouter: () => mockRouter, usePathname: () => mockPlace.pathname, useGlobalSearchParams: () => ({ id: mockPlace.id }) }));
+jest.mock("expo-router", () => ({ useNavigationContainerRef: () => ({ getRootState: () => ({ routes: [{ name: "chat" }] }) }), useRouter: () => mockRouter, usePathname: () => mockPlace.pathname, useGlobalSearchParams: () => ({ id: mockPlace.id }) }));
 jest.mock("@/ui", () => ({ ...jest.requireActual<object>("@/ui/routes"), confirm: (question: object) => mockConfirm(question), toast: { info: jest.fn(), error: jest.fn() } }));
 jest.mock("@/features/governance", () => ({ openMeasure: (id: string) => mockOpenMeasure(id) }));
 jest.mock("@/features/social/areas", () => ({ useAreaReady: () => true }));
@@ -127,7 +127,8 @@ describe("touching a push", () => {
   test("a measure opens with its reason and its appeal", async () => {
     mockPhone.touched = { to: "measure", id: "x" };
     await start();
-    expect([mockRouter.push.mock.calls, mockOpenMeasure.mock.calls]).toEqual([[["/notifications"]], [["x"]]]);
+    // Notices are one of the five destinations: it goes back to them instead of opening a second copy.
+    expect([mockRouter.dismissTo.mock.calls, mockRouter.push.mock.calls.length, mockOpenMeasure.mock.calls]).toEqual([[["/notifications"]], 0, [["x"]]]);
   });
   test("what it does not know goes nowhere", async () => {
     mockPhone.touched = { to: "https://a.es", id: "x" };

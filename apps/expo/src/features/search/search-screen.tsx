@@ -1,6 +1,7 @@
 import { useDeferredValue, useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { canReadChannel, canReadEntry, canReadWikiPage, popularTags, visibleSpace } from "@nhur/domain";
 import { useSpace } from "@/data/social/selectors";
 import { channelIcon } from "@/features/channels/channel-kinds";
@@ -92,7 +93,7 @@ function Results({ term, tab, saved, scope, onTab }: { term: string; tab: Tab; s
   const found = { entries: entries.length, wiki: pages.length, masks: masks.length, channels: channels.length, people: people.length, spaces: scope ? 0 : spaces.length };
   if (!(Object.keys(found) as (keyof typeof found)[]).some((name) => shows(name) && found[name]))
     return saved && !term ? (
-      <Empty icon="bookmark" title="Nada guardado aún" body="Guarda las Entradas que quieras releer y las tendrás siempre a mano." action={{ children: "Ir a Global", onPress: () => router.push(routes.global()) }} />
+      <Empty icon="bookmark" title="Nada guardado aún" body="Guarda las Entradas que quieras releer y las tendrás siempre a mano." action={{ children: "Ir a Inicio", onPress: () => router.push(routes.global()) }} />
     ) : (
       <Empty icon="search" title="Sin resultados" body="Prueba con menos palabras o busca por #etiqueta." />
     );

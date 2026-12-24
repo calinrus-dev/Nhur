@@ -23,4 +23,9 @@ module.exports = defineConfig([
     plugins: { text },
     rules: { 'text/in-catalog': 'error' },
   },
+  {
+    files: ['apps/expo/src/**/*.ts', 'apps/expo/src/**/*.tsx'],
+    // The one of Expo would open a second copy of the main screens over what is open.
+    rules: { 'no-restricted-imports': ['error', { paths: [{ name: 'expo-router', importNames: ['useRouter'], message: 'Use useRouter from @/hooks/use-router.' }] }] },
+  },
 ]);

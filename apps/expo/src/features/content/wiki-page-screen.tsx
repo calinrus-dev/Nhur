@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import {
   canEditWikiPage,
   canReadWikiPage,
@@ -18,7 +19,6 @@ import {
 import { useIsMember, useOwnerId, useSpace } from "@/data/social/selectors";
 import { openCopySheet } from "@/features/packs";
 import { RateSheet, ReportSheet, Unavailable, useRating } from "@/features/safety";
-import { SpaceDock } from "@/features/shell/space-dock";
 import { useAreaReady } from "@/features/social/areas";
 import { useSocialActions, useSocialSelector, useSocialStatus } from "@/features/social/social-context";
 import { ActionSheet, Button, Card, Chip, confirm, Empty, Glass, IconButton, Notice, Picture, routes, Screen, ScreenHeader, ScrollRow, Section, Skeleton, T, ThemeScope, toast, useTheme, useWide } from "@/ui";
@@ -76,7 +76,6 @@ function PageView({ page }: { page: WikiPage }) {
         picture={cover}
         blocks={parts.blocks}
         veil={{ id: `wiki:${page.id}`, rating: isPlainRating(page.rating) ? undefined : rating, own: own || space?.ownerId === ownerId }}
-        dock={<SpaceDock spaceId={page.spaceId} active="wiki" />}
         actions={
           <>
             {can.edit && <IconButton icon="edit" label="Editar página" onPress={() => router.push(routes.editWikiPage(page.spaceId, page.id))} />}

@@ -1,21 +1,20 @@
 import { useRef, useState } from "react";
-import { ScrollView, StyleSheet, View } from "react-native";
-import { useRouter } from "expo-router";
+import { View } from "react-native";
+import { useRouter } from "@/hooks/use-router";
+import { useText } from "@/i18n";
 import { LegendList, type LegendListRef } from "@legendapp/list/react-native";
 import Animated, { FadeInUp, FadeOutUp } from "react-native-reanimated";
 import {
-  activeSpaces,
   entryFormatOf,
   feedEntries,
   followedEntries,
-  popularTags,
   rankForYou,
   recentEntries,
   spotlightSpace,
   type EntryFormat,
   type SocialState,
 } from "@nhur/domain";
-import { FirstMap } from "@/features/shell/app-map";
+import { Waiting } from "@/features/home/waiting";
 import { MainHeader } from "@/features/shell/headers";
 import { SpaceCard } from "@/features/spaces/space-card";
 import { useSocialActions, useSocialSelector, useSocialStatus, useSocialStore } from "@/features/social/social-context";
@@ -23,9 +22,9 @@ import {
   ActionSheet,
   Button,
   Card,
-  Chip,
   Empty,
   IconButton,
+  ListColumn,
   PageTabs,
   routes,
   Screen,
@@ -34,12 +33,11 @@ import {
   useScreen,
   useScreenScroll,
   useTheme,
-  useWide,
+  useSize,
 } from "@/ui";
 import { useContentQuery } from "./derived";
 import { EntryCard, entryCover } from "./entry-card";
 import { counted, formatInfo, formatOrder } from "./formats";
-import { Pulse } from "./global-pulse";
 
 type FeedMode = "forYou" | "following" | "recent";
 const modes = [
@@ -48,30 +46,26 @@ const modes = [
   { value: "recent", label: "Recientes" },
 ] as const satisfies { value: FeedMode; label: string }[];
 
-export function GlobalScreen() {
-  const wide = useWide();
+/** First page of Home: what waits, and what people publish. */
+export function AllPage() {
+  const { nav: t } = useText();
   const [mode, setMode] = useState<FeedMode>("forYou"), [format, setFormat] = useState<EntryFormat | null>(null);
   const [filtering, setFiltering] = useState(false);
   const feed = <Feed mode={mode} format={format} onReset={() => { setMode("recent"); setFormat(null); }} />;
   return (
     <Screen
-      title="Global"
+      title={t.home}
       scroll={false}
       dock
       header={
         <MainHeader
-          title="Global"
+          title={t.home}
           right={<IconButton icon={format ? formatInfo[format].icon : "filter"} label={format ? `Solo ${formatInfo[format].plural.toLocaleLowerCase("es")}. Cambiar` : "Filtrar por formato"} selected={!!format} onPress={() => setFiltering(true)} />}
         />
       }
       sticky={<PageTabs label="Qué Entradas ver" options={modes} value={mode} onChange={setMode} />}
     >
-      {wide ? (
-        <View style={s.columns}>
-          <View style={s.feed}>{feed}</View>
-          <Discover />
-        </View>
-      ) : feed}
+      {feed}
       <ActionSheet
         open={filtering}
         onClose={() => setFiltering(false)}
@@ -124,7 +118,9 @@ function useFeed(mode: FeedMode, format: EntryFormat | null) {
 
 function Feed({ mode, format, onReset }: { mode: FeedMode; format: EntryFormat | null; onReset: () => void }) {
   const { top, bottom } = useScreen(), onScroll = useScreenScroll(), theme = useTheme();
-  const { ready } = useSocialStatus(), { sync } = useSocialActions();
+  const { ready } = useSocialStatus(), { sync } = useSocialActions(), { latest } = useText().nav, size = useSize();
+  // From there what waits has a column of its own.
+  const aside = size === "expanded" || size === "large";
   const [refreshing, setRefreshing] = useState(false);
   const compact = useSocialSelector((s) => s.appearance?.density === "compact"), joined = useSocialSelector((s) => s.memberships.length > 0);
   const { ids, fresh, refresh } = useFeed(mode, format);
@@ -144,7 +140,7 @@ function Feed({ mode, format, onReset }: { mode: FeedMode; format: EntryFormat |
         data={ids}
         keyExtractor={(id) => id}
         getItemType={(id) => (compact ? "compact" : kinds[id])}
-        renderItem={({ item }) => <View style={{ paddingHorizontal: 16, paddingBottom: 14 }}><EntryCard entryId={item} layout={compact ? "compact" : "card"} /></View>}
+        renderItem={({ item }) => <ListColumn width={712}><View style={{ paddingHorizontal: 16, paddingBottom: 14 }}><EntryCard entryId={item} layout={compact ? "compact" : "card"} /></View></ListColumn>}
         extraData={compact}
         recycleItems
         estimatedItemSize={compact ? 150 : 380}
@@ -158,12 +154,12 @@ function Feed({ mode, format, onReset }: { mode: FeedMode; format: EntryFormat |
         progressViewOffset={top}
         contentContainerStyle={{ paddingTop: top + 8, paddingBottom: bottom + 24 }}
         ListHeaderComponent={
-          <View style={{ gap: 20, paddingHorizontal: 16, paddingBottom: 16 }}>
-            <FirstMap />
-            <Pulse />
-            {/* Whoever is in a Space finds it in the next tab. */}
+          <ListColumn width={712}><View style={{ gap: 20, paddingHorizontal: 16, paddingBottom: 16 }}>
+            {!aside && <Waiting />}
+            <T variant="heading">{latest}</T>
+            {/* Whoever is in a Space has it at hand in the bar. */}
             {!joined && <Spotlight />}
-          </View>
+          </View></ListColumn>
         }
         ListEmptyComponent={<View style={{ paddingHorizontal: 16 }}>{ready ? <NothingHere mode={mode} format={format} onReset={onReset} /> : <Loading />}</View>}
       />
@@ -215,34 +211,3 @@ function Spotlight() {
   const spaceId = useContentQuery("spotlight", (s) => [s.spaces, s.memberships, s.entries.length], (s) => spotlightSpace(s, now)?.id);
   return spaceId ? <SpaceCard spaceId={spaceId} layout="hero" /> : null;
 }
-
-/** Side column of wide screens. */
-function Discover() {
-  const { top, bottom } = useScreen(), router = useRouter();
-  const [now] = useState(() => Date.now());
-  const inputs = (s: SocialState) => [s.entries, s.spaces, s.memberships, s.blocked];
-  const spaces = useContentQuery("active-spaces", inputs, (s) => activeSpaces(s, now, 5).map((space) => space.id));
-  const tags = useContentQuery("popular-tags", inputs, (s) => popularTags(s));
-  return (
-    <ScrollView showsVerticalScrollIndicator={false} style={s.side} contentContainerStyle={{ gap: 18, paddingTop: top + 8, paddingBottom: bottom + 24 }}>
-      <Card style={{ padding: 12, gap: 8 }}>
-        <T variant="subheading" style={{ paddingHorizontal: 6, paddingTop: 4 }}>Entornos activos</T>
-        {spaces.map((id) => <SpaceCard key={id} spaceId={id} layout="row" />)}
-        <Button full size="sm" variant="ghost" iconRight="chevronRight" onPress={() => router.push(routes.discover())}>Ver todos</Button>
-      </Card>
-      {tags.length > 0 && (
-        <Card>
-          <T variant="subheading">De qué se habla</T>
-          <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-            {tags.map(({ tag, count }) => <Chip key={tag} onPress={() => router.push(routes.search("#" + tag))}>{count > 1 ? `#${tag} · ${count}` : `#${tag}`}</Chip>)}
-          </View>
-        </Card>
-      )}
-    </ScrollView>
-  );
-}
-const s = StyleSheet.create({
-  columns: { flex: 1, flexDirection: "row", justifyContent: "center", gap: 12, paddingHorizontal: 12 },
-  feed: { flex: 1, maxWidth: 680, minWidth: 0 },
-  side: { flexGrow: 0, flexShrink: 0, width: 320 },
-});

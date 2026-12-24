@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import {
   claimOf, isMilder, messagePreview, relativeTime,
   type AppealOutcome, type DeskItem, type GovernanceMutation, type MeasureCase, type MeasureKind, type SocialMutation, type SocialSpace,

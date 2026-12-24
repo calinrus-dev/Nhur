@@ -1,6 +1,6 @@
 # 0005. Una navegación para todas las pantallas
 
-Fecha: 24 de diciembre de 2026. Estado: aprobada sobre una maqueta navegable. En la app no está hecha todavía; es la primera parte de los cimientos del [Roadmap](../ROADMAP.md#orden-de-trabajo).
+Fecha: 24 de diciembre de 2026. Estado: aprobada sobre una maqueta navegable y hecha en la app el mismo día. Falta comprobarla en teléfono y tablet.
 
 ![La misma estructura en móvil, tablet y PC](../media/adaptive-navigation.webp)
 
@@ -64,7 +64,7 @@ Son estudios de webs y de otras apps. No prueban que esto funcione en Nhur.
 
 ## Consecuencias
 
-- El [mapa](../EXPERIENCE_MAP.md) describe la app de ahora hasta que esto se construya, y entonces se reescribe.
+- El [mapa](../EXPERIENCE_MAP.md) está reescrito con ella.
 - Los enlaces que ya existen tienen que seguir llegando a su sitio aunque cambien las pestañas.
 - Con muchos Entornos la fila se queda corta. Hacen falta un orden propio y una vista de todos.
 - Lo que no se ve se usa menos. Los botones con nombre y número lo compensan en parte, y hay que comprobar con gente que se vuelve a Inicio y se cambia de Entorno sin ayuda.

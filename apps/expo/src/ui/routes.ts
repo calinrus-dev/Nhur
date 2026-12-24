@@ -10,20 +10,21 @@ const to = (path: string, params: Record<string, string | null | undefined> = {}
 /** Every internal destination. Shared links use the same addresses, so keep names and parameters. */
 export const routes = {
   global: () => to("/global"),
-  /** Your Spaces. */
+  explore: () => to("/explore"),
+  /** All your Spaces, with what is new in each. */
   spaces: () => to("/spaces"),
   /** All the ones that can be found. */
-  discover: () => to("/spaces", { view: "discover" }),
+  discover: () => to("/explore"),
   newSpace: () => to("/space-new"),
   space: (space: string) => to("/space", { space }),
+  spaceTeam: (space: string) => to("/space-team", { space }),
   spaceStudio: (space: string) => to("/space-studio", { space }),
   spaceMembers: (space: string) => to("/space-members", { space }),
   spaceRoles: (space: string) => to("/space-roles", { space }),
   spaceModeration: (space: string) => to("/space-moderation", { space }),
   channels: (space: string) => to("/channels", { space }),
   channelSettings: (space: string, channel?: string) => to("/channel-settings", { space, channel }),
-  /** `open` shows that conversation next to the list, on wide screens. */
-  chats: (open?: string) => to("/chats", { open }),
+  chats: () => to("/chats"),
   /** Channel id, `dm:<userId>` or conversation id. `mask` enters as that character. */
   chat: (id: string, mask?: string) => to("/chat", { id, mask }),
   /** The same, at one of its messages. */

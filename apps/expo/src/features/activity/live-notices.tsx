@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { StyleSheet, View } from "react-native";
-import { useGlobalSearchParams, usePathname, useRouter } from "expo-router";
+import { useGlobalSearchParams, usePathname } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { FadeInUp, FadeOutUp, useAnimatedStyle, useSharedValue, withSpring } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";

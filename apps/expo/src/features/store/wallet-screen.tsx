@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import { economyChange, economyRules, lxBalance, rewardEntry, type EconomyTransaction, type SocialState } from "@nhur/domain";
 import { sampleSupportEntry } from "@/data/social/demo/wallet";

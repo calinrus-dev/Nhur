@@ -1,5 +1,6 @@
 import { View } from "react-native";
-import { useRouter, type Href } from "expo-router";
+import type { Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { transferDone, type TransferPlan } from "@nhur/domain";
 import { useSocialSelector } from "@/features/social/social-context";
 import { Button, Card, confirm, Notice, Progress, routes, Sheet, T } from "@/ui";

@@ -27,11 +27,11 @@ export interface DevicePrefs {
   /** Days of the calendar, and those covered by the streak protector. */
   visitedDays: string[];
   protectedDays: string[];
-  /** The map of the app was already read. */
-  mapSeen: boolean;
+  /** Panels that stay beside the screens: the menu outside of a Space, the menu inside one and its list. */
+  panels: { outside: boolean; menu: boolean; list: boolean };
 }
 const initial: DevicePrefs = {
-  lastActive: 0, since: null, noticesReadUntil: "", noticesFrom: "", noticesRead: [], banners: true, push: null, effects: null, textSize: "normal", contrast: false, visitedDays: [], protectedDays: [], mapSeen: false,
+  lastActive: 0, since: null, noticesReadUntil: "", noticesFrom: "", noticesRead: [], banners: true, push: null, effects: null, textSize: "normal", contrast: false, visitedDays: [], protectedDays: [], panels: { outside: true, menu: false, list: false },
 };
 const FIRST_NEWS_MS = 3 * 86_400_000;
 const AWAY_MS = 30 * 60_000;

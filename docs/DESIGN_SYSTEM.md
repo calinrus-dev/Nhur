@@ -97,7 +97,9 @@ Todo bucle decorativo mira `theme.motion`: se detiene con el movimiento apagado 
 
 ## Pantallas
 
-`Screen` aplica el tema del lugar, pinta el fondo, reserva los márgenes seguros y coloca cabecera, pestañas, pie y barra inferior. Por debajo de 900 px hay barra flotante. Desde 900 px, carril de Entornos y panel lateral con los Canales. Dónde vive cada cosa está en el [mapa de la app](EXPERIENCE_MAP.md).
+`Screen` aplica el tema del lugar, pinta el fondo, reserva los márgenes seguros y coloca cabecera, pestañas y pie. Con `cover` pone una portada grande que se va con el desplazamiento y deja la fila de `sticky` arriba; la portada flota sobre la página, así que solo sus botones reciben toques. Quien usa una lista propia en una pantalla con portada le pasa `scrollY` por `sharedValues`, para que las dos se muevan a la vez.
+
+La navegación cambia a 600, 840 y 1.200 puntos de ventana (`useSize()`). Una pantalla no mira la ventana, sino el sitio que le queda (`usePane()`, `useWide()`), porque puede tener paneles fijos al lado. Dónde vive cada cosa está en el [mapa de la app](EXPERIENCE_MAP.md).
 
 Las listas largas usan `LegendList`. El chat sigue al teclado fotograma a fotograma con `react-native-keyboard-controller`.
 

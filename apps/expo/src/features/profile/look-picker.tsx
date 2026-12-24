@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { useRouter, type Href } from "expo-router";
+import type { Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { auras, avatarFrames, nameStyles, storeCatalog, type Cosmetics, type MemberView, type ThemeSpec } from "@nhur/domain";
 import { globalThemeSpec } from "@nhur/ui";
 import { useSocialSelector } from "@/features/social/social-context";

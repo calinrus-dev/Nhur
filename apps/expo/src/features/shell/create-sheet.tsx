@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useGlobalSearchParams, usePathname, useRouter } from "expo-router";
+import { useGlobalSearchParams, usePathname } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { create } from "zustand";
 import { hasSpacePermission, spaceUsesMasks } from "@nhur/domain";
 import { useSpace } from "@/data/social/selectors";
@@ -15,11 +16,11 @@ type Thing = "entry" | "message" | "group" | "space" | "wiki" | "mask" | "channe
 const outside: Thing[] = ["entry", "message", "group", "space"];
 const inside: Thing[] = ["entry", "wiki", "mask", "channel", "invite"];
 /** What each section is about goes first. Everywhere else it is an Entry. */
-const sections: Partial<Record<string, Thing>> = { "/spaces": "space", "/chats": "message", "/channels": "channel", "/wiki": "wiki", "/space-members": "invite" };
+const sections: Partial<Record<string, Thing>> = { "/spaces": "space", "/explore": "space", "/chats": "message", channels: "channel", wiki: "wiki", members: "invite" };
 
 const useCreate = create<{ open: boolean; spaceId: string | null }>(() => ({ open: false, spaceId: null }));
 /** Creates where this person is: inside a Space, or outside all of them. */
-export const openCreate = (spaceId: string | null = null) => useCreate.setState({ open: true, spaceId });
+export const openCreate = (spaceId: string | null | undefined = null) => useCreate.setState({ open: true, spaceId: spaceId ?? null });
 
 export function CreateHost() {
   const { spaceId } = useCreate();
@@ -32,7 +33,7 @@ export function CreateHost() {
 function CreateSheet() {
   const { open, spaceId } = useCreate();
   const router = useRouter(), theme = useTheme(), space = useSpace(spaceId), groups = useAreaReady("groups");
-  const pathname = usePathname(), { view } = useGlobalSearchParams<{ view?: string }>();
+  const pathname = usePathname(), { view, part } = useGlobalSearchParams<{ view?: string; part?: string }>();
   const [inviting, setInviting] = useState(false);
   const can = useSocialSelector((s) => ({
     mask: !!space && spaceUsesMasks(s, space.id),
@@ -54,7 +55,7 @@ function CreateSheet() {
     channel: { icon: "hash", title: "Canal", line: "Un sitio donde hablar: texto, rol o voz", run: () => router.push(routes.channelSettings(spaceId!)) },
     invite: { icon: "userPlus", title: "Invitación", line: "Un código para traer a alguien", run: () => setInviting(true) },
   };
-  const wanted = pathname === "/wiki" && view === "masks" ? "mask" : (sections[pathname] ?? "entry");
+  const wanted = part === "wiki" && view === "masks" ? "mask" : ((space ? sections[part ?? ""] : sections[pathname]) ?? "entry");
   const offered = (space ? inside : outside).filter((thing) => !(thing in can) || can[thing as keyof typeof can]);
   const first = offered.includes(wanted) ? wanted : "entry";
   const pick = (thing: Thing) => {

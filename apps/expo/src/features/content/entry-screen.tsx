@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
@@ -78,7 +79,7 @@ export function EntryScreen() {
             icon="file"
             title="Esta Entrada no está disponible"
             body="Puede que se haya retirado o que pertenezca a un lugar al que no tienes acceso."
-            action={{ children: "Ir a Global", href: routes.global() }}
+            action={{ children: "Ir a Inicio", href: routes.global() }}
           />
         </Unavailable>
       ) : (

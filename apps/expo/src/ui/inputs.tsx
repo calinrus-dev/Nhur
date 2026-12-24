@@ -201,6 +201,7 @@ export function Segmented<V extends string>({ options, value, onChange, label }:
         ref={scroller}
         horizontal
         scrollEnabled={overflows}
+        nestedScrollEnabled={overflows}
         showsHorizontalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         onLayout={(event) => setFrame(event.nativeEvent.layout.width - 6)}

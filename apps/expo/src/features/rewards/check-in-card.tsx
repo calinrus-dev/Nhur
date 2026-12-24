@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { AnimatedNumber, Button, Card, Icon, Press, routes, T, useTheme } from "@/ui";
 import { StreakFlame } from "./flame";
 import { addDays, daysText, nextMilestone } from "./streaks";

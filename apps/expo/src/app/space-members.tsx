@@ -1,1 +1,5 @@
-export { MembersScreen as default } from "@/features/channels/members-screen";
+import { SpaceScreen } from "@/features/spaces/space-page";
+
+export default function Address() {
+  return <SpaceScreen part="members" />;
+}

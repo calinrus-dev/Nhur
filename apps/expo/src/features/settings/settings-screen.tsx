@@ -1,6 +1,7 @@
 import { useState, type ComponentType } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter, type Href } from "expo-router";
+import { useLocalSearchParams, type Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { foldText } from "@nhur/domain";
 import { useMember, useOwnerId } from "@/data/social/selectors";
 import { CareSettings } from "@/features/safety";

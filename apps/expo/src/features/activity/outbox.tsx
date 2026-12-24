@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import type { OutboxItem } from "@nhur/domain";
 import { useSocialActions, useSocialSelector, useSocialStatus } from "@/features/social/social-context";

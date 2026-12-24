@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { View, type TextInput } from "react-native";
 import { isSupabaseConfigured } from "@/auth/supabase.client";
 import { useSession } from "@/auth/session-provider";

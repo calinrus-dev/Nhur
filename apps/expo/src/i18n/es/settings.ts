@@ -5,7 +5,7 @@ export const settings = {
   editProfile: "Editar tu perfil",
   /** `holds` is what each part contains, as people would look for it. */
   places: {
-    look: { title: "Aspecto", detail: "Colores, efectos y densidad", holds: ["Tu color", "Código HEX", "Segundo color del degradado", "Cristal", "Brillos", "Movimiento", "Sólida, Calma, Equilibrio e Inmersivo", "Nivel de luz", "Densidad de Global", "Tema"] },
+    look: { title: "Aspecto", detail: "Colores, efectos y densidad", holds: ["Tu color", "Código HEX", "Segundo color del degradado", "Cristal", "Brillos", "Movimiento", "Sólida, Calma, Equilibrio e Inmersivo", "Nivel de luz", "Densidad de Inicio", "Tema"] },
     accessibility: { title: "Accesibilidad", detail: "Tamaño de letra, contraste y movimiento", holds: ["Reducir movimiento", "Tamaño de letra", "Contraste alto"] },
     language: { title: "Idioma", detail: "En qué idioma te habla Nhur", holds: ["Español", "English", "Inglés", "Traducción"] },
     alerts: { title: "Avisos y sonido", detail: "Cuándo te avisa Nhur, y con qué sonido", holds: ["Avisos flotantes", "Sonidos", "Volumen", "Notificaciones", "Silenciar"] },
@@ -14,11 +14,11 @@ export const settings = {
     blocked: { title: "Personas bloqueadas", detail: "A quién no quieres ver", holds: ["Desbloquear"] },
     pending: { title: "Envíos pendientes", detail: "Lo que aún no ha salido de aquí", holds: ["Sincronización", "Reintentar envíos", "Sin conexión"] },
     account: { title: "Cuenta", detail: "Perfil, contraseña y sesión", holds: ["Editar tu perfil", "Cambiar la contraseña", "Cerrar sesión", "Tus datos", "Exportar", "Guardar una copia", "Eliminar mi cuenta", "Bots", "Laboratorio visual"] },
-    help: { title: "Ayuda", detail: "Cómo se mueve uno por Nhur", holds: ["Global, Entornos y Chats", "Qué es un Canal", "Qué es una Máscara", "Qué significan el número y el punto", "Código abierto", "Licencias"] },
+    help: { title: "Ayuda", detail: "Cómo se mueve uno por Nhur", holds: ["Inicio, Entornos y Chats", "Qué es un Canal", "Qué es una Máscara", "Qué significan el número y el punto", "Código abierto", "Licencias"] },
   },
   look: {
-    feed: "Entradas en Global",
-    density: "Densidad de Global",
+    feed: "Entradas en Inicio",
+    density: "Densidad de Inicio",
     comfortable: "Cómodas",
     compact: "Compactas",
     comfortableLine: "Imagen grande y texto con aire.",
@@ -28,7 +28,7 @@ export const settings = {
     glow: "Glow y Glow Up",
     glowLine: "Estilos para tu nombre y tu perfil",
     colors: "Tus colores",
-    colorsLine: "Visten Global y tu perfil. Cada Entorno conserva los suyos.",
+    colorsLine: "Visten Inicio y tu perfil. Cada Entorno conserva los suyos.",
     colorsSaved: "Tus colores ya están puestos",
     color: "Color",
     secondColor: "Segundo color",

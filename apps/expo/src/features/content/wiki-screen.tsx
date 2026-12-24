@@ -1,14 +1,14 @@
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { LegendList } from "@legendapp/list/react-native";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
+import { AnimatedLegendList } from "@legendapp/list/reanimated";
 import { entryPlainText } from "@nhur/blocks";
 import {
   canManageWikiCategories,
   canReadWiki,
   canReadWikiPage,
   canReviewWiki,
-  spaceUsesMasks,
   wikiBranch,
   wikiCategoryPath,
   type SocialSpace,
@@ -18,11 +18,8 @@ import {
 } from "@nhur/domain";
 import { useIsMember, useOwnerId, useSpace } from "@/data/social/selectors";
 import { SpaceMasks } from "@/features/profile/masks-screen";
-import { SpaceHeader } from "@/features/shell/headers";
-import { SpaceDock } from "@/features/shell/space-dock";
 import { useSocialSelector, useSocialStatus } from "@/features/social/social-context";
-import { useViewportWidth } from "@/hooks/use-viewport-width";
-import { CoverHeader, CoverTitle, Empty, Icon, IconButton, inRows, PageTabs, Press, routes, Screen, ScreenHeader, SearchField, Section, Segmented, Skeleton, spaceCover, T, TileRow, useScreen, useScreenScroll, useTheme, useWide } from "@/ui";
+import { Button, CoverHeader, CoverTitle, Empty, Icon, IconButton, inRows, Press, routes, Screen, ScreenHeader, SearchField, Section, Segmented, Skeleton, spaceCover, usePane, T, TileRow, useScreen, useTheme, useWide } from "@/ui";
 import { useContentQuery } from "./derived";
 import { counted } from "./formats";
 import { WikiCategorySheet, type CategoryDraft } from "./wiki-category-sheet";
@@ -38,79 +35,102 @@ export const useWikiPages = (spaceId: string) =>
     (s.wikiPages ?? []).filter((page) => page.spaceId === spaceId && canReadWikiPage(s, page)).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt)));
 const plain = (text: string) => text.normalize("NFD").replace(/\p{M}/gu, "").toLocaleLowerCase("es");
 
-export function WikiScreen() {
-  const { space: spaceId = "", category, view } = useLocalSearchParams<{ space: string; category?: string; view?: string }>();
+/** A category of the wiki. The whole wiki is a part of its Space. */
+export function WikiCategoryScreen() {
+  const { space: spaceId = "", category: categoryId = "" } = useLocalSearchParams<{ space: string; category?: string }>();
   const space = useSpace(spaceId), { ready } = useSocialStatus();
   const readable = useSocialSelector((s) => canReadWiki(s, spaceId));
   if (!space || !readable)
     return (
       <Screen title="Wiki" header={<ScreenHeader title="Wiki" />}>
         {ready ? (
-          <Empty icon="books" title="Esta wiki no está disponible" body="Puede que el Entorno sea privado o que el enlace ya no exista." action={{ children: "Explorar Entornos", href: routes.discover() }} />
+          <Empty icon="books" title="Esta wiki no está disponible" body="Puede que el Entorno sea privado o que el enlace ya no exista." action={{ children: "Explorar Entornos", href: routes.explore() }} />
         ) : (
           <View style={{ gap: 14 }}><Skeleton height={200} radius={24} /><Skeleton height={110} radius={24} /><Skeleton height={110} radius={24} /></View>
         )}
       </Screen>
     );
-  return <Wiki key={category ?? ""} space={space} categoryId={category ?? null} characters={view === "masks"} />;
+  return <Category key={categoryId} space={space} categoryId={categoryId} />;
 }
-
-const halves = [{ value: "pages", label: "Páginas", icon: "books" }, { value: "masks", label: "Máscaras", icon: "mask" }] as const;
-function Wiki({ space, categoryId, characters }: { space: SocialSpace; categoryId: string | null; characters: boolean }) {
+type CategorySheet = { open: boolean; draft: CategoryDraft };
+const closed: CategorySheet = { open: false, draft: { id: null, parentId: null } };
+function Category({ space, categoryId }: { space: SocialSpace; categoryId: string }) {
   const router = useRouter(), wide = useWide(), member = useIsMember(space.id), categories = useWikiCategories(space.id);
   const manages = useSocialSelector((s) => canManageWikiCategories(s, space.id));
-  const [sheet, setSheet] = useState<{ open: boolean; draft: CategoryDraft }>({ open: false, draft: { id: null, parentId: null } });
-  const category = categories.find((item) => item.id === categoryId);
-  const hasMasks = useSocialSelector((s) => spaceUsesMasks(s, space.id)) || characters;
-  const edit = !characters && (
-    <>
-      {member && wide && <IconButton icon="plus" label="Escribir una página" variant="glass" onPress={() => router.push(routes.editWikiPage(space.id))} />}
-      {manages && category && <IconButton icon="edit" label="Editar categoría" variant="glass" onPress={() => setSheet({ open: true, draft: { id: category.id, parentId: category.parentId } })} />}
-      {manages && <IconButton icon="folderPlus" label="Nueva categoría" variant="glass" onPress={() => setSheet({ open: true, draft: { id: null, parentId: categoryId } })} />}
-    </>
-  );
+  const [sheet, setSheet] = useState(closed), category = categories.find((item) => item.id === categoryId);
   return (
     <Screen
-      title={category ? `${category.name} · Wiki` : `Wiki de ${space.name}`}
+      title={`${category?.name ?? "Wiki"} · ${space.name}`}
       spaceId={space.id}
-      scroll={characters}
-      step={characters ? 1 : 0}
+      scroll={false}
       maxWidth={1080}
-      dock={<SpaceDock spaceId={space.id} active="wiki" />}
       header={
-        category ? <ScreenHeader fallback={routes.wiki(space.id)} right={edit}><CoverTitle from={110}>{category.name}</CoverTitle></ScreenHeader>
-          : <SpaceHeader space={space} section="Wiki" right={edit} />
+        <ScreenHeader
+          fallback={routes.wiki(space.id)}
+          right={
+            <>
+              {member && wide && <IconButton icon="plus" label="Escribir una página" variant="glass" onPress={() => router.push(routes.editWikiPage(space.id))} />}
+              {manages && category && <IconButton icon="edit" label="Editar categoría" variant="glass" onPress={() => setSheet({ open: true, draft: { id: category.id, parentId: category.parentId } })} />}
+              {manages && <IconButton icon="folderPlus" label="Nueva categoría" variant="glass" onPress={() => setSheet({ open: true, draft: { id: null, parentId: categoryId } })} />}
+            </>
+          }
+        >
+          <CoverTitle from={110}>{category?.name ?? "Wiki"}</CoverTitle>
+        </ScreenHeader>
       }
-      sticky={hasMasks && !category ? <PageTabs label="El mundo de este Entorno" options={halves} value={characters ? "masks" : "pages"} onChange={(half) => router.setParams({ view: half })} /> : undefined}
     >
-      {characters ? <SpaceMasks spaceId={space.id} /> : (
-        <WikiList space={space} category={category} categories={categories} member={member} onEditCategory={manages ? (id, parentId) => setSheet({ open: true, draft: { id, parentId } }) : undefined} />
-      )}
-      {manages && (
-        <WikiCategorySheet
-          open={sheet.open}
-          onClose={() => setSheet({ ...sheet, open: false })}
-          draft={sheet.draft}
-          spaceId={space.id}
-          categories={categories}
-          onRemoved={() => {
-            if (sheet.draft.id === categoryId) router.replace(routes.wiki(space.id, category?.parentId));
-          }}
-        />
-      )}
+      <WikiList space={space} category={category} categories={categories} member={member} onEditCategory={manages ? (id, parentId) => setSheet({ open: true, draft: { id, parentId } }) : undefined} />
+      {manages && <CategorySheetOf space={space} categories={categories} sheet={sheet} onChange={setSheet} onRemoved={(id) => id === categoryId && router.replace(routes.wiki(space.id, category?.parentId))} />}
     </Screen>
   );
 }
+function CategorySheetOf({ space, categories, sheet, onChange, onRemoved }: { space: SocialSpace; categories: WikiCategory[]; sheet: CategorySheet; onChange: (sheet: CategorySheet) => void; onRemoved?: (id: string | null) => void }) {
+  return <WikiCategorySheet open={sheet.open} onClose={() => onChange({ ...sheet, open: false })} draft={sheet.draft} spaceId={space.id} categories={categories} onRemoved={() => onRemoved?.(sheet.draft.id)} />;
+}
 
-function WikiList({ space, category, categories, member, onEditCategory }: {
+const halves = [{ value: "pages", label: "Páginas", icon: "books" }, { value: "masks", label: "Máscaras", icon: "mask" }] as const;
+type Half = (typeof halves)[number]["value"];
+/** The wiki inside its Space, with its characters where they are used. */
+export function WikiPart({ space, masks, usesMasks, onHalf }: { space: SocialSpace; masks: boolean; usesMasks: boolean; onHalf: (half: Half) => void }) {
+  const router = useRouter(), member = useIsMember(space.id), categories = useWikiCategories(space.id);
+  const manages = useSocialSelector((s) => canManageWikiCategories(s, space.id)), [sheet, setSheet] = useState(closed);
+  const choice = usesMasks && <Segmented label="El mundo de este Entorno" options={halves} value={masks ? "masks" : "pages"} onChange={onHalf} />;
+  if (masks) return <>{choice}<SpaceMasks spaceId={space.id} /></>;
+  return (
+    <>
+      <WikiList
+        space={space}
+        categories={categories}
+        member={member}
+        onEditCategory={manages ? (id, parentId) => setSheet({ open: true, draft: { id, parentId } }) : undefined}
+        lead={
+          <>
+            {choice}
+            {(member || manages) && (
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
+                {member && <Button icon="feather" onPress={() => router.push(routes.editWikiPage(space.id))}>Escribir una página</Button>}
+                {manages && <Button variant="glass" icon="folderPlus" onPress={() => setSheet({ open: true, draft: { id: null, parentId: null } })}>Nueva categoría</Button>}
+              </View>
+            )}
+          </>
+        }
+      />
+      {manages && <CategorySheetOf space={space} categories={categories} sheet={sheet} onChange={setSheet} />}
+    </>
+  );
+}
+
+function WikiList({ space, category, categories, member, onEditCategory, lead }: {
   space: SocialSpace;
+  /** Goes before everything, where the Space already has its own cover. */
+  lead?: ReactNode;
   category?: WikiCategory;
   categories: WikiCategory[];
   member: boolean;
   onEditCategory?: (id: string, parentId: string | null) => void;
 }) {
-  const router = useRouter(), ownerId = useOwnerId(), width = useViewportWidth();
-  const { top, bottom, width: room } = useScreen(), onScroll = useScreenScroll();
+  const router = useRouter(), ownerId = useOwnerId(), { width } = usePane();
+  const { top, bottom, width: room, scrollY } = useScreen();
   const reviewer = useSocialSelector((s) => canReviewWiki(s, space.id));
   const pages = useWikiPages(space.id);
   const [view, setView] = useState<WikiView>("pages"), [search, setSearch] = useState("");
@@ -145,7 +165,7 @@ function WikiList({ space, category, categories, member, onEditCategory }: {
   const rows = Array.from({ length: Math.ceil(children.length / perRow) }, (_, row) => children.slice(row * perRow, (row + 1) * perRow));
   return (
     <View style={{ flex: 1 }}>
-      <LegendList
+      <AnimatedLegendList
         key={`${current}:${columns}`}
         data={inRows(data, columns)}
         keyExtractor={([first]) => first.id}
@@ -161,29 +181,27 @@ function WikiList({ space, category, categories, member, onEditCategory }: {
         )}
         recycleItems
         estimatedItemSize={current === "pages" ? 216 : 110}
-        onScroll={onScroll}
-        scrollEventThrottle={16}
+        sharedValues={{ scrollOffset: scrollY }}
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingTop: top + 12, paddingBottom: bottom + 28 }}
         ListHeaderComponent={
           <View style={{ gap: 20, paddingBottom: 14, paddingHorizontal: edge }}>
-            <CoverHeader picture={category?.cover ?? path.at(-2)?.cover ?? spaceCover(space)} height={270}>
-              <View style={{ gap: 7 }}>
-                {category ? (
+            {lead}
+            {category && (
+              <CoverHeader picture={category.cover ?? path.at(-2)?.cover ?? spaceCover(space)} height={270}>
+                <View style={{ gap: 7 }}>
                   <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 5 }}>
                     <Crumb label="Wiki" onPress={() => router.replace(routes.wiki(space.id))} />
                     {path.slice(0, -1).map((item) => <Crumb key={item.id} label={item.name} onPress={() => router.replace(routes.wiki(space.id, item.id))} />)}
                   </View>
-                ) : (
-                  <T variant="label" tone="accent">{space.name}</T>
-                )}
-                <T variant="display">{category?.name ?? "Wiki"}</T>
-                <T variant="callout" tone="muted" numberOfLines={3}>
-                  {category?.description || `${counted(published.length, "página escrita", "páginas escritas")} entre quienes forman parte de este mundo.`}
-                </T>
-              </View>
-            </CoverHeader>
+                  <T variant="display">{category.name}</T>
+                  <T variant="callout" tone="muted" numberOfLines={3}>
+                    {category.description || `${counted(published.length, "página escrita", "páginas escritas")} entre quienes forman parte de este mundo.`}
+                  </T>
+                </View>
+              </CoverHeader>
+            )}
             {tabs.length > 1 && <Segmented label="Qué páginas ver" options={tabs} value={current} onChange={setView} />}
             {current === "pages" && (
               <>

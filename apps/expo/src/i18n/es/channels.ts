@@ -1,0 +1,16 @@
+export const channels = {
+  search: "Buscar Canales",
+  filter: "Filtrar Canales",
+  all: "Todos",
+  unread: "Sin leer",
+  unreadCount: (count: number) => `Sin leer · ${count}`,
+  voice: "Voz",
+  arrange: "Organizar Canales",
+  done: "Terminar",
+  newChannel: "Nuevo Canal",
+  newGroup: "Nuevo grupo",
+  renameGroup: "Renombrar grupo",
+  bring: "Traer",
+  name: "Nombre",
+  save: "Guardar",
+};

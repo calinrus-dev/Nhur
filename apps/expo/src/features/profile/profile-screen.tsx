@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { viewerCanWrite, type ProfileViewer } from "@nhur/domain";
 import { useMember, useMySpaces, useOwnerId, useSpace } from "@/data/social/selectors";
 import { useVisits } from "@/features/rewards/use-visits";
 import { MainHeader } from "@/features/shell/headers";
+import { useText } from "@/i18n";
 import { useSocialSelector } from "@/features/social/social-context";
 import {
   Button, Empty, Icon, IconButton, MemberAvatar, PageTabs, Press, routes, Row, Screen, Sheet, ScreenHeader, SpaceIcon, T, toast, useTheme, useWide,
@@ -14,6 +16,7 @@ import { openMemberSheet } from "./member-sheet";
 import { ProfileContent } from "./profile-content";
 import { profileTabs, useAbout, usePlaces, useProfileTab } from "./profile-data";
 import { ProfileHero } from "./profile-hero";
+import { Yours } from "./yours";
 import { QuickEdit, type QuickField } from "./quick-edit";
 
 function FollowedPerson({ userId, onPick }: { userId: string; onPick: () => void }) {
@@ -33,7 +36,7 @@ function FollowedPerson({ userId, onPick }: { userId: string; onPick: () => void
 type Panel = "identity" | "following" | "look" | "viewer";
 export function ProfileScreen() {
   const params = useLocalSearchParams<{ space?: string }>();
-  const router = useRouter(), wide = useWide();
+  const router = useRouter(), wide = useWide(), { nav } = useText();
   const ownerId = useOwnerId(), spaces = useMySpaces();
   const [viewer, setViewer] = useState<ProfileViewer | null>(null);
   const [panel, setPanel] = useState<Panel | null>(null), [field, setField] = useState<QuickField | null>(null);
@@ -54,7 +57,7 @@ export function ProfileScreen() {
 
   return (
     <Screen
-      title="Perfil"
+      title={nav.places.profile}
       spaceId={shownId}
       theme={theme}
       dock
@@ -62,7 +65,7 @@ export function ProfileScreen() {
       sticky={<PageTabs label="Partes de tu perfil" options={profileTabs} value={tab} onChange={setTab} />}
       header={
         viewer ? <ViewerBar viewer={viewer} onChange={() => setPanel("viewer")} onExit={() => setViewer(null)} /> : (
-          <MainHeader title="Perfil" right={<IconButton icon="eye" label="Ver tu perfil como los demás" onPress={() => setPanel("viewer")} />}>
+          <MainHeader title={nav.places.profile} right={<IconButton icon="eye" label="Ver tu perfil como los demás" onPress={() => setPanel("viewer")} />}>
             <Press label={`${space ? `Tu perfil en ${space.name}` : "Tu perfil general"}. Cambiar`} onPress={() => setPanel("identity")} style={{ flexDirection: "row", alignItems: "center", alignSelf: "flex-start", maxWidth: "100%", gap: 6, minHeight: 44 }}>
               <T variant="subheading" weight="display" numberOfLines={2} style={{ flexShrink: 1 }}>{space?.name ?? "Tu perfil"}</T>
               <Icon name="chevronDown" size={17} />
@@ -80,6 +83,7 @@ export function ProfileScreen() {
               ? <VisitorActions viewer={viewer} />
               : <OwnActions spaceId={shownId} inside={spaces.some((item) => item.id === shownId)} onLook={() => setPanel("look")} onFollowing={() => setPanel("following")} />}
           </ProfileHero>
+          {!viewer && <Yours />}
           <ProfileContent userId={ownerId} spaceId={shownId} own={!viewer} viewer={viewer} places={places} tab={tab} onTab={setTab} />
         </>
       )}
