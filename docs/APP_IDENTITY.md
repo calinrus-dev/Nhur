@@ -9,6 +9,7 @@ La fuente editable del símbolo y sus exportaciones están en [assets/brand](../
 - [Icono](../apps/expo/assets/brand/nhur-icon.png): 1024 × 1024, fondo opaco, sin esquinas precortadas; Android clásico e iOS.
 - [Primer plano adaptativo](../apps/expo/assets/brand/nhur-adaptive.png): 1024 × 1024 con transparencia y margen para las máscaras de Android.
 - [Monocromo](../apps/expo/assets/brand/nhur-monochrome.png): silueta blanca con alfa para iconos temáticos de Android.
+- [Avisos](../apps/expo/assets/brand/nhur-notice.png): la misma silueta, 96 × 96. Android la pinta de un solo color.
 - [Splash](../apps/expo/assets/brand/nhur-splash.png): símbolo transparente de 512 × 512, fondo nativo grafito, ancho configurado de 148.
 - [Favicon](../apps/expo/assets/brand/nhur-favicon.png): 64 × 64.
 - Portadas: ilustraciones generadas, en `apps/expo/assets/covers/`. [Origen](../apps/expo/assets/brand/ARTWORK.md).
@@ -18,7 +19,7 @@ La fuente editable del símbolo y sus exportaciones están en [assets/brand](../
 
 ## Android
 
-[app.json](../apps/expo/app.json) configura paquete, versión inicial 1, nombre, icono adaptativo/monocromo, modo oscuro, esquema `nhur://`, teclado en resize y gesto predictivo de volver. No se fuerzan versiones SDK: Expo 57 define sus niveles compatibles. Los permisos antiguos de almacenamiento siguen bloqueados. El micrófono se solicita al iniciar una nota de voz; no se habilita grabación en segundo plano. La selección de imágenes usa el selector del sistema. La cámara se pide al elegir «Cámara» en el chat.
+[app.json](../apps/expo/app.json) configura paquete, versión inicial 1, nombre, icono adaptativo/monocromo, modo oscuro, esquema `nhur://`, teclado en resize y gesto predictivo de volver. No se fuerzan versiones SDK: Expo 57 define sus niveles compatibles. Los permisos antiguos de almacenamiento siguen bloqueados. El micrófono se solicita al iniciar una nota de voz; no se habilita grabación en segundo plano. La selección de imágenes usa el selector del sistema. La cámara se pide al elegir «Cámara» en el chat. El permiso de avisos, al salir de la primera conversación en la que alguien te habla ([cuáles](PUSH.md)).
 
 El splash y los iconos se verifican en una build instalada, no solo en Expo Go. Los recursos nuevos requieren reconstruir la app; reiniciar Metro no cambia el lanzador del dispositivo.
 

@@ -29,7 +29,7 @@
     "check:expo": "npm run check:expo --workspace @nhur/expo",
     "check:docs": "node scripts/check-docs.mjs",
     "test:architecture": "node --test scripts/architecture.test.cjs scripts/release-config.test.cjs",
-    "test:backend": "node --test --test-concurrency=1 scripts/backend.test.mjs scripts/moderation.test.mjs scripts/chat-backend.test.mjs scripts/community-backend.test.mjs scripts/care-backend.test.mjs scripts/governance-backend.test.mjs scripts/portability-backend.test.mjs scripts/hardening-backend.test.mjs",
+    "test:backend": "node --test --test-concurrency=1 scripts/backend.test.mjs scripts/moderation.test.mjs scripts/chat-backend.test.mjs scripts/community-backend.test.mjs scripts/care-backend.test.mjs scripts/governance-backend.test.mjs scripts/portability-backend.test.mjs scripts/hardening-backend.test.mjs scripts/push-backend.test.mjs",
     "audit:ci": "node scripts/audit-ci.mjs",
     "verify": "npm run typecheck && npm run lint && npm run test:ci && npm run test:architecture && npm run test:backend && npm run check:docs && npm run check:expo",
     "export:web": "npm run export:web --workspace @nhur/expo",

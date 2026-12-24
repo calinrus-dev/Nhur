@@ -13,7 +13,7 @@ interface Place { icon: IconName; title: string; detail: string; body: Component
 const places = {
   look: { icon: "palette", title: "Aspecto", detail: "Colores, nivel de luz y densidad", body: Look, holds: ["Tu color", "Código HEX", "Segundo color del degradado", "Nivel de luz", "Calma, Equilibrio e Inmersivo", "Densidad de Global", "Tema"] },
   accessibility: { icon: "eye", title: "Accesibilidad", detail: "Tamaño de letra, contraste y movimiento", body: Accessibility, holds: ["Reducir movimiento", "Tamaño de letra", "Contraste alto"] },
-  alerts: { icon: "bell", title: "Avisos y sonido", detail: "Avisos flotantes, tonos y volumen", body: Alerts, holds: ["Avisos flotantes", "Sonidos", "Volumen", "Notificaciones", "Silenciar"] },
+  alerts: { icon: "bell", title: "Avisos y sonido", detail: "Cuándo te avisa Nhur, y con qué sonido", body: Alerts, holds: ["Avisos flotantes", "Sonidos", "Volumen", "Notificaciones", "Silenciar"] },
   privacy: { icon: "lock", title: "Privacidad", detail: "Quién te escribe y qué ve de ti", body: Privacy, holds: ["Quién puede escribirte", "Mensajes directos", "Quién ve si estás conectado", "Tu estado", "Invisible", "Confirmación de lectura"] },
   care: { icon: "shieldCheck", title: "Cuidado y edad", detail: "Tu fecha, los avisos y dónde pedir ayuda", body: CareSettings, holds: ["Fecha de nacimiento", "Contenido sensible", "Tapar u ocultar", "Normas y cuidado", "Teléfonos de ayuda", "+16 y +18"] },
   blocked: { icon: "ban", title: "Personas bloqueadas", detail: "A quién no quieres ver", body: Blocked, holds: ["Desbloquear"] },

@@ -92,7 +92,7 @@ function Toast({ message }: { message: ToastMessage }) {
 }
 
 // ── Confirmation ────────────────────────────────────────────────────────────
-interface Question { title: string; body: string; action: string; danger?: boolean }
+interface Question { title: string; body: string; action: string; cancel?: string; danger?: boolean }
 const useQuestion = create<{ question: Question | null; open: boolean; answer: (value: boolean) => void }>(() => ({ question: null, open: false, answer: () => {} }));
 /** Asks before something hard to undo. Resolves to true only when the person accepts. */
 export const confirm = (question: Question) =>
@@ -113,7 +113,7 @@ export function ConfirmHost() {
     <Sheet open={open} onClose={() => answer(false)} title={question.title}>
       <T tone="muted">{question.body}</T>
       <Button full variant={question.danger ? "danger" : "primary"} onPress={() => answer(true)}>{question.action}</Button>
-      <Button full variant="glass" onPress={() => answer(false)}>Cancelar</Button>
+      <Button full variant="glass" onPress={() => answer(false)}>{question.cancel ?? "Cancelar"}</Button>
     </Sheet>
   );
 }

@@ -12,6 +12,7 @@ import { SessionProvider } from "@/auth/session-provider";
 import { SoundProvider } from "@/components/sound-provider";
 import { SocialProvider } from "@/data/social/provider";
 import { LiveNotices } from "@/features/activity/live-notices";
+import { PushHost } from "@/features/activity/push";
 import { ChannelMenuHost } from "@/features/channels/channel-menu";
 import { RoleCeremonyHost } from "@/features/channels/role-ceremony";
 import { NewChatHost } from "@/features/chat/new-chat";
@@ -105,6 +106,7 @@ function Shell() {
   return (
     <View style={{ flex: 1, flexDirection: "row", backgroundColor: theme.canvas }}>
       {wide && !outside.has(pathname) && <Rail />}
+      {!outside.has(pathname) && <PushHost />}
       <EdgeSwipe key="content">
         <Stack
           screenOptions={{

@@ -75,6 +75,7 @@ Para distinguir lo parecido:
 - **Entornos** lleva número si te mencionan o te responden en un Canal, y punto si solo hay mensajes nuevos.
 - **La campana** lleva número: reacciones, respuestas, invitaciones, moderación.
 - Un sitio silenciado no enseña punto. Lo que te mencione a ti sigue contando.
+- **Con la app cerrada** solo avisa que alguien te hable a ti, y al tocar el aviso llegas a su sitio. Un punto nunca sale de la app. [Qué avisa y qué no](PUSH.md).
 
 ## Qué hay en cada pestaña
 

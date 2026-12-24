@@ -26,6 +26,9 @@ export function markConversation(state: SocialState, id: string, mark: Conversat
     ? changeConversationFolders(state, { kind: on ? "add" : "remove", id: folder, members })
     : changeConversationFolders(state, { kind: "create", id: folder, name, members: on ? members : new Set() });
 }
+/** Ids of the muted ones, as the server names them. */
+export const mutedConversations = (state: SocialState): string[] =>
+  (state.conversationFolders?.find((folder) => folder.id === marks.muted.id)?.members ?? []).map((key) => (key.startsWith("dm:") ? key : key.slice(key.indexOf(":") + 1)));
 /** Folders made by the person. */
 export const personalFolders = (state: SocialState): ConversationFolder[] =>
   (state.conversationFolders ?? []).filter((folder) => !Object.values(marks).some((mark) => mark.id === folder.id));

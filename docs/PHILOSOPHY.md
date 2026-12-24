@@ -60,7 +60,7 @@ The setting that protects you should be the one already on.
 
 **Today:** on a connected account, only people who already have a conversation with you can send you direct messages, until you open that up. On a new account, being online and having read a message only show in direct messages ([initial values](../packages/domain/src/safety/privacy.ts)). A block works in both directions. Analytics and crash reporting are off, and a production build refuses to compile with them on ([check](../apps/expo/app.config.js)). Files are private and shown through links that expire. You can delete your account from the app.
 
-**Limits:** a new Space starts open to anyone, and you choose that on the same screen where you create it. Messages are not end-to-end encrypted: whoever administers the database can read them, and if that ever changes I will say so here.
+**Limits:** a new Space starts open to anyone, and you choose that on the same screen where you create it. Messages are not end-to-end encrypted: whoever administers the database can read them, and if that ever changes I will say so here. If you turn on notifications for when the app is closed, their text goes through Expo and through Google or Apple. They are off by default, and nothing covered travels in them ([detail](PUSH.md), in Spanish).
 
 ## Care with young people
 

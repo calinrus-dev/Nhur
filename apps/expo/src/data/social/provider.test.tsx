@@ -9,9 +9,11 @@ jest.mock('expo-router', () => ({ usePathname: () => '/chat' }));
 jest.mock('@/auth/session-provider', () => ({ useSession: () => ({ user: null, ready: true }) }));
 jest.mock('@/data/connectivity/connectivity.service', () => ({ connectivityService: { onChange: () => () => {} } }));
 jest.mock('@/data/realtime', () => ({ RealtimeBridge: () => null, comesBackLive: () => false, conversationsLive: () => false }));
+jest.mock('@/data/push/device', () => ({ clearNotices: jest.fn(async () => {}) }));
 jest.mock('./account-erasure', () => ({ finishOtherAccountErasures: async () => {}, resumeAccountErasure: async () => {} }));
 jest.mock('./repository', () => ({ createSocialRepository: jest.fn() }));
 const { createSocialRepository } = jest.requireMock<{ createSocialRepository: jest.Mock }>('./repository');
+const { clearNotices } = jest.requireMock<{ clearNotices: jest.Mock }>('@/data/push/device');
 
 it('accepts what a screen writes from the effect that sees the store open', async () => {
   createSocialRepository.mockReturnValue({
@@ -32,4 +34,20 @@ it('accepts what a screen writes from the effect that sees the store open', asyn
     create(<SocialProvider><Screen /></SocialProvider>);
   });
   expect(written).toEqual([true]);
+});
+
+it('takes the notices of a conversation away from the phone when it is read', async () => {
+  const markConversationRead = jest.fn(async () => ok(emptySocialState('demo-v1')));
+  createSocialRepository.mockReturnValue({ load: async () => {}, markConversationRead, getNextRetryAt: () => null, stop: () => {} });
+  function Screen() {
+    const { ready } = useSocialStatus(), { markConversationRead: read } = useSocialActions();
+    useEffect(() => {
+      if (ready) void read('dm:ana');
+    }, [ready, read]);
+    return null;
+  }
+  await act(async () => {
+    create(<SocialProvider><Screen /></SocialProvider>);
+  });
+  expect([clearNotices.mock.calls, markConversationRead.mock.calls]).toEqual([[['dm:ana']], [['dm:ana']]]);
 });
