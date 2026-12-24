@@ -2,7 +2,7 @@
 
 Qué avisa, a quién, qué dice y qué falta para encenderlo. Escrito el 24 de diciembre de 2026.
 
-**Estado:** la decisión, el envío y la app están hechos y probados con PostgreSQL embebido. Todavía no ha llegado ningún aviso a un teléfono: faltan las [credenciales](#encenderlo) y aplicar la migración. Hasta entonces la app no enseña nada de esto.
+**Estado:** la decisión, el envío y la app están hechos y probados con PostgreSQL embebido. En el proyecto alojado de pruebas la migración está aplicada, y un ensayo dejó el aviso en la cola de `pg_net` sin llegar a enviarlo. Todavía no ha llegado ninguno a un teléfono: faltan las [credenciales](#encenderlo). Hasta entonces la app no enseña nada de esto.
 
 ## Qué avisa
 
