@@ -38,6 +38,22 @@ Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfon
 - Montar un Entorno tiene que costar un minuto: nombre, tema y dentro. Lo demás viene puesto según el tipo de comunidad y se cambia después desde la propia portada, tocando lo que se quiere cambiar. Una lista corta dice qué falta para abrirlo a la gente, y se puede ignorar.
 - Administrar se hace desde un solo panel con miembros, roles, Canales, normas, aspecto y actividad. Lo de todos los días se resuelve en dos toques, se puede hacer con varias personas o Canales a la vez, y lo que no tiene vuelta atrás se confirma.
 
+#### Cristal, brillos y movimiento
+
+La base es una interfaz sólida, sin transparencias ni luz, que ya tiene que ser bonita. Encima hay tres controles que cada persona enciende por separado:
+
+- Cristal: transparencia y desenfoque de barras, hojas y tarjetas.
+- Brillos: neón, halos, auras y luz de los ambientes. Se pueden llevar con cristal o sobre superficies sólidas.
+- Movimiento: fondos animados, partículas y transiciones vistosas. Lo que explica un gesto se queda, más corto.
+
+Hoy hay un solo ajuste con tres niveles que une brillos y movimiento, y el cristal lo pone el tema de cada Entorno. Calma, Equilibrio e Inmersivo pasan a ser combinaciones hechas de los tres controles, más una sólida. Manda la persona: un Entorno propone su aspecto y no puede encender lo que alguien ha apagado. Las ocho combinaciones se ven bien y pasan el contraste.
+
+Rendimiento, con cifras de un teléfono modesto y del de prueba:
+
+- La primera vez se elige una combinación según el aparato, y se avisa de que se puede cambiar. Con ahorro de batería o el teléfono caliente, los brillos y el movimiento bajan solos y vuelven después.
+- En segundo plano, con la pantalla apagada o detrás de otra pantalla, no se anima ni se dibuja nada, y solo queda la red que haga falta. Hoy los fondos paran al cambiar de pantalla; falta comprobar qué pasa al salir de la app.
+- Se mide cada combinación: cuadros con tirón al desplazarse, memoria, batería en diez minutos de uso y en una hora en segundo plano.
+
 #### El editor de Entradas
 
 Tiene que dar un salto. Hoy hay bloques de texto, imagen, galería, vídeo enlazado, tabla, lista, encuesta y separadores, y aun así cuesta que algo quede bonito sin pelearse con él.
@@ -67,7 +83,7 @@ Cada uno tiene versión clara y oscura, pasa el contraste de texto, funciona sin
 
 Se hace por tandas, y cada una se prueba en el teléfono antes de empezar la siguiente:
 
-1. Cimientos: dónde va cada cosa, el panel, los tamaños de letra y de pantalla, la vibración, los gestos y las animaciones comunes.
+1. Cimientos: dónde va cada cosa, la interfaz sólida con sus tres controles, el panel, los tamaños de letra y de pantalla, la vibración, los gestos y las animaciones comunes.
 2. Lo de cada día: Global, la portada de un Entorno, el perfil con sus apartados, el chat, las Entradas y los avisos, con deslizar y mantener pulsado.
 3. Crear y editar: el editor de Entradas primero, después Entornos, Canales y perfiles.
 4. Gobernar: la mesa de quien modera, el panel de administración y los avisos del equipo.
