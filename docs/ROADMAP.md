@@ -26,6 +26,9 @@ Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfon
 - El paso de Global a Entornos se siente raro, y la tarjeta «Así se mueve uno por aquí» explica con texto lo que debería entenderse al verlo.
 - El panel no sigue al dedo al abrirse. `EdgeSwipe` reconoce el gesto y lanza una animación aparte; al cerrar sí lo sigue. Si el panel se queda, se mueve con el dedo en los dos sentidos.
 - Todo lo que se pulsa vibra, porque `Press` trae `haptic = "tap"` de serie. La vibración se reserva para lo que cambia algo: enviar, reaccionar, fichar o confirmar.
+- Los textos se cortan, por ejemplo Responder, Copiar y Fijar en el menú de un mensaje. El teléfono de prueba usa la letra al 160 % y hay 159 textos limitados a una línea en 82 archivos. Un control con texto crece, pasa a otra línea o se recoloca, y las Entradas no se rompen en ningún ancho. Se comprueba a 320, 412 y 840 puntos, con la letra al 100 %, al 130 % y al 160 %.
+- Faltan gestos. Un aviso se desliza para marcarlo como leído o quitarlo, igual que ya se desliza un chat de la lista. Se revisa qué más se resuelve deslizando: cambiar de pestaña, cerrar una hoja, volver o responder. El mismo gesto hace lo mismo en toda la app, sigue al dedo, se puede deshacer y tiene un botón equivalente.
+- Las animaciones cuentan de dónde sale algo y adónde va, y se cortan si la persona toca otra cosa. Se apagan con el movimiento reducido.
 
 Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a su perfil sin ayuda y sin tarjeta explicativa, y Calin da por buena la sensación al usarla en su teléfono.
 
