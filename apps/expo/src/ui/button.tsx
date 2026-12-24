@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { ActivityIndicator, View, type StyleProp, type ViewStyle } from "react-native";
 import type { Href } from "expo-router";
 import { withAlpha } from "@nhur/ui";
+import { useText } from "@/i18n";
 import { Glass, glowShadow } from "./glass";
 import { AccentFlow } from "./glow";
 import { accentGradient } from "./gradient";
@@ -115,7 +116,7 @@ export function Counter({ value, style }: { value: number; style?: StyleProp<Vie
 }
 
 export function Chip({ children, icon, selected = false, onPress, onRemove, color, style }: { children: ReactNode; icon?: IconName; selected?: boolean; onPress?: () => void; onRemove?: () => void; color?: string; style?: StyleProp<ViewStyle> }) {
-  const theme = useTheme();
+  const theme = useTheme(), { kit } = useText();
   const ink = color ?? (selected ? theme.accentInk : theme.inkMuted);
   const box: ViewStyle = {
     flexDirection: "row",
@@ -135,7 +136,7 @@ export function Chip({ children, icon, selected = false, onPress, onRemove, colo
       <T variant="caption" weight="medium" color={ink} numberOfLines={1}>
         {children}
       </T>
-      {onRemove && <IconButton icon="close" label="Quitar" size="sm" onPress={onRemove} style={{ width: 20, height: 20, marginRight: -6 }} color={ink} />}
+      {onRemove && <IconButton icon="close" label={kit.remove} size="sm" onPress={onRemove} style={{ width: 20, height: 20, marginRight: -6 }} color={ink} />}
     </>
   );
   return onPress ? (

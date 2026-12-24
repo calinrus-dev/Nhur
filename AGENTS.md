@@ -48,7 +48,7 @@ docs/EXPERIENCE_MAP.md decides it, and a screen that contradicts it is wrong. Re
 - Screens are built with the kit in apps/expo/src/ui (`import { ... } from "@/ui"`) and read colours, radii and fonts from `useTheme()`. Rules in docs/DESIGN_SYSTEM.md; live gallery at `/lab`. Accessibility overrides effects on every plan.
 - Read state with `useSocialSelector` and write with `useSocialActions`. `useSocial()` subscribes to everything and is only for screens not migrated yet.
 - Every shared change is an operation in packages/domain/src/social/features.ts, or in `types.ts` of its area (safety, governance, portability), with a pure handler in its feature folder and a server function `nhur_private.op_<type>`. See docs/CONTRACTS.md.
-- Code identifiers and technical contracts use English; product copy uses Spanish.
+- Code identifiers and technical contracts use English. Product copy goes in the catalog, `apps/expo/src/i18n`, written in Spanish and English: `useText()` and `useFormat()` from `@/i18n`. Lint rejects it anywhere else, except in the files of `scripts/text-pending.json`, a list that only gets shorter.
 - Never add `Co-Authored-By:` trailers, `Generated with ...` footers, or session URLs to commits, PRs, issues, or reviews (use `git commit -s` for `Signed-off-by:` only). On PRs where an AI model materially contributed, end with one line naming the exact model (`AI: <exact model>`, e.g. `AI: Claude Opus 5.6`, `AI: Gemini 4 Neon`).
 - Historical Flutter repositories are references only; see docs/REFERENCES.md.
 

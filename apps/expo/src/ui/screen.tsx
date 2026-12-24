@@ -6,6 +6,7 @@ import { StatusBar } from "expo-status-bar";
 import Animated, { interpolate, useAnimatedScrollHandler, useAnimatedStyle, useDerivedValue, useSharedValue, type SharedValue } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { ThemeSpec } from "@nhur/domain";
+import { useText } from "@/i18n";
 import { useViewportWidth } from "@/hooks/use-viewport-width";
 import { Backdrop, BackdropPlayback } from "./backdrop";
 import { IconButton } from "./button";
@@ -215,12 +216,12 @@ export function ScreenHeader({
   /** Replaces the title. */
   children?: ReactNode;
 }) {
-  const router = useRouter(), insets = useSafeAreaInsets(), { top } = useScreen();
+  const router = useRouter(), insets = useSafeAreaInsets(), { top } = useScreen(), { kit } = useText();
   return (
     <View style={{ flex: 1, paddingTop: insets.top }}>
       <BarGlass height={top} />
       <View style={[s.bar, !back && !left && !children && { paddingLeft: 16 }]}>
-        {back && <IconButton icon="back" label="Volver" onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback))} />}
+        {back && <IconButton icon="back" label={kit.back} onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback))} />}
         {left}
         <View style={{ flex: 1, minWidth: 0 }}>
           {children ?? (

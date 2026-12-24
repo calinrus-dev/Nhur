@@ -54,7 +54,7 @@ Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a 
 
 #### Idiomas
 
-La app está solo en español, con unos 2.200 textos escritos dentro del código y ninguna pieza para traducirlos. Se resuelve en los cimientos: lo que se rehaga nace ya con sus textos en un catálogo, y así no se toca dos veces.
+El catálogo existe desde el 24 de diciembre de 2026, con español e inglés en los controles comunes, el estado y casi todos los Ajustes. El inglés se elige en Ajustes y avisa de que está a medias; falta que lo lea alguien que lo hable. Quedan 259 archivos con sus textos dentro, apuntados en `scripts/text-pending.json`, y la CI falla si aparece uno nuevo. Seguir el idioma del teléfono espera a que el inglés esté completo, para que nadie se encuentre media app en cada idioma. La regla para lo que falta: lo que se rehaga nace ya con sus textos en un catálogo, y así no se toca dos veces.
 
 - Primero español e inglés, completos los dos. Después portugués de Brasil, y luego francés, ruso y alemán. El árabe va al final porque cambia el sentido de lectura, pero desde el principio se maqueta con inicio y fin en vez de izquierda y derecha. Son los siete idiomas que tuvo [Amino](https://en.wikipedia.org/wiki/Amino_(app)); el orden se revisa con la gente que llegue.
 - Los textos de ahora no se traducen. Los de la interfaz se escriben de nuevo con cada pantalla que se rehace, y los de la demostración, desde cero.

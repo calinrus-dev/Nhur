@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Added a catalog of texts in Spanish and English, starting with Settings, the status and the common controls. The language is chosen in Settings, and lint rejects any new text outside the catalog.
+- Privacy in Settings opens again. It was left blank because its options looked new every time they were read.
+
 ## 2026-12-24 — Daily life, care and open source
 
 - Gave each thing one home: Global is the square, a Space is a house with Channels, and Chats is private. Create offers only what can live where the person is.

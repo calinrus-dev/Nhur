@@ -5,61 +5,57 @@ import type { Appearance, ThemeSpec } from "@nhur/domain";
 import { globalThemeSpec, mixHex } from "@nhur/ui";
 import { useMember, useOwnerId } from "@/data/social/selectors";
 import { useSocialActions, useSocialSelector, useSocialStore } from "@/features/social/social-context";
+import { useText } from "@/i18n";
 import { Avatar, Backdrop, BackdropPlayback, Button, Card, ColorPicker, Counter, Icon, MemberName, Press, Progress, routes, Row, Segmented, Switch, T, ThemeScope, toast, useTheme } from "@/ui";
 
-const lights = {
-  reduced: "Sin transparencias ni movimiento de fondo. La que menos batería gasta.",
-  balanced: "Cristal, luz suave y fondos que respiran.",
-  immersive: "Partículas, bordes que fluyen y todo el color de cada Entorno.",
-};
 const plainAppearance: Appearance = { frame: "none", bubble: "soft", style: "editorial", density: "comfortable", cover: "world" };
 const secondOf = (accent: string) => mixHex(accent, "#FFFFFF", 0.35);
 
 export function Light() {
-  const { update } = useSocialActions(), mode = useSocialSelector((s) => s.mode);
+  const { update } = useSocialActions(), mode = useSocialSelector((s) => s.mode), { look: t } = useText().settings;
   return (
     <Card>
-      <T variant="subheading">Nivel de luz</T>
+      <T variant="subheading">{t.light}</T>
       <Segmented
-        label="Nivel de luz"
+        label={t.light}
         value={mode}
         onChange={(next) => void update((s) => ({ ...s, mode: next }))}
         options={[
-          { value: "reduced", label: "Calma", icon: "moon" },
-          { value: "balanced", label: "Equilibrio", icon: "sparkles" },
-          { value: "immersive", label: "Inmersivo", icon: "wand" },
+          { value: "reduced", label: t.lights.reduced, icon: "moon" },
+          { value: "balanced", label: t.lights.balanced, icon: "sparkles" },
+          { value: "immersive", label: t.lights.immersive, icon: "wand" },
         ]}
       />
-      <T variant="caption" tone="muted">{lights[mode]}</T>
+      <T variant="caption" tone="muted">{t.lightLines[mode]}</T>
     </Card>
   );
 }
 export function Density() {
-  const { update } = useSocialActions(), density = useSocialSelector((s) => s.appearance?.density ?? "comfortable");
+  const { update } = useSocialActions(), density = useSocialSelector((s) => s.appearance?.density ?? "comfortable"), { look: t } = useText().settings;
   return (
     <Card>
-      <T variant="subheading">Entradas en Global</T>
+      <T variant="subheading">{t.feed}</T>
       <Segmented
-        label="Densidad de Global"
+        label={t.density}
         value={density}
         onChange={(next) => void update((s) => ({ ...s, appearance: { ...plainAppearance, ...s.appearance, density: next } }))}
-        options={[{ value: "comfortable", label: "Cómodas", icon: "layout" }, { value: "compact", label: "Compactas", icon: "list" }]}
+        options={[{ value: "comfortable", label: t.comfortable, icon: "layout" }, { value: "compact", label: t.compact, icon: "list" }]}
       />
-      <T variant="caption" tone="muted">{density === "compact" ? "Caben más en la pantalla, con la imagen pequeña." : "Imagen grande y texto con aire."}</T>
+      <T variant="caption" tone="muted">{density === "compact" ? t.compactLine : t.comfortableLine}</T>
     </Card>
   );
 }
 
 export function Look() {
-  const router = useRouter();
+  const router = useRouter(), { look: t } = useText().settings;
   return (
     <>
       <Colors />
       <Light />
       <Density />
       <Card style={{ padding: 8 }}>
-        <Row icon="palette" title="Decorar tu perfil" subtitle="Foto, portada, nombre y marco" onPress={() => router.push(routes.editProfile())} />
-        <Row icon="gem" title="Glow y Glow Up" subtitle="Estilos para tu nombre y tu perfil" onPress={() => router.push("/glow")} />
+        <Row icon="palette" title={t.decorate} subtitle={t.decorateLine} onPress={() => router.push(routes.editProfile())} />
+        <Row icon="gem" title={t.glow} subtitle={t.glowLine} onPress={() => router.push("/glow")} />
       </Card>
     </>
   );
@@ -67,7 +63,7 @@ export function Look() {
 
 /** Two colours of the account. They are tried in the preview and only saved on request, because everyone sees them. */
 function Colors() {
-  const store = useSocialStore(), { mutate, update } = useSocialActions();
+  const store = useSocialStore(), { mutate, update } = useSocialActions(), { look: t } = useText().settings;
   const theme = useSocialSelector((s) => s.profile.card?.theme), custom = useSocialSelector((s) => s.appearance?.customColor);
   const saved = { accent: (theme?.accent ?? custom ?? globalThemeSpec.accent).toUpperCase(), accentAlt: (theme?.accentAlt ?? (theme?.accent || custom ? secondOf(theme?.accent ?? custom!) : globalThemeSpec.accentAlt)).toUpperCase() };
   const [draft, setDraft] = useState<{ accent: string; accentAlt: string } | null>(null);
@@ -84,26 +80,26 @@ function Colors() {
     setBusy(false);
     if (!result.ok) return toast.error(result.error.message);
     setDraft(null);
-    toast.success("Tus colores ya están puestos");
+    toast.success(t.colorsSaved);
   }
   const original = { accent: globalThemeSpec.accent, accentAlt: globalThemeSpec.accentAlt };
   return (
     <Card style={{ gap: 16 }}>
       <Preview colors={colors} />
       <View style={{ gap: 4 }}>
-        <T variant="subheading">Tus colores</T>
-        <T variant="caption" tone="muted">Visten Global y tu perfil. Cada Entorno conserva los suyos.</T>
+        <T variant="subheading">{t.colors}</T>
+        <T variant="caption" tone="muted">{t.colorsLine}</T>
       </View>
       <View style={{ flexDirection: "row", gap: 10 }}>
-        <End label="Color" hex={colors.accent} selected={end === "accent"} onPress={() => setEnd("accent")} />
-        {!follows && <End label="Segundo color" hex={colors.accentAlt} selected={end === "accentAlt"} onPress={() => setEnd("accentAlt")} />}
+        <End label={t.color} hex={colors.accent} selected={end === "accent"} onPress={() => setEnd("accent")} />
+        {!follows && <End label={t.secondColor} hex={colors.accentAlt} selected={end === "accentAlt"} onPress={() => setEnd("accentAlt")} />}
       </View>
       <Row
-        title="Elegir el segundo color"
-        subtitle={follows ? "Ahora sale del primero" : "El final del degradado"}
+        title={t.chooseSecond}
+        subtitle={follows ? t.secondFollows : t.secondOwn}
         right={
           <Switch
-            label="Elegir el segundo color"
+            label={t.chooseSecond}
             value={!follows}
             onChange={(own) => {
               setFollows(!own);
@@ -113,13 +109,13 @@ function Colors() {
           />
         }
       />
-      <ColorPicker key={end} label={end === "accent" ? "Tu color" : "Tu segundo color"} value={colors[end]} onChange={pick} />
+      <ColorPicker key={end} label={end === "accent" ? t.yourColor : t.yourSecondColor} value={colors[end]} onChange={pick} />
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
-        <Button icon="check" loading={busy} disabled={!changed} onPress={() => void save(colors)}>Usar estos colores</Button>
+        <Button icon="check" loading={busy} disabled={!changed} onPress={() => void save(colors)}>{t.use}</Button>
         {changed ? (
-          <Button variant="ghost" onPress={() => { setDraft(null); setFollows(saved.accentAlt === secondOf(saved.accent).toUpperCase()); setEnd("accent"); }}>Descartar</Button>
+          <Button variant="ghost" onPress={() => { setDraft(null); setFollows(saved.accentAlt === secondOf(saved.accent).toUpperCase()); setEnd("accent"); }}>{t.discard}</Button>
         ) : saved.accent !== original.accent.toUpperCase() && (
-          <Button variant="ghost" disabled={busy} onPress={() => { setFollows(false); void save(original); }}>Volver a los de Nhur</Button>
+          <Button variant="ghost" disabled={busy} onPress={() => { setFollows(false); void save(original); }}>{t.original}</Button>
         )}
       </View>
     </Card>
@@ -144,25 +140,25 @@ function Preview({ colors }: { colors: ThemeSpec }) {
   return <ThemeScope override={{ ...base, ...colors }}><Sample /></ThemeScope>;
 }
 function Sample() {
-  const theme = useTheme(), me = useMember(useOwnerId());
+  const theme = useTheme(), me = useMember(useOwnerId()), { preview, sample } = useText().settings.look;
   return (
-    <View accessible accessibilityLabel="Vista previa de tus colores" pointerEvents="none" style={{ borderRadius: theme.radius.lg, overflow: "hidden", borderWidth: 1, borderColor: theme.line }}>
+    <View accessible accessibilityLabel={preview} pointerEvents="none" style={{ borderRadius: theme.radius.lg, overflow: "hidden", borderWidth: 1, borderColor: theme.line }}>
       <BackdropPlayback playing><Backdrop /></BackdropPlayback>
       <View style={{ gap: 12, padding: 14 }}>
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
           <Avatar name={me.name} picture={me.avatar} size={46} ring="glow" />
           <View style={{ flex: 1, minWidth: 0 }}>
             <MemberName name={me.name} look={me.cosmetics?.name} />
-            <T variant="caption" tone="muted">Así te ven y así lees</T>
+            <T variant="caption" tone="muted">{sample.line}</T>
           </View>
           <Icon name="bell" color={theme.accentInk} />
           <Counter value={3} />
         </View>
-        <Progress ratio={0.62} label="Ejemplo de progreso" />
+        <Progress ratio={0.62} label={sample.progress} />
         <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
-          <Button size="sm" icon="feather">Publicar</Button>
-          <T variant="label" tone="accent">#TuEtiqueta</T>
-          <T variant="caption" tone="accentAlt">Un enlace</T>
+          <Button size="sm" icon="feather">{sample.publish}</Button>
+          <T variant="label" tone="accent">{sample.tag}</T>
+          <T variant="caption" tone="accentAlt">{sample.link}</T>
         </View>
       </View>
     </View>

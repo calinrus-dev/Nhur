@@ -3,6 +3,7 @@ import type { Cosmetics, PictureRef, SocialSpace } from "@nhur/domain";
 import { hueColor, legible, mixHex } from "@nhur/ui";
 import { useMember } from "@/data/social/selectors";
 import type { PresenceStatus } from "@/data/realtime";
+import { useFormat, useText } from "@/i18n";
 import { AvatarFrame } from "./frames";
 import { GlowEdge } from "./glow";
 import { gradient } from "./gradient";
@@ -36,7 +37,7 @@ export interface AvatarProps {
   style?: StyleProp<ViewStyle>;
 }
 export function Avatar({ name, picture, size = 42, color, ring = "none", frame = "none", live = size >= 72, presence, shape = "squircle", style }: AvatarProps) {
-  const theme = useTheme();
+  const theme = useTheme(), { kit } = useText();
   const hue = hueOf(name);
   // Dark enough for white initials whatever the colour is.
   const from = legible(color ?? hueColor(hue, 0.62, 0.56), ["#FFFFFF"], 2.6);
@@ -69,7 +70,7 @@ export function Avatar({ name, picture, size = 42, color, ring = "none", frame =
       </View>
       {presence && (
         <View
-          accessibilityLabel={presence === "online" ? "En línea" : "Ausente"}
+          accessibilityLabel={kit[presence]}
           style={{
             position: "absolute",
             right: -dot * 0.18,
@@ -109,7 +110,7 @@ export const spaceCover = (space: SocialSpace): PictureRef => space.presentation
 
 /** Overlapping faces with the total at the end. */
 export function AvatarStack({ people, size = 28, max = 5, total }: { people: { id: string; name: string; picture?: PictureRef | null }[]; size?: number; max?: number; total?: number }) {
-  const theme = useTheme();
+  const theme = useTheme(), { number } = useFormat();
   const count = total ?? people.length, shown = people.slice(0, max);
   return (
     <View style={{ flexDirection: "row", alignItems: "center" }}>
@@ -120,7 +121,7 @@ export function AvatarStack({ people, size = 28, max = 5, total }: { people: { i
       ))}
       {count > shown.length && (
         <T variant="caption" tone="muted" style={{ marginLeft: 6 }}>
-          +{(count - shown.length).toLocaleString("es-ES")}
+          +{number(count - shown.length)}
         </T>
       )}
     </View>

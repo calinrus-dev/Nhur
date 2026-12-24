@@ -5,6 +5,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { create } from "zustand";
 import type { PictureRef } from "@nhur/domain";
 import { lightLimit, mixHex, withAlpha } from "@nhur/ui";
+import { useFormat } from "@/i18n";
 import { useGlowClock } from "./glow";
 import { gradient } from "./gradient";
 import { haptics } from "./haptics";
@@ -136,7 +137,7 @@ export function AnimatedNumber({ value, style, ...text }: { value: number } & Om
   const { motion } = useTheme();
   const [shown, setShown] = useState({ value, up: true });
   if (shown.value !== value) setShown({ value, up: value > shown.value });
-  const written = value.toLocaleString("es-ES");
+  const written = useFormat().number(value);
   if (!motion) return <T {...text} style={style}>{written}</T>;
   const letters = [...written];
   const { box, type } = splitStyle(style);

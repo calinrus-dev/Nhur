@@ -4,6 +4,7 @@ import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useDerivedValue, useSharedValue, withSpring, withTiming } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
 import { contrastInk, hexHsv, hsvHex, hueColor, validHex, withAlpha, type Hsv } from "@nhur/ui";
+import { useText } from "@/i18n";
 import { IconButton } from "./button";
 import { accentGradient, gradient } from "./gradient";
 import { Icon, type IconName } from "./icon";
@@ -113,18 +114,19 @@ export function Field({ label, hint, error, icon, right, counter, multiline, sty
     </View>
   );
 }
-export function SearchField({ value, onChangeText, placeholder = "Buscar", ...input }: Omit<FieldProps, "icon" | "right" | "label">) {
+export function SearchField({ value, onChangeText, placeholder, ...input }: Omit<FieldProps, "icon" | "right" | "label">) {
+  const { kit } = useText(), asks = placeholder ?? kit.search;
   return (
     <Field
       {...input}
       icon="search"
-      accessibilityLabel={placeholder}
-      placeholder={placeholder}
+      accessibilityLabel={asks}
+      placeholder={asks}
       value={value}
       onChangeText={onChangeText}
       autoCapitalize="none"
       returnKeyType="search"
-      right={value ? <IconButton icon="close" label="Borrar búsqueda" size="sm" onPress={() => onChangeText?.("")} /> : undefined}
+      right={value ? <IconButton icon="close" label={kit.clearSearch} size="sm" onPress={() => onChangeText?.("")} /> : undefined}
     />
   );
 }
@@ -318,7 +320,7 @@ export function Slider({ value, onChange, min = 0, max = 1, step = 0.01, label, 
 const swatches = ["#8B5CF6", "#6366F1", "#3B82F6", "#06B6D4", "#14B8A6", "#22C55E", "#A3E635", "#FACC15", "#F97316", "#EF4444", "#EC4899", "#D946EF"];
 /** Square of saturation and brightness, hue, code and quick swatches. Works with `#RRGGBB`. */
 export function ColorPicker({ value, onChange, label, presets = swatches }: { value: string; onChange: (hex: string) => void; label: string; presets?: string[] }) {
-  const theme = useTheme();
+  const theme = useTheme(), { color } = useText().kit;
   const [text, setText] = useState<string | null>(null);
   // Greys have no hue of their own, so the last one chosen is kept while the colour goes through them.
   const [picked, setPicked] = useState(() => ({ hex: value.toUpperCase(), hsv: hexHsv(value) }));
@@ -335,11 +337,11 @@ export function ColorPicker({ value, onChange, label, presets = swatches }: { va
   return (
     <View style={{ gap: 14 }}>
       <Shade label={label} hsv={hsv} onChange={(saturation, brightness) => pick({ ...hsv, saturation, value: brightness })} />
-      <Slider label="Tono" value={Math.round(hsv.hue)} min={0} max={359} step={1} onChange={(hue) => pick({ ...hsv, hue })} format={(hue) => `${Math.round(hue)}°`} track={`linear-gradient(90deg, ${[0, 60, 120, 180, 240, 300, 359].map((h) => hueColor(h, 0.9, 0.56)).join(", ")})`} />
+      <Slider label={color.hue} value={Math.round(hsv.hue)} min={0} max={359} step={1} onChange={(hue) => pick({ ...hsv, hue })} format={(hue) => `${Math.round(hue)}°`} track={`linear-gradient(90deg, ${[0, 60, 120, 180, 240, 300, 359].map((h) => hueColor(h, 0.9, 0.56)).join(", ")})`} />
       <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
         <View style={{ width: 50, height: 50, borderRadius: theme.radius.sm, borderCurve: "continuous", backgroundColor: value, borderWidth: 1, borderColor: theme.lineStrong, boxShadow: `0 0 ${Math.round(20 * theme.glow)}px ${withAlpha(value, 0.6 * theme.glow)}` }} />
         <Field
-          accessibilityLabel={`${label} en hexadecimal`}
+          accessibilityLabel={color.code(label)}
           value={text ?? value.toUpperCase()}
           maxLength={7}
           autoCapitalize="characters"
@@ -357,7 +359,7 @@ export function ColorPicker({ value, onChange, label, presets = swatches }: { va
         {presets.map((preset) => {
           const active = preset.toUpperCase() === value.toUpperCase();
           return (
-            <Press key={preset} label={`Usar ${preset}`} haptic="select" selected={active} hitSlop={5} onPress={() => onChange(preset.toUpperCase())} style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: preset, borderWidth: 2, borderColor: active ? theme.ink : withAlpha("#000000", 0.12) }}>
+            <Press key={preset} label={color.use(preset)} haptic="select" selected={active} hitSlop={5} onPress={() => onChange(preset.toUpperCase())} style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: preset, borderWidth: 2, borderColor: active ? theme.ink : withAlpha("#000000", 0.12) }}>
               {active && <Icon name="check" size={17} strokeWidth={3} color={contrastInk("#FFFFFF", preset)} />}
             </Press>
           );
@@ -369,7 +371,7 @@ export function ColorPicker({ value, onChange, label, presets = swatches }: { va
 const SHADE = 172;
 /** Saturation goes across and brightness goes up. */
 function Shade({ label, hsv, onChange }: { label: string; hsv: Hsv; onChange: (saturation: number, value: number) => void }) {
-  const theme = useTheme(), sheet = useSheetDrag();
+  const theme = useTheme(), sheet = useSheetDrag(), { color } = useText().kit;
   const [width, setWidth] = useState(0);
   const held = useSharedValue(0), x = useSharedValue(0), y = useSharedValue(0);
   const across = useDerivedValue(() => (held.get() > 0 ? x.get() : withTiming(hsv.saturation, { duration: durations.fast })));
@@ -408,12 +410,12 @@ function Shade({ label, hsv, onChange }: { label: string; hsv: Hsv; onChange: (s
         accessible
         role="slider"
         tabIndex={0}
-        aria-label={`${label}: saturación y luz`}
+        aria-label={color.shade(label)}
         aria-valuemin={0}
         aria-valuemax={100}
         aria-valuenow={Math.round(hsv.value * 100)}
-        aria-valuetext={`Saturación ${Math.round(hsv.saturation * 100)} %, luz ${Math.round(hsv.value * 100)} %`}
-        accessibilityActions={[{ name: "increment" }, { name: "decrement" }, { name: "vivid", label: "Más saturación" }, { name: "pale", label: "Menos saturación" }]}
+        aria-valuetext={color.shadeValue(Math.round(hsv.saturation * 100), Math.round(hsv.value * 100))}
+        accessibilityActions={[{ name: "increment" }, { name: "decrement" }, { name: "vivid", label: color.vivid }, { name: "pale", label: color.pale }]}
         onAccessibilityAction={({ nativeEvent: { actionName } }) => (actionName === "vivid" ? nudge(0.1, 0) : actionName === "pale" ? nudge(-0.1, 0) : nudge(0, actionName === "increment" ? 0.1 : -0.1))}
         onLayout={(event) => setWidth(event.nativeEvent.layout.width)}
         style={[{ height: SHADE, borderRadius: theme.radius.md, borderCurve: "continuous" }, web && ({ cursor: "crosshair" } as object)]}

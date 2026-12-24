@@ -7,6 +7,7 @@ import { scheduleOnRN } from "react-native-worklets";
 import { create } from "zustand";
 import { levelProgress } from "@nhur/domain";
 import { legible, mixHex, withAlpha } from "@nhur/ui";
+import { useText } from "@/i18n";
 import { Button, type ButtonProps } from "./button";
 import { Glass } from "./glass";
 import { Halo, useGlowClock } from "./glow";
@@ -107,13 +108,13 @@ export const confirm = (question: Question) =>
     }),
   );
 export function ConfirmHost() {
-  const { question, open, answer } = useQuestion();
+  const { question, open, answer } = useQuestion(), { kit } = useText();
   if (!question) return null;
   return (
     <Sheet open={open} onClose={() => answer(false)} title={question.title}>
       <T tone="muted">{question.body}</T>
       <Button full variant={question.danger ? "danger" : "primary"} onPress={() => answer(true)}>{question.action}</Button>
-      <Button full variant="glass" onPress={() => answer(false)}>{question.cancel ?? "Cancelar"}</Button>
+      <Button full variant="glass" onPress={() => answer(false)}>{question.cancel ?? kit.cancel}</Button>
     </Sheet>
   );
 }
@@ -173,8 +174,8 @@ export function Progress({ ratio, height = 7, label }: { ratio: number; height?:
   );
 }
 export function LevelBadge({ reputation, name, compact = false }: { reputation: number; name?: string; compact?: boolean }) {
-  const { level } = levelProgress(reputation);
-  return <Badge icon="star">{compact ? level : `Nv ${level}${name ? ` · ${name}` : ""}`}</Badge>;
+  const { level } = levelProgress(reputation), { kit } = useText();
+  return <Badge icon="star">{compact ? level : kit.level(level, name)}</Badge>;
 }
 
 // ── Structure ───────────────────────────────────────────────────────────────
