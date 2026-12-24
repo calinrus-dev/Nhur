@@ -1,6 +1,6 @@
 # Roadmap
 
-> El 23 de diciembre de 2026 se rehízo la interfaz, el almacén y el servidor. El 24 se aplicó en un proyecto alojado de pruebas y dos cuentas reales completaron el recorrido. Siguiente orden de trabajo: el cierre al abrir Perfil en Android, la interfaz definitiva, la demostración para enseñarla y, después, invitar con enlace y voz con un servidor de medios. Los avisos push van en paralelo. El estado por área está en [PROGRESS](../PROGRESS.md).
+> El 23 de diciembre de 2026 se rehízo la interfaz, el almacén y el servidor. El 24 se aplicó en un proyecto alojado de pruebas y dos cuentas reales completaron el recorrido. Lo que toca ahora está en el [orden de trabajo](#orden-de-trabajo). El estado por área está en [PROGRESS](../PROGRESS.md).
 
 Cada etapa termina con un resultado verificable.
 
@@ -8,15 +8,27 @@ Cada etapa termina con un resultado verificable.
 
 Decidido el 24 de diciembre de 2026. Nhur es una red social de código abierto para comunidades de cualquier tema, y el rol es uno de sus usos. [La decisión](decisions/0004-any-community.md) explica por qué y [Producto](PRODUCT.md#para-quién), para quién. La base ya sirve: hay siete tipos de comunidad con su punto de partida y las Máscaras y los dados son opciones de cada Canal. Lo que queda es que se note al llegar.
 
-Pendiente, en este orden. La demostración va después de la interfaz para no montarla dos veces.
+### Orden de trabajo
 
-1. El cierre al abrir Perfil en Android. En un teléfono con Android 17, tocar Perfil cierra la app. El registro da un desbordamiento de pila en `RenderThread`, con `RenderNode::prepareTree` llamándose a sí mismo. Encaja con un cristal que desenfoca un contenedor donde está él mismo; falta confirmarlo. Se mira en `apps/expo/src/ui/glass.tsx` y en el `BlurTargetView` de `screen.tsx`. Aceptación: veinte aperturas seguidas de Perfil sin cierres, en ese teléfono.
-2. La interfaz definitiva, con las decisiones de abajo.
-3. La demostración que se enseña. Hoy hay seis portadas, casi todas de fantasía, y mucha gente tiene una inicial por retrato. Harán falta comunidades corrientes: videojuegos, música, cine y series, libros, fotografía, cocina, deporte y anime como una más. Cada una con su aspecto, imágenes propias o con licencia, personas con retrato, conversaciones que se crucen y Entradas con tablas, galerías, encuestas y guías. Aceptación: ningún tema ocupa más de uno de los tres primeros sitios y se puede enseñar sin pedir disculpas.
-4. La primera impresión. La pantalla de entrada, el asistente y los intereses de la bienvenida empiezan por el rol. Se cambian con las imágenes de la demostración nueva.
-5. Invitar a un Entorno con un enlace. Sin eso, a una comunidad que ya existe le cuesta mudarse. Aceptación: una persona sin cuenta abre el enlace, ve a qué la invitan, se registra y acaba dentro.
-6. Recorrer la app como una comunidad de estudio, sin rol, y apuntar cada sitio donde aparezca una palabra o un control que no venga a cuento.
-7. Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar, stickers propios y las monedas con su nombre nuevo.
+Una sola cola. Cada tanda se prueba en un teléfono antes de empezar la siguiente, y lo que se decide en una no se rehace en otra.
+
+1. **El cierre al abrir Perfil en Android.** En un teléfono con Android 17, tocar Perfil cierra la app. El registro da un desbordamiento de pila en `RenderThread`, con `RenderNode::prepareTree` llamándose a sí mismo. Encaja con un cristal que desenfoca un contenedor donde está él mismo; falta confirmarlo. Se mira en `apps/expo/src/ui/glass.tsx` y en el `BlurTargetView` de `screen.tsx`. Aceptación: veinte aperturas seguidas de Perfil sin cierres, en ese teléfono.
+2. **Maquetas.** Dos o tres formas de navegar, con la portada de un Entorno, un chat y un perfil, para elegir una. De aquí salen también la base sólida, las letras y dos ambientes de muestra. No se escribe código de la app hasta elegir.
+3. **Cimientos.** La navegación elegida, los textos en catálogo con español e inglés, la base sólida con cristal, brillos y movimiento por separado, la tipografía, los tamaños de letra y de pantalla, los gestos, la vibración y las animaciones comunes. Todo lo demás se apoya aquí.
+4. **Lo de cada día.** Global, la portada de un Entorno, el chat, los avisos y el perfil con sus apartados, con deslizar y mantener pulsado.
+5. **Crear.** El editor de Entradas, copiar y pegar, montar un Entorno en un minuto y editar Canales y perfiles. Después, escribir entre varios.
+6. **Enseñarla.** Los ambientes que falten, la demostración con comunidades corrientes y la primera impresión. Al acabar esta tanda se puede enseñar en público.
+7. **Abrir la beta.** Invitar a un Entorno con un enlace, la mesa de quien modera, el panel de administración y los avisos del equipo. Nadie de fuera entra antes de que se pueda moderar.
+8. **Que la gente vuelva.** Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar, monedas con su nombre nuevo, stickers propios y portugués de Brasil.
+9. **Voz entre personas**, que necesita un servidor de medios. [Comunicación](#3-comunicación-y-archivos-compartidos). Los demás idiomas entran según la gente que llegue.
+
+Los avisos push van en paralelo y no esperan a nadie.
+
+Lo que se pide a tres de ellas:
+
+- Demostración. Hoy hay seis portadas, casi todas de fantasía, y mucha gente tiene una inicial por retrato. Harán falta videojuegos, música, cine y series, libros, fotografía, cocina, deporte y anime como una más. Cada comunidad con su aspecto, imágenes propias o con licencia, personas con retrato, conversaciones que se crucen y Entradas con tablas, galerías, encuestas y guías. Aceptación: ningún tema ocupa más de uno de los tres primeros sitios y se puede enseñar sin pedir disculpas.
+- Primera impresión. La pantalla de entrada, el asistente y los intereses de la bienvenida empiezan por el rol. Se cambian con las imágenes de la demostración nueva, y se recorre la app entera como una comunidad de estudio para apuntar cada palabra o control que no venga a cuento.
+- Enlace de invitación. Aceptación: una persona sin cuenta lo abre, ve a qué la invitan, se registra y acaba dentro.
 
 ### La interfaz definitiva
 
@@ -38,9 +50,11 @@ Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfon
 - Montar un Entorno tiene que costar un minuto: nombre, tema y dentro. Lo demás viene puesto según el tipo de comunidad y se cambia después desde la propia portada, tocando lo que se quiere cambiar. Una lista corta dice qué falta para abrirlo a la gente, y se puede ignorar.
 - Administrar se hace desde un solo panel con miembros, roles, Canales, normas, aspecto y actividad. Lo de todos los días se resuelve en dos toques, se puede hacer con varias personas o Canales a la vez, y lo que no tiene vuelta atrás se confirma.
 
+Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a su perfil sin ayuda y sin tarjeta explicativa, y Calin da por buena la sensación al usarla en su teléfono.
+
 #### Idiomas
 
-La app está solo en español, con unos 2.200 textos escritos dentro del código y ninguna pieza para traducirlos. Se resuelve con los cimientos: lo que se rehaga nace ya con sus textos en un catálogo, y así no se toca dos veces.
+La app está solo en español, con unos 2.200 textos escritos dentro del código y ninguna pieza para traducirlos. Se resuelve en los cimientos: lo que se rehaga nace ya con sus textos en un catálogo, y así no se toca dos veces.
 
 - Primero español e inglés, completos los dos. Después portugués de Brasil, y luego francés, ruso y alemán. El árabe va al final porque cambia el sentido de lectura, pero desde el principio se maqueta con inicio y fin en vez de izquierda y derecha. Son los siete idiomas que tuvo [Amino](https://en.wikipedia.org/wiki/Amino_(app)); el orden se revisa con la gente que llegue.
 - Se escribe en cada idioma, sin traducir palabra por palabra. Entorno, Canal, Entrada, Máscara y las monedas tienen su nombre decidido en cada uno. Plurales, fechas, números y nombres largos salen bien, y un idioma no se publica hasta que lo ha leído alguien que lo habla.
@@ -65,6 +79,14 @@ Rendimiento, con cifras de un teléfono modesto y del de prueba:
 - La primera vez se elige una combinación según el aparato, y se avisa de que se puede cambiar. Con ahorro de batería o el teléfono caliente, los brillos y el movimiento bajan solos y vuelven después.
 - En segundo plano, con la pantalla apagada o detrás de otra pantalla, no se anima ni se dibuja nada, y solo queda la red que haga falta. Hoy los fondos paran al cambiar de pantalla; falta comprobar qué pasa al salir de la app.
 - Se mide cada combinación: cuadros con tirón al desplazarse, memoria, batería en diez minutos de uso y en una hora en segundo plano.
+
+#### Tipografía
+
+- Se revisa la escala completa: tamaños, grosores, interlineado y longitud de línea, con una letra de interfaz que se lea bien en pequeño y otra para los títulos. Hoy hay ocho letras para elegir y la escala es la misma para todas.
+- Más letras y mejor escogidas, por familias: limpias, con remate, redondas, de máquina, a mano y de fantasía. Cada una se ve con una frase antes de elegirla, y se comprueba que tenga los caracteres de los idiomas que ofrece la app.
+- Cada persona elige la letra de su nombre y la de sus burbujas, aparte de la que usa para leer la app.
+- En Ajustes, quien lee decide cómo ve a los demás: con la letra de cada uno o todas con una misma que elige. Lo mismo vale para el color y la forma de las burbujas. Solo cambia lo que ve esa persona, y nadie se entera.
+- Hay una letra de lectura fácil. Las muy decorativas no se usan en textos largos ni en avisos del equipo, y a partir de cierto tamaño de letra del teléfono se cambian solas por la de lectura.
 
 #### El editor de Entradas
 
@@ -98,20 +120,7 @@ Un repertorio que se reutiliza en perfiles, Entornos, Canales, Entradas y burbuj
 - Sitios: ciudad de noche, cafetería, biblioteca, estudio de música, cancha y taller.
 - Sobrios: papel, tinta, piedra y uno sin nada que se mueva, para quien solo quiera leer.
 
-Cada uno tiene versión clara y oscura, pasa el contraste de texto, funciona sin movimiento y se mide en un teléfono modesto. Los de serie son gratis; Glow añade variantes, como dice la [filosofía](PHILOSOPHY.es.md#personalizar-no-es-pagar-por-existir). Se diseñan con los cimientos y se terminan antes de la demostración, que los usa.
-
-#### Tandas
-
-Se hace por tandas, y cada una se prueba en el teléfono antes de empezar la siguiente:
-
-1. Cimientos: dónde va cada cosa, los textos en catálogo con español e inglés, la interfaz sólida con sus tres controles, el panel, los tamaños de letra y de pantalla, la vibración, los gestos y las animaciones comunes.
-2. Lo de cada día: Global, la portada de un Entorno, el perfil con sus apartados, el chat, las Entradas y los avisos, con deslizar y mantener pulsado.
-3. Crear y editar: el editor de Entradas primero, con copiar y escribir entre varios, y después Entornos, Canales y perfiles.
-4. Gobernar: la mesa de quien modera, el panel de administración y los avisos del equipo.
-
-Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a su perfil sin ayuda y sin tarjeta explicativa, y Calin da por buena la sensación al usarla en su teléfono.
-
-La voz entre personas sigue después, porque necesita un servidor de medios. [Comunicación](#3-comunicación-y-archivos-compartidos).
+Cada uno tiene versión clara y oscura, pasa el contraste de texto, funciona sin movimiento y se mide en un teléfono modesto. Los de serie son gratis; Glow añade variantes, como dice la [filosofía](PHILOSOPHY.es.md#personalizar-no-es-pagar-por-existir). Dos salen de las maquetas y el resto se termina antes de la demostración, que los usa.
 
 ## Plan de evolución acordado el 29 de noviembre de 2026
 
