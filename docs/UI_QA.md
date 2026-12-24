@@ -25,12 +25,14 @@ Un teléfono Android ARM64 con Android 17, 120 Hz, navegación de tres botones y
 - Deslizar un mensaje hacia la izquierda abrió la respuesta con su cita y el teclado. El doble toque puso el corazón y otro lo quitó.
 - La cámara pidió su permiso, se abrió y volvió al chat.
 - Abrir y cerrar un chat seis veces y doce veces dejó la misma memoria y el mismo número de vistas.
-- La segunda ronda encontró cinco defectos. Están corregidos y pendientes de ver en el teléfono:
+- La segunda ronda encontró cinco defectos. Se corrigieron y se vieron bien en el teléfono en una tercera, con el mismo binario y el JavaScript de los arreglos, sin el código de avisos con la app cerrada:
   - La hora de cada mensaje salía dos veces, y en los cortos se pisaban. Dentro de otro texto, Android lee `transparent` como «sin color».
-  - Al volver de la cámara, el panel de adjuntar quedaba vacío: cinco de cinco veces si se tocaba al segundo de abrirlo. Ahora se cierra antes de salir.
+  - Al volver de la cámara, el panel de adjuntar quedaba vacío. Cerrarlo antes de salir no bastó, porque la pausa cortaba también el cierre y dejaba la pantalla levantada. Ahora la cámara espera a que termine, y cinco de cinco vueltas quedaron bien.
   - Con esta letra, los rótulos de ese panel se partían a mitad de palabra.
   - Con esta letra, las pestañas de la wiki tapaban la primera línea de su portada. Las portadas crecen ahora con su texto.
-  - Las filas que se desplazan pintaban un degradado negro sobre las tarjetas claras.
+  - Las filas que se desplazan pintaban un degradado negro sobre las tarjetas claras. Ahora se desvanece el contenido, y solo por el lado donde hay más.
+- En la tercera ronda, abrir otra Entrada desde Global dio un 1,94 % de cuadros con tirón la primera vez y un 1,5 % las dos siguientes.
+- La app se cerró una vez, con `addViewAt` de React Native, tras abrirla mientras Android terminaba de reemplazarla por la versión nueva y creaba dos actividades seguidas. Con arranques normales, siete recorridos del mismo camino no lo repitieron.
 - Falta la letra al 100 %, un teléfono de 4 GB, para el que la memoria de base es alta, y que alguien valore la vibración en la mano.
 
 ## Ensayo local de dos cuentas del 24 de diciembre de 2026

@@ -136,8 +136,8 @@ export function ScrollRow({ children, label, gap = 8, bleed = 16, snap, focus, b
       decelerationRate={snap ? "fast" : "normal"}
       snapToInterval={snap}
       scrollEventThrottle={32}
-      // Android fades the content itself, so it works over any surface.
-      fadingEdgeLength={android ? FADE : undefined}
+      // Android fades the content itself, so it works over any surface. It would do it with nothing behind the edge too.
+      fadingEdgeLength={android ? { start: start ? FADE : 0, end: end ? FADE : 0 } : undefined}
       onLayout={(event) => setFrame(event.nativeEvent.layout.width)}
       onContentSizeChange={(next) => setContent(next)}
       onScroll={({ nativeEvent }) => {

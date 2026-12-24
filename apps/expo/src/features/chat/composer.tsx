@@ -25,7 +25,7 @@ import { MaskPicker } from "@/features/profile/mask-picker";
 import { useAreaReady } from "@/features/social/areas";
 import { useSocialSelector } from "@/features/social/social-context";
 import { useNow } from "@/hooks/use-now";
-import { Avatar, Chip, Glass, GlowEdge, haptics, Icon, IconButton, MemberAvatar, Press, ScrollRow, Sheet, T, toast, useFonts, useTextScale, useTheme, type IconName } from "@/ui";
+import { Avatar, Chip, durations, Glass, GlowEdge, haptics, Icon, IconButton, MemberAvatar, Press, ScrollRow, Sheet, T, toast, useFonts, useTextScale, useTheme, type IconName } from "@/ui";
 import { pickFiles, pickImages, takePhoto } from "./attach";
 import { useChat, useChatUi } from "./chat-context";
 import { EmojiGrid, StickerGrid } from "./emoji-panel";
@@ -201,12 +201,15 @@ export function useComposer({ stage, features, resumesAt, placeholder, notifyTyp
     setRecording(false);
   };
   const addFiles = (pick: () => Promise<PendingFile[]>) => {
-    // The picker is another app. Leaving while the buttons come in would bring them back invisible.
-    closePanel();
-    void pick().then(
+    const open = () => void pick().then(
       (added) => added.length && setFiles((current) => [...current, ...added].slice(0, 6)),
       () => toast.error("No se ha podido abrir. Vuelve a intentarlo."),
     );
+    closePanel();
+    // On phones the picker is another app, and what is still moving when this one pauses comes back half drawn.
+    // Browsers only open it inside the click.
+    if (Platform.OS === "web") open();
+    else setTimeout(open, durations.slow);
   };
 
   const query = mentionQuery(text, cursor);
