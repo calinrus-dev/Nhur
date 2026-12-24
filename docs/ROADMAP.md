@@ -18,15 +18,15 @@ Una sola cola. Cada tanda se prueba en un teléfono antes de empezar la siguient
 4. **Lo de cada día.** Global, la portada de un Entorno, el chat, los avisos y el perfil con sus apartados, con deslizar y mantener pulsado.
 5. **Crear.** El editor de Entradas, copiar y pegar, montar un Entorno en un minuto y editar Canales y perfiles. Después, escribir entre varios.
 6. **Enseñarla.** Los ambientes que falten, la demostración con comunidades corrientes y la primera impresión. Al acabar esta tanda se puede enseñar en público.
-7. **Abrir la beta.** Invitar a un Entorno con un enlace, la mesa de quien modera, el panel de administración y los avisos del equipo. Nadie de fuera entra antes de que se pueda moderar.
-8. **Que la gente vuelva.** Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar, monedas con su nombre nuevo, stickers propios y portugués de Brasil.
+7. **Abrir la beta.** Invitar a un Entorno con un enlace, la mesa de quien modera, el panel de administración con lo que falta de la app de Amino y los avisos del equipo. Nadie de fuera entra antes de que se pueda moderar.
+8. **Que la gente vuelva.** Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar, monedas con su nombre nuevo, regalos, stickers propios y portugués de Brasil.
 9. **Voz entre personas**, que necesita un servidor de medios. [Comunicación](#3-comunicación-y-archivos-compartidos). Los demás idiomas entran según la gente que llegue.
 
 Los avisos push van en paralelo y no esperan a nadie.
 
 Lo que se pide a tres de ellas:
 
-- Demostración. Hoy hay seis portadas, casi todas de fantasía, y mucha gente tiene una inicial por retrato. Harán falta videojuegos, música, cine y series, libros, fotografía, cocina, deporte y anime como una más. Cada comunidad con su aspecto, imágenes propias o con licencia, personas con retrato, conversaciones que se crucen y Entradas con tablas, galerías, encuestas y guías. Aceptación: ningún tema ocupa más de uno de los tres primeros sitios y se puede enseñar sin pedir disculpas.
+- Demostración. La de ahora se tira entera: personas, conversaciones, Entradas, portadas y textos. No se arregla ni se traduce. La nueva se escribe de cero, en español y en inglés por separado, para que ninguna suene a traducción. [Qué comunidades trae](#las-comunidades-de-la-demostración).
 - Primera impresión. La pantalla de entrada, el asistente y los intereses de la bienvenida empiezan por el rol. Se cambian con las imágenes de la demostración nueva, y se recorre la app entera como una comunidad de estudio para apuntar cada palabra o control que no venga a cuento.
 - Enlace de invitación. Aceptación: una persona sin cuenta lo abre, ve a qué la invitan, se registra y acaba dentro.
 
@@ -57,6 +57,7 @@ Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a 
 La app está solo en español, con unos 2.200 textos escritos dentro del código y ninguna pieza para traducirlos. Se resuelve en los cimientos: lo que se rehaga nace ya con sus textos en un catálogo, y así no se toca dos veces.
 
 - Primero español e inglés, completos los dos. Después portugués de Brasil, y luego francés, ruso y alemán. El árabe va al final porque cambia el sentido de lectura, pero desde el principio se maqueta con inicio y fin en vez de izquierda y derecha. Son los siete idiomas que tuvo [Amino](https://en.wikipedia.org/wiki/Amino_(app)); el orden se revisa con la gente que llegue.
+- Los textos de ahora no se traducen. Los de la interfaz se escriben de nuevo con cada pantalla que se rehace, y los de la demostración, desde cero.
 - Se escribe en cada idioma, sin traducir palabra por palabra. Entorno, Canal, Entrada, Máscara y las monedas tienen su nombre decidido en cada uno. Plurales, fechas, números y nombres largos salen bien, y un idioma no se publica hasta que lo ha leído alguien que lo habla.
 - La app sigue el idioma del teléfono y se puede cambiar dentro. Los avisos, los errores del servidor, las plantillas, los correos y la demostración van en el mismo idioma.
 - Lo que escribe la gente se queda como está. Cada persona dice qué idiomas lee, y Global y Descubrir le enseñan esos. Un Entorno dice los suyos. Traducir un mensaje a petición se estudia aparte, porque manda el texto fuera.
@@ -80,6 +81,25 @@ Rendimiento, con cifras de un teléfono modesto y del de prueba:
 - En segundo plano, con la pantalla apagada o detrás de otra pantalla, no se anima ni se dibuja nada, y solo queda la red que haga falta. Hoy los fondos paran al cambiar de pantalla; falta comprobar qué pasa al salir de la app.
 - Se mide cada combinación: cuadros con tirón al desplazarse, memoria, batería en diez minutos de uso y en una hora en segundo plano.
 
+#### Las comunidades de la demostración
+
+Se parte de lo que reunía a la gente en Amino y se hace una versión propia. No hay una clasificación fiable de sus comunidades. Consta que sus dos primeras aplicaciones fueron de [K-pop y de fotografía](https://en.wikipedia.org/wiki/Amino_(app)), que el K-pop fue [una de las más grandes](https://www.cheddar.com/media/the-most-popular-app-youve-never-heard-of/) y que también se citaban el anime y el rol. El resto es criterio nuestro para que quien la vea encuentre algo suyo.
+
+Primeras seis, terminadas del todo antes de empezar otra:
+
+1. Música y conciertos, con el K-pop dentro: calendario de lanzamientos, votaciones, listas y crónicas.
+2. Videojuegos: buscar equipo, guías, capturas y torneos.
+3. Fotografía: retos semanales, series, equipo y revisión de fotos.
+4. Cine y series: estrenos, debates sin destripes, clasificaciones y reseñas.
+5. Anime y manga: temporada, recomendaciones y dibujos.
+6. Cocina: recetas con foto y pasos, dudas y menú de la semana.
+
+Después: deporte, libros, dibujo, viajes, estudio y rol.
+
+Cada una se distingue de las demás a un metro de la pantalla. Trae su ambiente, entre ocho y doce personas con retrato y forma de escribir propia, cuatro Canales con conversaciones que se entienden, seis Entradas buenas de tipos distintos, una wiki empezada, normas suyas y alguna broma interna. Las cifras de miembros son creíbles. Los nombres, los textos y las imágenes son propios o tienen licencia: se habla de aficiones sin usar logotipos, personajes ni fotos de nadie. Se avisa de que es una demostración sin que estorbe.
+
+Aceptación: ningún tema ocupa más de uno de los tres primeros sitios, alguien que no conoce Nhur cree que son comunidades de verdad hasta que lee el aviso, y se puede enseñar sin pedir disculpas.
+
 #### Tipografía
 
 - Se revisa la escala completa: tamaños, grosores, interlineado y longitud de línea, con una letra de interfaz que se lea bien en pequeño y otra para los títulos. Hoy hay ocho letras para elegir y la escala es la misma para todas.
@@ -101,18 +121,44 @@ Tiene que dar un salto. Hoy hay bloques de texto, imagen, galería, vídeo enlaz
 
 Aceptación: tres personas que no conocen el editor publican desde el móvil una guía con fotos, tabla y galería, sin ayuda, y las tres quedan presentables con la letra al 100 % y al 160 %.
 
+#### Lo que traía la app de administración de Amino
+
+Amino tenía una app aparte para crear y llevar comunidades, ACM. Según [Wikipedia](https://en.wikipedia.org/wiki/Amino_(app)) y su [ficha de Google Play](https://play.google.com/store/apps/details?id=com.narvii.amino.manager), dejaba cambiar esto. En Nhur va dentro de la misma app.
+
+| ACM | Nhur |
+| --- | --- |
+| Tema, icono, lema y descripción | Está, en el estudio del Entorno |
+| Página de inicio por secciones | Está, con diez tipos de sección |
+| Menú lateral propio | Falta: qué destinos salen, en qué orden y con qué nombre |
+| Categorías para ordenar lo publicado | Falta: hoy solo hay etiquetas |
+| Líderes y curadores | Está, con roles y permisos propios |
+| Faltas, expulsiones y contenido denunciado | Está; se junta en la mesa de quien modera |
+| Difusiones a toda la comunidad | A medias: hay Canales de anuncios; faltan los avisos del equipo |
+| Idioma de la comunidad | Está: sale en su ficha y filtra en Descubrir |
+| Pedir salir en Explorar | Falta: una petición con los requisitos a la vista |
+
+Se añade un resumen de actividad para el equipo: gente nueva, gente que vuelve, Canales con vida y denuncias sin contestar. Son cifras del Entorno, sin seguir a nadie en concreto.
+
 #### Copiar, escribir entre varios y monedas
 
 - Copiar se entiende sin explicarlo. Mantener pulsado un bloque, una tabla, una maquetación o un ambiente ofrece copiar; al pegar en otra Entrada, otro Entorno o el chat, se ve antes cómo queda. Lo que se usa a menudo se guarda en una colección propia con nombre y miniatura. Los packs y sus códigos ya hacen el trabajo por debajo y pasan a segundo plano. Copiar algo de otra persona respeta lo que ella permita y conserva su nombre.
 - Escribir entre varios. Hoy se puede nombrar hasta doce colaboradores, que editan por turnos. Falta invitarlos desde la propia Entrada, ver quién está dentro y en qué bloque, dejar notas al margen, proponer cambios sin aplicarlos y recuperar una versión. Primero, un bloque lo edita una sola persona a la vez; escribir dos en el mismo párrafo queda para después. Al publicar firman todos.
 - Las monedas cambian de nombre. LX no dice nada a quien llega. La propuesta es Destellos, que va con Glow y se entiende al leerlo: «Bruma te ha dado 20 destellos». Falta confirmarlo. El cambio llega a la app, a la documentación y a los identificadores que se ven.
-- Dar monedas a alguien se hace desde su perfil, una Entrada o un mensaje, con una nota y una animación que respeta el control de movimiento. Quien recibe ve de quién vienen y puede apagarlo. Un Entorno puede tener un bote común con sus movimientos a la vista.
+- Dar monedas o un [regalo](#regalos) a alguien se hace desde su perfil, una Entrada o un mensaje, con una nota y una animación que respeta el control de movimiento. Quien recibe ve de quién vienen y puede apagarlo. Un Entorno puede tener un bote común con sus movimientos a la vista.
 - Se ganan participando y sirven para dar las gracias y para adornos. No se cambian por dinero ni dan permisos, y mandar una imagen o publicar no cuesta monedas. Las compras y los apoyos siguen cerrados a menores. Vender monedas o poder cobrarlas necesita una revisión legal y no entra aquí.
 - Las suscripciones se llaman Glow y Glow Up, y no cambian.
 
+#### Regalos
+
+- Además de monedas, se regalan cosas: una flor, un café, una medalla, un marco o un paquete entero. Cada regalo tiene su dibujo y su animación, de la pequeña a la que ocupa la pantalla un momento.
+- Se manda desde un perfil, una Entrada, un mensaje o una sala, con una nota y a la vista o en privado. Quien lo recibe lo agradece con un toque.
+- El perfil tiene una vitrina con los regalos recibidos, que cada persona ordena, esconde o cierra. Un Entorno puede tener los suyos, dibujados por su gente.
+- Sin trucos para gastar: el precio se ve antes, no hay cuentas atrás, sorteos de pago ni listas de quién regala más, y hay un tope diario que cada persona puede bajar.
+- Los regalos no se cambian por dinero. Las donaciones con dinero de verdad, a una persona o a un Entorno, son otra cosa: piden pagos, impuestos, reglas de las tiendas y revisión legal, y no se empiezan hasta tener eso. Las compras y los apoyos siguen cerrados a menores.
+
 #### Ambientes
 
-Un repertorio que se reutiliza en perfiles, Entornos, Canales, Entradas y burbujas. Hoy hay 24 temas, diez fondos animados, marcos y auras, y cada pieza se elige por su lado. Un ambiente las junta: paleta, fondo, marco, aura, burbujas y portadas que combinan. Se aplica entero o por piezas y se comparte en un pack.
+Un repertorio que se reutiliza en perfiles, Entornos, Canales, Entradas y burbujas. Hoy hay 24 temas, diez fondos animados, marcos y auras, y cada pieza se elige por su lado. Un ambiente las junta: paleta, fondo, marco, aura, burbujas y portadas que combinan. Es un paquete visual completo. El de nieve, por ejemplo, trae su paleta, su fondo, tres portadas, su marco, su aura, sus burbujas, sus separadores para Entradas, sus stickers y su regalo. Se aplica entero o por piezas y se comparte. La tienda y el perfil enseñan paquetes, y dentro cada pieza puesta en ti antes de elegirla.
 
 - Elementos: fuego, agua, hielo y nieve, tormenta, tierra y viento.
 - Naturaleza: bosque, desierto, montaña, costa, selva y jardín.
