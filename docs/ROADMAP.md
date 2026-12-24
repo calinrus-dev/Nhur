@@ -34,7 +34,7 @@ Lo que se pide a tres de ellas:
 
 La navegación se decidió con maquetas y se prueba en un teléfono según se construye. El [mapa](EXPERIENCE_MAP.md) recogerá el resultado.
 
-- Dónde va cada cosa. Está decidido: [cinco destinos fijos, los Entornos a su lado y más columnas cuando hay sitio](decisions/0005-adaptive-navigation.md). El panel desaparece. Cada destino tiene una sola entrada principal.
+- Dónde va cada cosa. Está decidido: [cinco destinos fijos con los Entornos a su lado, y dentro de un Entorno los paneles se recogen](decisions/0005-adaptive-navigation.md). El panel que salía de tu cara desaparece. Cada destino tiene una sola entrada principal.
 - El paso de Global a Entornos se siente raro, y la tarjeta «Así se mueve uno por aquí» explica con texto lo que debería entenderse al verlo.
 - El panel no sigue al dedo al abrirse. `EdgeSwipe` reconoce el gesto y lanza una animación aparte; al cerrar sí lo sigue. Se quita con el panel; los gestos que queden se mueven con el dedo en los dos sentidos.
 - Todo lo que se pulsa vibra, porque `Press` trae `haptic = "tap"` de serie. La vibración se reserva para lo que cambia algo: enviar, reaccionar, fichar o confirmar.
