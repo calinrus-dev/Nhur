@@ -1,6 +1,6 @@
 # Roadmap
 
-> El 23 de diciembre de 2026 se rehízo la interfaz, el almacén y el servidor. El 24 se aplicó en un proyecto alojado de pruebas y dos cuentas reales completaron el recorrido. Siguiente orden de trabajo: terminar las pruebas en un teléfono real, notificaciones push, y después voz con un servidor de medios. El estado por área está en [PROGRESS](../PROGRESS.md).
+> El 23 de diciembre de 2026 se rehízo la interfaz, el almacén y el servidor. El 24 se aplicó en un proyecto alojado de pruebas y dos cuentas reales completaron el recorrido. Siguiente orden de trabajo: el cierre al abrir Perfil en Android, la interfaz definitiva, la demostración para enseñarla y, después, invitar con enlace y voz con un servidor de medios. Los avisos push van en paralelo. El estado por área está en [PROGRESS](../PROGRESS.md).
 
 Cada etapa termina con un resultado verificable.
 
@@ -8,13 +8,26 @@ Cada etapa termina con un resultado verificable.
 
 Decidido el 24 de diciembre de 2026. Nhur es una red social de código abierto para comunidades de cualquier tema, y el rol es uno de sus usos. [La decisión](decisions/0004-any-community.md) explica por qué y [Producto](PRODUCT.md#para-quién), para quién. La base ya sirve: hay siete tipos de comunidad con su punto de partida y las Máscaras y los dados son opciones de cada Canal. Lo que queda es que se note al llegar.
 
-Pendiente, en este orden:
+Pendiente, en este orden. La demostración va después de la interfaz para no montarla dos veces.
 
-1. Invitar a un Entorno con un enlace. Sin eso, a una comunidad que ya existe le cuesta mudarse. Aceptación: una persona sin cuenta abre el enlace, ve a qué la invitan, se registra y acaba dentro.
-2. La primera impresión. En la pantalla de entrada, en el asistente, en los intereses de la bienvenida y en los Entornos de la demostración el rol va delante o pesa más que el resto. Aceptación: ningún tema ocupa más de uno de los tres primeros sitios, y la demostración trae al menos una comunidad de estudio, una de música y una de juegos con contenido.
-3. Recorrer la app entera como una comunidad de estudio, sin rol, y apuntar cada sitio donde aparezca una palabra o un control que no venga a cuento.
-4. Contador de seguidores y una clasificación de miembros que cada Entorno pueda apagar.
-5. Stickers propios de un Entorno.
+1. El cierre al abrir Perfil en Android. En un teléfono con Android 17, tocar Perfil cierra la app. El registro da un desbordamiento de pila en `RenderThread`, con `RenderNode::prepareTree` llamándose a sí mismo. Encaja con un cristal que desenfoca un contenedor donde está él mismo; falta confirmarlo. Se mira en `apps/expo/src/ui/glass.tsx` y en el `BlurTargetView` de `screen.tsx`. Aceptación: veinte aperturas seguidas de Perfil sin cierres, en ese teléfono.
+2. La interfaz definitiva, con las decisiones de abajo.
+3. La demostración que se enseña. Hoy hay seis portadas, casi todas de fantasía, y mucha gente tiene una inicial por retrato. Harán falta comunidades corrientes: videojuegos, música, cine y series, libros, fotografía, cocina, deporte y anime como una más. Cada una con su aspecto, imágenes propias o con licencia, personas con retrato, conversaciones que se crucen y Entradas con tablas, galerías, encuestas y guías. Aceptación: ningún tema ocupa más de uno de los tres primeros sitios y se puede enseñar sin pedir disculpas.
+4. La primera impresión. La pantalla de entrada, el asistente y los intereses de la bienvenida empiezan por el rol. Se cambian con las imágenes de la demostración nueva.
+5. Invitar a un Entorno con un enlace. Sin eso, a una comunidad que ya existe le cuesta mudarse. Aceptación: una persona sin cuenta abre el enlace, ve a qué la invitan, se registra y acaba dentro.
+6. Recorrer la app como una comunidad de estudio, sin rol, y apuntar cada sitio donde aparezca una palabra o un control que no venga a cuento.
+7. Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar y stickers propios.
+
+### La interfaz definitiva
+
+Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfono. El [mapa](EXPERIENCE_MAP.md) queda abierto en este punto y recogerá el resultado.
+
+- Dónde va cada cosa. Está mezclado: en el móvil conviven la barra de abajo, un panel que sale por la izquierda y el Perfil, y los tres enseñan cosas tuyas. Hay que decidir qué va abajo, si el panel se queda, cómo se cambia de Entorno y cómo es la portada de uno. Cada destino tiene una sola entrada principal.
+- El paso de Global a Entornos se siente raro, y la tarjeta «Así se mueve uno por aquí» explica con texto lo que debería entenderse al verlo.
+- El panel no sigue al dedo al abrirse. `EdgeSwipe` reconoce el gesto y lanza una animación aparte; al cerrar sí lo sigue. Si el panel se queda, se mueve con el dedo en los dos sentidos.
+- Todo lo que se pulsa vibra, porque `Press` trae `haptic = "tap"` de serie. La vibración se reserva para lo que cambia algo: enviar, reaccionar, fichar o confirmar.
+
+Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a su perfil sin ayuda y sin tarjeta explicativa, y Calin da por buena la sensación al usarla en su teléfono.
 
 La voz entre personas sigue después, porque necesita un servidor de medios. [Comunicación](#3-comunicación-y-archivos-compartidos).
 
