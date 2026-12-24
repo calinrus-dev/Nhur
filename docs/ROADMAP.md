@@ -16,7 +16,7 @@ Pendiente, en este orden. La demostración va después de la interfaz para no mo
 4. La primera impresión. La pantalla de entrada, el asistente y los intereses de la bienvenida empiezan por el rol. Se cambian con las imágenes de la demostración nueva.
 5. Invitar a un Entorno con un enlace. Sin eso, a una comunidad que ya existe le cuesta mudarse. Aceptación: una persona sin cuenta abre el enlace, ve a qué la invitan, se registra y acaba dentro.
 6. Recorrer la app como una comunidad de estudio, sin rol, y apuntar cada sitio donde aparezca una palabra o un control que no venga a cuento.
-7. Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar y stickers propios.
+7. Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar, stickers propios y las monedas con su nombre nuevo.
 
 ### La interfaz definitiva
 
@@ -67,6 +67,15 @@ Tiene que dar un salto. Hoy hay bloques de texto, imagen, galería, vídeo enlaz
 
 Aceptación: tres personas que no conocen el editor publican desde el móvil una guía con fotos, tabla y galería, sin ayuda, y las tres quedan presentables con la letra al 100 % y al 160 %.
 
+#### Copiar, escribir entre varios y monedas
+
+- Copiar se entiende sin explicarlo. Mantener pulsado un bloque, una tabla, una maquetación o un ambiente ofrece copiar; al pegar en otra Entrada, otro Entorno o el chat, se ve antes cómo queda. Lo que se usa a menudo se guarda en una colección propia con nombre y miniatura. Los packs y sus códigos ya hacen el trabajo por debajo y pasan a segundo plano. Copiar algo de otra persona respeta lo que ella permita y conserva su nombre.
+- Escribir entre varios. Hoy se puede nombrar hasta doce colaboradores, que editan por turnos. Falta invitarlos desde la propia Entrada, ver quién está dentro y en qué bloque, dejar notas al margen, proponer cambios sin aplicarlos y recuperar una versión. Primero, un bloque lo edita una sola persona a la vez; escribir dos en el mismo párrafo queda para después. Al publicar firman todos.
+- Las monedas cambian de nombre. LX no dice nada a quien llega. La propuesta es Destellos, que va con Glow y se entiende al leerlo: «Bruma te ha dado 20 destellos». Falta confirmarlo. El cambio llega a la app, a la documentación y a los identificadores que se ven.
+- Dar monedas a alguien se hace desde su perfil, una Entrada o un mensaje, con una nota y una animación que respeta el control de movimiento. Quien recibe ve de quién vienen y puede apagarlo. Un Entorno puede tener un bote común con sus movimientos a la vista.
+- Se ganan participando y sirven para dar las gracias y para adornos. No se cambian por dinero ni dan permisos, y mandar una imagen o publicar no cuesta monedas. Las compras y los apoyos siguen cerrados a menores. Vender monedas o poder cobrarlas necesita una revisión legal y no entra aquí.
+- Las suscripciones se llaman Glow y Glow Up, y no cambian.
+
 #### Ambientes
 
 Un repertorio que se reutiliza en perfiles, Entornos, Canales, Entradas y burbujas. Hoy hay 24 temas, diez fondos animados, marcos y auras, y cada pieza se elige por su lado. Un ambiente las junta: paleta, fondo, marco, aura, burbujas y portadas que combinan. Se aplica entero o por piezas y se comparte en un pack.
@@ -85,7 +94,7 @@ Se hace por tandas, y cada una se prueba en el teléfono antes de empezar la sig
 
 1. Cimientos: dónde va cada cosa, la interfaz sólida con sus tres controles, el panel, los tamaños de letra y de pantalla, la vibración, los gestos y las animaciones comunes.
 2. Lo de cada día: Global, la portada de un Entorno, el perfil con sus apartados, el chat, las Entradas y los avisos, con deslizar y mantener pulsado.
-3. Crear y editar: el editor de Entradas primero, después Entornos, Canales y perfiles.
+3. Crear y editar: el editor de Entradas primero, con copiar y escribir entre varios, y después Entornos, Canales y perfiles.
 4. Gobernar: la mesa de quien modera, el panel de administración y los avisos del equipo.
 
 Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a su perfil sin ayuda y sin tarjeta explicativa, y Calin da por buena la sensación al usarla en su teléfono.
