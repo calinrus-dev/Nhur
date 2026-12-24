@@ -19,7 +19,7 @@ Una sola cola. Cada tanda se prueba en un teléfono antes de empezar la siguient
 5. **Crear.** El editor de Entradas, copiar y pegar, montar un Entorno en un minuto y editar Canales y perfiles. Después, escribir entre varios.
 6. **Enseñarla.** Los ambientes que falten, la demostración con comunidades corrientes y la primera impresión. Al acabar esta tanda se puede enseñar en público.
 7. **Abrir la beta.** Invitar a un Entorno con un enlace, la mesa de quien modera, el panel de administración con lo que falta de la app de Amino y los avisos del equipo. Nadie de fuera entra antes de que se pueda moderar.
-8. **Que la gente vuelva.** Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar, monedas con su nombre nuevo, regalos, stickers propios y portugués de Brasil.
+8. **Que la gente vuelva.** Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar, Monedas en lugar de LX, regalos, stickers propios y portugués de Brasil.
 9. **Voz entre personas**, que necesita un servidor de medios. [Comunicación](#3-comunicación-y-archivos-compartidos). Los demás idiomas entran según la gente que llegue.
 
 Los avisos push van en paralelo y no esperan a nadie.
@@ -143,7 +143,7 @@ Se añade un resumen de actividad para el equipo: gente nueva, gente que vuelve,
 
 - Copiar se entiende sin explicarlo. Mantener pulsado un bloque, una tabla, una maquetación o un ambiente ofrece copiar; al pegar en otra Entrada, otro Entorno o el chat, se ve antes cómo queda. Lo que se usa a menudo se guarda en una colección propia con nombre y miniatura. Los packs y sus códigos ya hacen el trabajo por debajo y pasan a segundo plano. Copiar algo de otra persona respeta lo que ella permita y conserva su nombre.
 - Escribir entre varios. Hoy se puede nombrar hasta doce colaboradores, que editan por turnos. Falta invitarlos desde la propia Entrada, ver quién está dentro y en qué bloque, dejar notas al margen, proponer cambios sin aplicarlos y recuperar una versión. Primero, un bloque lo edita una sola persona a la vez; escribir dos en el mismo párrafo queda para después. Al publicar firman todos.
-- Las monedas cambian de nombre. LX no dice nada a quien llega. La propuesta es Destellos, que va con Glow y se entiende al leerlo: «Bruma te ha dado 20 destellos». Falta confirmarlo. El cambio llega a la app, a la documentación y a los identificadores que se ven.
+- LX pasa a llamarse Monedas, y Coins en inglés. Se entiende al leerlo y se traduce solo en cada idioma. La personalidad va en el icono, la animación y el sonido: «Bruma te ha dado 20 monedas». El cambio llega a la app, a la documentación y a los identificadores que se ven.
 - Dar monedas o un [regalo](#regalos) a alguien se hace desde su perfil, una Entrada o un mensaje, con una nota y una animación que respeta el control de movimiento. Quien recibe ve de quién vienen y puede apagarlo. Un Entorno puede tener un bote común con sus movimientos a la vista.
 - Se ganan participando y sirven para dar las gracias y para adornos. No se cambian por dinero ni dan permisos, y mandar una imagen o publicar no cuesta monedas. Las compras y los apoyos siguen cerrados a menores. Vender monedas o poder cobrarlas necesita una revisión legal y no entra aquí.
 - Las suscripciones se llaman Glow y Glow Up, y no cambian.
