@@ -30,6 +30,15 @@ Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfon
 - Faltan gestos. Un aviso se desliza para marcarlo como leído o quitarlo, igual que ya se desliza un chat de la lista. Se revisa qué más se resuelve deslizando: cambiar de pestaña, cerrar una hoja, volver o responder. El mismo gesto hace lo mismo en toda la app, sigue al dedo, se puede deshacer y tiene un botón equivalente.
 - Mantener pulsado abre siempre lo que esa persona puede hacer con lo que tiene debajo: un mensaje, una Entrada, un Canal, un Entorno, alguien de la lista o un aviso. El menú sale de sus [permisos](GOVERNANCE.md): quien modera ve retirar, silenciar o fijar, y a quien no puede no se le enseñan apagadas. Las mismas acciones están también en un botón visible.
 - Las animaciones cuentan de dónde sale algo y adónde va, y se cortan si la persona toca otra cosa. Se apagan con el movimiento reducido.
+- Crear y editar se parecen en todas partes: Entorno, Canal, perfil, Máscara, rol y Entrada. Se ve cómo queda mientras se cambia, se sabe qué falta por guardar y se puede deshacer. Los ajustes frecuentes van delante y el resto, detrás.
+- Quien modera tiene una sola mesa con lo que le espera: denuncias, recursos, contenido retenido y avisos. Cada caso enseña el contexto, las medidas anteriores de esa persona y lo que se puede hacer, y se resuelve sin salir de ahí. A la persona afectada le llega el motivo y cómo recurrir. Las reglas de [Gobierno](GOVERNANCE.md) no cambian; cambia cómo se usan.
+
+Se hace por tandas, y cada una se prueba en el teléfono antes de empezar la siguiente:
+
+1. Cimientos: dónde va cada cosa, el panel, los tamaños de letra y de pantalla, la vibración, los gestos y las animaciones comunes.
+2. Lo de cada día: Global, la portada de un Entorno, el chat, las Entradas y los avisos, con deslizar y mantener pulsado.
+3. Crear y editar.
+4. La mesa de quien modera.
 
 Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a su perfil sin ayuda y sin tarjeta explicativa, y Calin da por buena la sensación al usarla en su teléfono.
 
