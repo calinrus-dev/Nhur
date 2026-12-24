@@ -35,6 +35,8 @@ Tres planos: fondo vivo (`Backdrop`), tarjetas (`Glass`, `Card`) y barras que fl
 | `Veil` | El lienzo, que sube desde el borde | Apaga lo que pasa por detrás de una barra flotante |
 | `Dim` | `scrim`, con desenfoque si el tema y el aparato lo permiten | La pantalla entera detrás de algo que pide atención |
 
+En Android solo desenfoca lo que está fuera del contenido de la pantalla: sus barras y las capas flotantes. Un `Glass overlay` dentro del contenido sale denso, porque desenfocar un contenedor donde está él mismo cierra la app. De eso se encarga `GlassTarget`, el único sitio que usa `BlurTargetView`.
+
 Dentro de una tarjeta no va otro cristal: van filas, `wash`, `fill` y líneas finas. `surface` y `raised` son opacos: sobre ellos se garantiza la lectura.
 
 ## Tinta
