@@ -30,11 +30,14 @@ export function Reveal({ index = 0, style, children }: PropsWithChildren<{ index
  * Large picture at the top of a `Screen` with `scroll`. Pulling the page down enlarges it.
  * Going up it moves slower than the page, loses focus and melts into the canvas.
  */
-export function CoverHeader({ picture, height = 280, focus, children }: PropsWithChildren<{ picture: PictureRef | null; height?: number; focus?: number }>) {
+export function CoverHeader({ picture, height: least = 280, focus, children }: PropsWithChildren<{ picture: PictureRef | null; height?: number; focus?: number }>) {
   const theme = useTheme(), { scrollY, top, width } = useScreen();
   // On wide screens the page is a column, and the picture goes on to both sides of it.
   const [column, setColumn] = useState(0);
   const side = column ? Math.min(0, (column - width) / 2) : 0;
+  // With large letters what goes in front needs more room, or the bar would cover its first line.
+  const [words, setWords] = useState(0);
+  const height = Math.max(least, top + 12 + words);
   const image = useAnimatedStyle(() => {
     const y = scrollY.get();
     // Scaling grows from the middle, so half of the pull puts the lower edge back in its place.
@@ -65,7 +68,7 @@ export function CoverHeader({ picture, height = 280, focus, children }: PropsWit
       </View>
       {/* Carries the end of the cover on into the living backdrop, without a seam. */}
       <View style={[{ position: "absolute", left: side, right: side, top: height - 1, height: 150, pointerEvents: "none" }, gradient(`linear-gradient(180deg, ${shade(1)} 0%, ${shade(0.55)} 40%, ${shade(0)} 100%)`)]} />
-      <Animated.View style={[{ paddingHorizontal: 16, paddingBottom: 6 }, front]}>{children}</Animated.View>
+      <Animated.View onLayout={(event) => setWords(event.nativeEvent.layout.height)} style={[{ paddingHorizontal: 16, paddingBottom: 6 }, front]}>{children}</Animated.View>
     </View>
   );
 }

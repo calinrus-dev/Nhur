@@ -2,24 +2,36 @@
 
 ## Teléfono del 24 de diciembre de 2026
 
-Un teléfono Android ARM64 con Android 17, 120 Hz, navegación de tres botones y letra del sistema al 160 %. El APK compilado en GitHub se instaló con `adb install -r` sobre la versión de noviembre sin borrar datos. Se probó la demostración.
+Un teléfono Android ARM64 con Android 17, 120 Hz, navegación de tres botones y letra del sistema al 160 %. El APK compilado en GitHub se instaló con `adb install -r` sobre la versión anterior, sin borrar datos. Se probó la demostración en dos rondas, la segunda con la interfaz de ese mismo día.
 
-| Medida | Resultado |
-| --- | --- |
-| Primer arranque, con la migración del almacén anterior | 637 ms hasta la primera imagen |
-| Cinco arranques en frío | Entre 346 y 403 ms hasta la primera imagen |
-| Desplazamiento rápido en Global | 798 cuadros, 0,50 % con tirón, p99 de 23 ms |
-| Desplazamiento rápido en un chat | 682 cuadros, 0,15 % con tirón, p99 de 21 ms |
-| Enviar un mensaje | 152 cuadros, 0,66 % con tirón |
-| Abrir el panel de emojis | 162 cuadros, 1,85 % con tirón, p99 de 36 ms |
-| Unos dos minutos de uso libre | 7.322 cuadros, 1,12 % con tirón, p99 de 27 ms |
-| Memoria en la portada, con las cuatro pestañas y tras abrir un chat doce veces | 259, 456 y 584 MB |
+| Medida | Primera ronda | Segunda ronda |
+| --- | --- | --- |
+| Primer arranque, con la migración del almacén anterior | 637 ms hasta la primera imagen | |
+| Cinco arranques en frío | Entre 346 y 403 ms | Entre 401 y 481 ms |
+| Desplazamiento rápido en Global | 0,50 % con tirón, p99 de 23 ms | 0,86 %, p99 de 38 ms |
+| Desplazamiento rápido en un chat | 0,15 %, p99 de 21 ms | 0,32 %, p99 de 17 ms |
+| Enviar un mensaje | 0,66 % | 2,09 %, p99 de 57 ms |
+| Abrir el panel de emojis | 1,85 %, p99 de 36 ms | 2,42 %, p99 de 26 ms |
+| Mantener pulsado un mensaje, con desenfoque | | 0,64 %, p99 de 36 ms |
+| Deslizar para responder | | 1,40 %, p99 de 15 ms |
+| Hoja de buscar, con el teclado | | 1,20 %, p99 de 18 ms |
+| Abrir un Canal | | 2,08 %, p99 de 48 ms |
+| Abrir una Entrada | | 5,24 %, p99 de 73 ms |
+| Leer una Entrada | | 0,29 %, p99 de 16 ms |
+| Memoria en la portada, con las cuatro pestañas y tras abrir un chat doce veces | 259, 456 y 584 MB | |
+| Memoria con las cuatro partes de un Entorno y un Canal abiertos | | 610 MB |
 
-- El teclado abrió al primer toque en cinco de cinco intentos y la conversación subió con él. El panel de emojis ocupó su sitio y el botón atrás lo cerró.
-- El panel cerrado asomaba bajo la barra de tres botones. Está corregido y pendiente de ver en el teléfono.
-- El APK no declaraba el permiso de cámara que pide el chat. Está corregido y pendiente de probar.
+- El teclado abrió al primer toque en cinco de cinco intentos, en las dos rondas, y la conversación subió con él. El panel de emojis ocupó su sitio y el botón atrás lo cerró sin dejar nada asomando.
+- Deslizar un mensaje hacia la izquierda abrió la respuesta con su cita y el teclado. El doble toque puso el corazón y otro lo quitó.
+- La cámara pidió su permiso, se abrió y volvió al chat.
 - Abrir y cerrar un chat seis veces y doce veces dejó la misma memoria y el mismo número de vistas.
-- Falta probar deslizar para responder, mantener pulsado y el doble toque, el desenfoque de las hojas y la letra al 100 %. La memoria de base es alta para un teléfono de 4 GB y no se ha medido en ninguno.
+- La segunda ronda encontró cinco defectos. Están corregidos y pendientes de ver en el teléfono:
+  - La hora de cada mensaje salía dos veces, y en los cortos se pisaban. Dentro de otro texto, Android lee `transparent` como «sin color».
+  - Al volver de la cámara, el panel de adjuntar quedaba vacío: cinco de cinco veces si se tocaba al segundo de abrirlo. Ahora se cierra antes de salir.
+  - Con esta letra, los rótulos de ese panel se partían a mitad de palabra.
+  - Con esta letra, las pestañas de la wiki tapaban la primera línea de su portada. Las portadas crecen ahora con su texto.
+  - Las filas que se desplazan pintaban un degradado negro sobre las tarjetas claras.
+- Falta la letra al 100 %, un teléfono de 4 GB, para el que la memoria de base es alta, y que alguien valore la vibración en la mano.
 
 ## Ensayo local de dos cuentas del 24 de diciembre de 2026
 

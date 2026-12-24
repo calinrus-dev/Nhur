@@ -6,7 +6,7 @@ import { gradient, mark } from "./gradient";
 import { durations } from "./motion";
 import { useTheme } from "./theme";
 
-const web = Platform.OS === "web";
+const web = Platform.OS === "web", android = Platform.OS === "android";
 /** Width of the fade at an edge with more content behind. */
 const FADE = 34;
 const chosen = '[aria-selected="true"], [aria-pressed="true"], [aria-checked="true"], [aria-current="page"]';
@@ -136,6 +136,8 @@ export function ScrollRow({ children, label, gap = 8, bleed = 16, snap, focus, b
       decelerationRate={snap ? "fast" : "normal"}
       snapToInterval={snap}
       scrollEventThrottle={32}
+      // Android fades the content itself, so it works over any surface.
+      fadingEdgeLength={android ? FADE : undefined}
       onLayout={(event) => setFrame(event.nativeEvent.layout.width)}
       onContentSizeChange={(next) => setContent(next)}
       onScroll={({ nativeEvent }) => {
@@ -161,8 +163,8 @@ export function ScrollRow({ children, label, gap = 8, bleed = 16, snap, focus, b
   return (
     <View style={{ marginHorizontal: -bleed }}>
       {row}
-      <Fade shown={start} color={behind} />
-      <Fade shown={end} color={behind} right />
+      {!android && <Fade shown={start} color={behind} />}
+      {!android && <Fade shown={end} color={behind} right />}
     </View>
   );
 }

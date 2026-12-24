@@ -15,6 +15,8 @@
 - Glow and Glow Up light the bubbles and Entries of their author, not only the profile.
 - Profiles open on what their owner pinned instead of the last part someone looked at.
 - Sheets of the editor no longer close the page behind them, and text keeps its contrast on any paper.
+- On Android each message shows its time once, the camera and the galleries no longer leave an empty panel behind, and rows that scroll sideways fade over any surface.
+- With large system letters covers grow instead of sliding under the bar, and the names of the attachment buttons stay whole.
 - Licensed the code under AGPL-3.0, with a contributor agreement, a philosophy, a self-hosting guide and the third-party licences inside the app.
 
 ## 2026-12-23 — Glow rebuild

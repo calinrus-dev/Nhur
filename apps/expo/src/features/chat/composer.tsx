@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import { BackHandler, Platform, ScrollView, TextInput, View } from "react-native";
+import { BackHandler, Platform, ScrollView, TextInput, useWindowDimensions, View } from "react-native";
 import { Image } from "expo-image";
 import { randomUUID } from "expo-crypto";
 import Animated, { FadeIn, FadeInDown, FadeOut, useAnimatedStyle, ZoomIn } from "react-native-reanimated";
@@ -70,7 +70,7 @@ export function useComposer({ stage, features, resumesAt, placeholder, notifyTyp
   notifyTyping: (name: string) => void;
   onSent: () => void;
 }): ComposerParts & { closePanel: () => void } {
-  const theme = useTheme(), fonts = useFonts(), textScale = useTextScale(), playSound = useSound();
+  const theme = useTheme(), fonts = useFonts(), textScale = useTextScale(), { fontScale } = useWindowDimensions(), playSound = useSound();
   const { id, kind, spaceId, channelId, ownerId, demo, ui } = useChat(), rated = useAreaReady("age");
   const replyTo = useChatUi((state) => state.replyTo), editing = useChatUi((state) => state.editing);
   const me = useMember(ownerId, spaceId);
@@ -200,11 +200,14 @@ export function useComposer({ stage, features, resumesAt, placeholder, notifyTyp
     await deliver({ kind: "text", body: encodeMedia(media) });
     setRecording(false);
   };
-  const addFiles = (pick: () => Promise<PendingFile[]>) =>
+  const addFiles = (pick: () => Promise<PendingFile[]>) => {
+    // The picker is another app. Leaving while the buttons come in would bring them back invisible.
+    closePanel();
     void pick().then(
       (added) => added.length && setFiles((current) => [...current, ...added].slice(0, 6)),
       () => toast.error("No se ha podido abrir. Vuelve a intentarlo."),
     );
+  };
 
   const query = mentionQuery(text, cursor);
   const people = query
@@ -384,6 +387,8 @@ export function useComposer({ stage, features, resumesAt, placeholder, notifyTyp
     { icon: "timer", label: "Opciones de envío", onPress: () => setTuning(true), hidden: !demo && !rated },
   ];
   const sendSticker = (sticker: StickerId) => void deliver({ kind: "text", body: `[nhur:sticker]${sticker}` });
+  // The longest word takes 62 points at the normal size, and no word may break in two.
+  const toolWidth = Math.max(102, 18 + 62 * fontScale * textScale);
   const panelNode = drawn && (
     <View aria-hidden={!panel} pointerEvents={panel ? "auto" : "none"} style={{ flex: 1, width: "100%", maxWidth: 860, alignSelf: "center", paddingBottom: stage.inset }}>
       {drawn === "attach" ? (
@@ -391,7 +396,7 @@ export function useComposer({ stage, features, resumesAt, placeholder, notifyTyp
           {/* eslint-disable-next-line react-hooks/refs -- the refs are read on press */}
           {tools.filter((tool) => !tool.hidden).map((tool, index) => (
             <Animated.View key={tool.label} entering={theme.motion ? FadeInDown.delay(index * 22).springify().damping(19).stiffness(320) : undefined}>
-              <Press label={tool.label} onPress={tool.onPress} style={{ width: 102, minHeight: 88, alignItems: "center", justifyContent: "center", gap: 7, padding: 8, borderRadius: theme.radius.md, backgroundColor: theme.glassFill, borderWidth: 1, borderColor: theme.line }}>
+              <Press label={tool.label} onPress={tool.onPress} style={{ width: toolWidth, minHeight: 88, alignItems: "center", justifyContent: "center", gap: 7, padding: 8, borderRadius: theme.radius.md, backgroundColor: theme.glassFill, borderWidth: 1, borderColor: theme.line }}>
                 <View style={{ width: 40, height: 40, borderRadius: 20, alignItems: "center", justifyContent: "center", backgroundColor: theme.wash }}>
                   <Icon name={tool.icon} size={20} color={theme.accentInk} />
                 </View>
