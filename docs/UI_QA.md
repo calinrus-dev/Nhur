@@ -4,7 +4,10 @@
 
 En navegador, sobre la demostración y con la versión web exportada. Falta el teléfono y la tablet.
 
-- **Navegación.** A 412, 820, 1.180, 1.440 y 1.920 px: Inicio y sus páginas, un Entorno propio y uno ajeno, sus partes, Equipo, Explorar, Tú y una conversación. De 1.920 a 412 px se conserva el Entorno abierto. Los paneles se abrieron con botón y con Ctrl+B y Ctrl+J, se cerraron con Escape y se fijaron. Arrastrarlos en tablet no se ha probado.
+- **Navegación.** A 412, 820, 1.180, 1.440 y 1.920 px: Inicio y sus páginas, un Entorno propio y uno ajeno, sus partes, Equipo, Explorar, Tú y una conversación. De 1.920 a 412 px se conserva el Entorno abierto. Los paneles se abrieron con botón y con Ctrl+B y Ctrl+J, se cerraron con Escape y se fijaron.
+- **Paneles con el ratón.** A 1.440 px salen al llevar el ratón al borde y se van al apartarlo. Los que se abren con el botón se quedan.
+- **Paneles fijos.** Con los dos fijos, a 840 px se recoge Canales, a 412 px se recogen ambos y a 1.440 px vuelven. Fuera del Entorno solo queda el menú.
+- **Paneles y barra con el dedo.** Con toques simulados. A 760 px los dos paneles siguen al dedo al abrirse y al cerrarse, y un gesto corto o vertical no los abre. En web esto no existía y se añadió para pantallas táctiles; con ratón, arrastrar sigue seleccionando texto. A 412 px la barra sube y baja con el dedo y vuelve a su sitio si el gesto es corto.
 - **Recorrido a clics.** Desde el menú de PC y desde la barra y la fila del móvil: los cinco destinos, tres Entornos, sus partes, la lista de todos, una conversación y Volver. Aquí apareció que ir de un destino a otro no hacía nada, porque el router solo sabía volver desde algo abierto encima; quedó corregido y con prueba. También que un Entorno abierto desde el menú se quedaba al 90 % de su tamaño, porque las entradas de Reanimated en web conservan lo que miden a media animación.
 - **Enlaces.** `/space`, `/channels`, `/wiki`, `/space-members`, `/spaces?view=discover`, `/chats?open=` y `/member` con la propia cuenta llegan a su sitio, y Volver desde un enlace lleva a la lista que toca.
 - **Textos.** Un guion buscó textos cortados con la letra al 160 % a 320 y 412 px, y al 130 % a 412, 820 y 1.180 px. Solo llevan puntos suspensivos los que escribe la gente. Ninguna pantalla se sale de lado.

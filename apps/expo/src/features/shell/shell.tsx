@@ -16,6 +16,8 @@ import { useSignals } from "./unread";
 
 type Edge = "left" | "right";
 const web = Platform.OS === "web";
+/** With a mouse the drag is for selecting text: there the edge, the button and the keyboard open the panels. */
+const mouseFirst = web && typeof window !== "undefined" && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 /** A screen narrower than this is no longer comfortable, so what is pinned folds until there is room again. */
 const LEAST = 440;
 const LIST = 330;
@@ -141,8 +143,7 @@ export function Shell({ off, children }: PropsWithChildren<{ /** Before entering
         </Side>
       )}
       <View key="screens" style={s.fill}>
-        {/* The browser keeps the mouse for selecting text: there the edge, the button and the keyboard open the panels. */}
-        {web ? screens : <GestureDetector gesture={drag}>{screens}</GestureDetector>}
+        {mouseFirst ? screens : <GestureDetector gesture={drag} touchAction="pan-y" userSelect="auto">{screens}</GestureDetector>}
         <ThemeScope spaceId={spaceId}>
           {canLeft && <EdgeButton side="left" icon="panels" title="Nhur" label={t.openMenu} count={counts.total} keys="B" onPress={() => show("left")} onWidth={(value) => setTaken((now) => ({ ...now, left: value }))} />}
           {canRight && <EdgeButton side="right" icon={spaceId ? "hash" : "chats"} title={listTitle} label={listTitle} count={calls} keys="J" onPress={() => show("right")} onWidth={(value) => setTaken((now) => ({ ...now, right: value }))} />}
