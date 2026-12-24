@@ -55,10 +55,10 @@ La decisión está en las funciones de acceso del dominio (`canReadEntry`, `canA
 | En línea y lo leído, solo entre quienes se siguen | Aplicación (`ownPrivacy`) y servidor |
 | Perfil y muro para gente con la que comparten Entorno | Servidor |
 | Sin compras ni apoyos | Aplicación (`canTrade`) y servidor |
-| Avisos en silencio de 22 a 8 | Aplicación (`quietHour`) y servidor |
+| Avisos en silencio de 22 a 8, y ninguno con la app cerrada | Aplicación (`quietHour`) y servidor (`push_to`) |
 
 ## Qué falta
 
-- En el servidor, lo que depende de piezas que aún no existen: las compras y los avisos push. El resto de la tabla lo aplica desde `202612240003_care`.
+- En el servidor, las compras, que aún no existen. El resto de la tabla lo aplica desde `202612240003_care`, y los [avisos con la app cerrada](PUSH.md) desde `202612240020_push`.
 - Un verificador real y quien revise las correcciones de fecha.
 - Revisión legal. Este documento explica lo que hace el producto, no es un dictamen.

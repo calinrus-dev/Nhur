@@ -1,0 +1,13 @@
+[
+  { "body": "¿Vienes esta noche?", "says": "¿Vienes esta noche?" },
+  { "body": "**Corre**, *por favor*\n\n  ya", "says": "Corre, por favor ya" },
+  { "body": "2 * 3 * 4", "says": "2 * 3 * 4" },
+  { "body": "Fue ||el mayordomo||", "says": "Fue ▒▒▒▒▒▒" },
+  { "body": "Te invito a Faro. Pásate cuando quieras: nhur://space?space=faro", "says": "Te invito a Faro. Pásate cuando quieras: Enlace de Nhur" },
+  { "body": "[nhur:media]{\"kind\":\"image\",\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"mapa.png\",\"mime\":\"image/png\",\"size\":1}", "says": "Imagen · mapa.png" },
+  { "body": "[nhur:media]{\"kind\":\"audio\",\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"nota.m4a\",\"mime\":\"audio/mp4\",\"size\":1}", "says": "Nota de voz" },
+  { "body": "[nhur:media]{\"kind\":\"file\",\"id\":\"00000000-0000-4000-8000-000000000001\",\"name\":\"ficha.pdf\",\"mime\":\"application/pdf\",\"size\":1}", "says": "Archivo · ficha.pdf" },
+  { "body": "[nhur:sticker]coffee", "says": "Sticker · Café" },
+  { "body": "[nhur:chat:v1]\n{\"text\":\"Mira **esto**\",\"blocks\":[]}", "says": "Mira esto" },
+  { "body": "[nhur:chat:v1]\n{\"text\":\"\",\"blocks\":[]}", "says": "Smart Blocks" }
+]

@@ -7,6 +7,7 @@ Nhur is an Expo SDK 57 application for Android, iOS and responsive web, in an np
 - apps/expo/src/app: routes and composition; SessionProvider wraps the account-scoped SocialProvider.
 - features/social: presentation consumes the SocialContext interface and pure domain operations.
 - data/social: platform stores, repository, account lifecycle and Supabase RPC adapter.
+- data/push: the notices of the phone and the registration of this device. The web has an empty one. [How they work](PUSH.md).
 - auth: session boundary, PKCE, OAuth/recovery and platform token storage.
 - packages/domain: entities plus the pure social model, validation and mutation functions.
 - packages/core: Result/Failure; no infrastructure or UI dependencies.

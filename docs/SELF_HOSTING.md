@@ -118,6 +118,10 @@ The variables are embedded when exporting. If they change, export again.
 
 For Android and iOS, see [the native builds](CI_CD.md). Use your own identifiers and signing keys.
 
+### Notifications on phones
+
+They are off until you connect your own Expo project and your Firebase and Apple keys. Without them the app works the same and never asks for the permission. The steps are in [PUSH.md](PUSH.md#encenderlo), in Spanish. The text of a notification travels through Expo and through Google or Apple, so tell the people who use your instance.
+
 ## 6. Test before inviting anyone
 
 With two accounts, in two browser profiles:

@@ -20,6 +20,8 @@ const adaptive = svg(
 const monochrome = svg(
   '<g transform="translate(6.4 6.4) scale(.6)"><path d="M4 27V5h7l10 15V5h7v22h-7L11 12v15H4Z" fill="white"/></g>',
 );
+// Android paints the notices with a single colour, so only the outline counts.
+const notice = svg('<path d="M4 27V5h7l10 15V5h7v22h-7L11 12v15H4Z" fill="white"/>');
 await writeFile(new URL("nhur-mark.svg", destination), mark);
 await writeFile(new URL("nhur-icon.svg", destination), icon);
 for (const [filename, source, size] of [
@@ -28,6 +30,7 @@ for (const [filename, source, size] of [
   ["nhur-monochrome.png", monochrome, 1024],
   ["nhur-splash.png", mark, 512],
   ["nhur-favicon.png", icon, 64],
+  ["nhur-notice.png", notice, 96],
 ]) {
   const raster = sharp(Buffer.from(source)).resize(size, size);
   if (filename === "nhur-icon.png" || filename === "nhur-favicon.png")
@@ -35,5 +38,5 @@ for (const [filename, source, size] of [
   await raster.png().toFile(fileURLToPath(new URL(filename, destination)));
 }
 console.log(
-  "Editorial Nhur icon, adaptive foreground, monochrome, splash and favicon exported.",
+  "Editorial Nhur icon, adaptive foreground, monochrome, splash, favicon and notice exported.",
 );

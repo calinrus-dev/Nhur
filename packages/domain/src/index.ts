@@ -40,3 +40,4 @@ export * from "./safety";
 export * from "./governance";
 export * from "./packs";
 export * from "./portability";
+export * from "./activity";

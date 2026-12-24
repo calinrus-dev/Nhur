@@ -5,6 +5,7 @@ import { defaultPrivacy, ownDirectPolicy, ownPrivacy, privacyOptions, type Direc
 import { useSession } from "@/auth/session-provider";
 import { useSound, type SoundCue } from "@/components/sound-provider";
 import { Outbox } from "@/features/activity/outbox";
+import { usePushSwitch } from "@/features/activity/push";
 import { canConfigureBots } from "@/features/bots/access";
 import { AppMap } from "@/features/shell/app-map";
 import { openStatus, presenceNames } from "@/features/shell/status-sheet";
@@ -66,9 +67,16 @@ export function Accessibility() {
 
 const cues: [SoundCue, string][] = [["navigate", "Navegar"], ["send", "Enviar"], ["notification", "Aviso"], ["call", "Llamada"]];
 export function Alerts() {
-  const play = useSound(), { privacy, change } = usePrivacy(), banners = useDevicePrefs((prefs) => prefs.banners);
+  const play = useSound(), { privacy, change } = usePrivacy(), banners = useDevicePrefs((prefs) => prefs.banners), push = usePushSwitch();
   return (
     <>
+      {push && (
+        <Card style={{ padding: 8 }}>
+          <Toggle title="Avisos con Nhur cerrado" subtitle="Solo si alguien te habla a ti. Nada de novedades" value={push.on} onChange={(on) => void push.change(on)} />
+          {push.denied && <Row icon="alert" title="Tu teléfono los tiene apagados" subtitle="Enciéndelos en sus ajustes" onPress={() => void Linking.openSettings()} />}
+          <T variant="caption" tone="faint" style={{ paddingHorizontal: 12, paddingBottom: 6 }}>Para llegar a tu teléfono, el aviso pasa por Expo y por Google o Apple.</T>
+        </Card>
+      )}
       <Card style={{ padding: 8 }}>
         <Toggle title="Avisos flotantes" subtitle="Aparecen arriba mientras estás en otra pantalla" value={banners} onChange={(next) => changeDevicePrefs(() => ({ banners: next }))} />
       </Card>
@@ -83,7 +91,7 @@ export function Alerts() {
           </>
         )}
       </Card>
-      <Notice icon="bellOff">Para callar una sola conversación, silénciala desde Chats y tampoco avisará aquí.</Notice>
+      <Notice icon="bellOff">Para callar una sola conversación, silénciala desde Chats y tampoco avisará.</Notice>
     </>
   );
 }

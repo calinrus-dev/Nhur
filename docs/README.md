@@ -20,6 +20,7 @@ Empieza por [Producto](PRODUCT.md) y [Marca](BRAND.md). Después lee [Arquitectu
 - [Arquitectura](ARCHITECTURE.md)
 - [Offline first](OFFLINE_FIRST_STRATEGY.md)
 - [Conexión de backend y Auth](BACKEND.md)
+- [Avisos con la app cerrada](PUSH.md)
 - [Entorno de desarrollo](DEVELOPMENT.md)
 - [CI y builds](CI_CD.md)
 - [Contrato entre cliente y servidor](CONTRACTS.md)

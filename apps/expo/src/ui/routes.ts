@@ -26,6 +26,8 @@ export const routes = {
   chats: (open?: string) => to("/chats", { open }),
   /** Channel id, `dm:<userId>` or conversation id. `mask` enters as that character. */
   chat: (id: string, mask?: string) => to("/chat", { id, mask }),
+  /** The same, at one of its messages. */
+  message: (conversation: string, message: string) => to("/chat", { id: conversation, message }),
   /** Voice room of a Channel. */
   call: (channel: string) => to("/call", { channel }),
   profile: (space?: string | null) => to("/profile", { space }),
@@ -37,6 +39,8 @@ export const routes = {
   /** With `channel`, saving goes back to it wearing the new character. */
   editMask: (space: string, id?: string, channel?: string) => to("/mask-edit", { space, id, channel }),
   entry: (id: string) => to("/entry", { id }),
+  /** An Entry, at one of its comments. */
+  comment: (entry: string, comment: string) => to("/entry", { id: entry, focus: "comments", comment }),
   compose: (space?: string | null, format?: string) => to("/compose", { space, format }),
   editEntry: (entry: string) => to("/compose", { entry }),
   wiki: (space: string, category?: string | null) => to("/wiki", { space, category }),

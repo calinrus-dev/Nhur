@@ -23,6 +23,7 @@ Para la primera instalación alojada, usar un proyecto dedicado de pruebas. Comp
 | `nhur_review_entry` | Publica u oculta una Entrada en espera. Requiere `review_entries`. |
 | `nhur_media_register`, `nhur_media_paths` y `nhur_media_discard` | Alta, lectura y borrado de archivos privados. |
 | `nhur_report_queue` y `nhur_review_report` | Moderación del Entorno. Quien puede ocultar Entradas revisa las denuncias sobre personas de menor rango. Un operador designado en `nhur_private.report_operators` revisa también las del propietario y las de Global. La cola devuelve 20 pendientes y 10 decisiones recientes, de un Entorno o de todos. Descartar u ocultar exige un motivo, y quien escribió la Entrada lo lee si se oculta. |
+| `nhur_push_register` y `nhur_push_discard` | Alta y baja de un aparato para los [avisos con la app cerrada](PUSH.md). Van atadas a la sesión. |
 | `nhur_account_archive` | Copia de lo que ha escrito la cuenta y de sus conversaciones privadas, por páginas. |
 | `nhur_delete_account` | Comprueba titular, sesión vigente y un método de autenticación de los últimos cinco minutos. Tolera hasta 30 segundos de reloj adelantado en Auth. La baja conserva Entornos, Canales y contenido ajeno. Cada Entorno del titular pasa a la primera persona de su lista de herencia que siga allí. Si no hay nadie y tampoco está cerrando, la baja falla con `NH412`. Antes de confirmar la baja, la app borra los archivos remotos de la cuenta; si no puede, no continúa. El dispositivo limpia los datos de ese UUID, incluidos borradores y adjuntos. |
 
@@ -68,7 +69,9 @@ select nhur_private.review_age('<cuenta>', true);
 
 `202612240004_indexes` añade los índices que usa la baja de una cuenta. `202612240005_groups` guarda los grupos privados. `202612240006_governance` guarda normas con versiones, medidas y recursos, filtros, votaciones y propiedad. `202612240007_moves_and_archive` guarda las mudanzas de Canales y da la copia de la cuenta.
 
-Desde `202612240006_governance` hay tareas que nadie pide: contar las votaciones terminadas, borrar los Entornos cuyo cierre ha vencido y olvidar lo que solo se guardaba para un recurso. Las hace la primera copia que se pide pasados diez minutos. Para que no dependan de que entre alguien, se pueden programar con `pg_cron`:
+`202612240020_push` avisa con la app cerrada. Activa `pg_net` si el proyecto la ofrece, y sin ella no avisa a nadie y lo demás funciona igual. [Qué más hace falta](PUSH.md#encenderlo).
+
+Desde `202612240006_governance` hay tareas que nadie pide: contar las votaciones terminadas, borrar los Entornos cuyo cierre ha vencido, olvidar lo que solo se guardaba para un recurso y olvidar los aparatos que ya no tienen la app. Las hace la primera copia que se pide pasados diez minutos. Para que no dependan de que entre alguien, se pueden programar con `pg_cron`:
 
 ```sql
 select cron.schedule('nhur-chores', '*/10 * * * *', 'select nhur_private.do_chores()');

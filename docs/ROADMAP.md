@@ -77,7 +77,7 @@ Base existente: Auth, almacenamiento por cuenta, outbox transaccional y RPCs pro
 
 ## 3. Comunicación y archivos compartidos
 
-Pendiente: upload remoto con cancelación/reintento y control de visibilidad, limpieza de medios, medios en mensajes directos, paginación de servidor, notificaciones y presencia. La UI local no implica que estos servicios existan. Voz multiusuario requiere WebRTC/SFU y flujo de permisos independiente.
+Pendiente: upload remoto con cancelación/reintento y control de visibilidad, limpieza de medios, medios en mensajes directos, paginación de servidor y presencia. Los [avisos con la app cerrada](PUSH.md) están escritos y esperan sus credenciales. La UI local no implica que estos servicios existan. Voz multiusuario requiere WebRTC/SFU y flujo de permisos independiente.
 
 ## 4. Comunidades operativas
 
@@ -85,7 +85,7 @@ El propietario puede crear el Entorno y sus Canales, emitir invitaciones y revoc
 
 Un Entorno tiene además roles propios, medidas graduadas con recurso, normas que se aceptan, filtros, votaciones, traspaso, herencia y cierre. [Gobierno](GOVERNANCE.md). Las edades y los avisos se aplican en toda la app. [Edad](AGE.md).
 
-Quedan límites para las lecturas del servidor, pedir permiso antes de cargar una imagen de otro sitio, una comprobación de edad de verdad, su revisión legal, los avisos push de una medida y la política operativa de retención.
+Quedan límites para las lecturas del servidor, pedir permiso antes de cargar una imagen de otro sitio, una comprobación de edad de verdad, su revisión legal y la política operativa de retención.
 
 ## 5. Contenido colaborativo
 

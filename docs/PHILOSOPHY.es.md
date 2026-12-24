@@ -60,7 +60,7 @@ La opción que protege debería ser la que viene puesta.
 
 **Hoy:** en una cuenta conectada solo puede escribirte por directo quien ya tiene una conversación contigo, hasta que tú lo abras. En una cuenta nueva, estar en línea y haber leído un mensaje solo se ven en los directos ([valores iniciales](../packages/domain/src/safety/privacy.ts)). Un bloqueo corta en los dos sentidos. La analítica y el envío de fallos vienen apagados, y una compilación de producción se niega a construirse con ellos encendidos ([comprobación](../apps/expo/app.config.js)). Los archivos son privados y se ven con enlaces que caducan. Puedes borrar tu cuenta desde la app.
 
-**Límites:** un Entorno nuevo empieza abierto a cualquiera, y eso se elige en la misma pantalla en la que se crea. Los mensajes no van cifrados de extremo a extremo: quien administra la base de datos puede leerlos, y si algún día cambia lo diré aquí.
+**Límites:** un Entorno nuevo empieza abierto a cualquiera, y eso se elige en la misma pantalla en la que se crea. Los mensajes no van cifrados de extremo a extremo: quien administra la base de datos puede leerlos, y si algún día cambia lo diré aquí. Si enciendes los avisos con la app cerrada, su texto pasa por Expo y por Google o Apple. Vienen apagados y lo que está tapado no viaja ([detalle](PUSH.md)).
 
 ## Cuidado con la gente joven
 

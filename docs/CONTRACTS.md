@@ -111,6 +111,17 @@ Supabase Realtime, canales privados con autorización por pertenencia en `realti
 
 El cliente aplica los eventos sobre el almacén local. Tras una desconexión pide de nuevo lo que falta.
 
+## Avisos con la app cerrada
+
+No pasan por la cola: son de cada aparato. [Reglas y puesta en marcha](PUSH.md).
+
+| Función | Efecto |
+| --- | --- |
+| `nhur_push_register(device jsonb)` | `{ token, platform, timeZone, muted }`. `token` es el identificador de Expo, `platform` es `android` o `ios`, `timeZone` una zona IANA y `muted` hasta 250 conversaciones: el id de un Canal o de un grupo, o `dm:<userId>`. Vale para la sesión que lo llama. Repetirla lo actualiza, y otra cuenta en el mismo aparato se lo queda. Diez aparatos por cuenta. |
+| `nhur_push_discard(device_token text)` | Deja de avisar en ese aparato, si es de la cuenta. |
+
+Cada aviso lleva en `data` un `PushTarget`: `{ to: "chat", id, message? }`, `{ to: "entry", id, comment }`, `{ to: "wiki", id }`, `{ to: "wall", id, space? }` o `{ to: "measure", id }`. La app lo lee con `pushTarget` y no abre nada que no conozca.
+
 ## Archivos
 
 Contenedor privado `media`. La ruta es `<userId>/<mediaId>`. Referencia en los datos: `media:<mediaId>`. La lectura usa enlaces firmados de corta duración si la cuenta puede ver el Entorno, el Canal o la conversación donde se registró el archivo. Sin lugar es Global y lo lee cualquier cuenta que no esté bloqueada. En un mensaje, el `id` de `encodeMedia` es el `mediaId`. El servidor rechaza `local:`.

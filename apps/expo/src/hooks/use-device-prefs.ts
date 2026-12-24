@@ -16,6 +16,8 @@ export interface DevicePrefs {
   noticesRead: string[];
   /** Floating notices while another screen is open. */
   banners: boolean;
+  /** Notices with the app closed. Null until the question is answered. */
+  push: boolean | null;
   textSize: "normal" | "large" | "largest";
   /** Stronger lines and secondary text. */
   contrast: boolean;
@@ -26,7 +28,7 @@ export interface DevicePrefs {
   mapSeen: boolean;
 }
 const initial: DevicePrefs = {
-  lastActive: 0, since: null, noticesReadUntil: "", noticesFrom: "", noticesRead: [], banners: true, textSize: "normal", contrast: false, visitedDays: [], protectedDays: [], mapSeen: false,
+  lastActive: 0, since: null, noticesReadUntil: "", noticesFrom: "", noticesRead: [], banners: true, push: null, textSize: "normal", contrast: false, visitedDays: [], protectedDays: [], mapSeen: false,
 };
 const FIRST_NEWS_MS = 3 * 86_400_000;
 const AWAY_MS = 30 * 60_000;

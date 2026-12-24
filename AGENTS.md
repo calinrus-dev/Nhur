@@ -43,6 +43,7 @@ docs/EXPERIENCE_MAP.md decides it, and a screen that contradicts it is wrong. Re
 - Preserve existing data, queued writes and unrelated working-tree changes.
 - Who can see or do something is decided in the domain, with a test, and every screen inherits it. A declared age never opens adult content, and nothing covered leaks through previews, labels or notices.
 - `useAreaReady(area)` hides from real accounts what the server does not support yet.
+- Who is told with the app closed, and what it says, is `pushFor` in the domain and `push_to` with its triggers on the server. Change both, with the tests of both: docs/PUSH.md.
 - Client configuration uses EXPO_PUBLIC_; never expose service-role or signing secrets.
 - Screens are built with the kit in apps/expo/src/ui (`import { ... } from "@/ui"`) and read colours, radii and fonts from `useTheme()`. Rules in docs/DESIGN_SYSTEM.md; live gallery at `/lab`. Accessibility overrides effects on every plan.
 - Read state with `useSocialSelector` and write with `useSocialActions`. `useSocial()` subscribes to everything and is only for screens not migrated yet.
