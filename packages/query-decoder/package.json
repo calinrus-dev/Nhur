@@ -1,0 +1,11 @@
+{
+  "name": "@nhur/query-decoder",
+  "version": "0.1.0",
+  "private": true,
+  "license": "AGPL-3.0-only",
+  "description": "CommonJS entry for the ESM URL decoder used by Expo Router 57's query-string dependency",
+  "main": "index.cjs",
+  "dependencies": {
+    "upstream-uri-decoder": "npm:decode-uri-component@0.5.1"
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "expo": {
+    "name": "Nhur",
+    "slug": "nhur",
+    "description": "Tus pasiones tienen un lugar. Descubre Entornos, comparte lo que creas y encuentra a tu gente.",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "icon": "./assets/brand/nhur-icon.png",
+    "scheme": "nhur",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#07070D",
+    "primaryColor": "#8B5CF6",
+    "ios": {
+      "icon": "./assets/brand/nhur-icon.png",
+      "bundleIdentifier": "com.calinrus.nhur",
+      "buildNumber": "1",
+      "supportsTablet": true
+    },
+    "android": {
+      "package": "com.calinrus.nhur",
+      "versionCode": 1,
+      "softwareKeyboardLayoutMode": "resize",
+      "allowBackup": false,
+      "blockedPermissions": [
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE",
+        "android.permission.SYSTEM_ALERT_WINDOW"
+      ],
+      "adaptiveIcon": {
+        "backgroundColor": "#07070D",
+        "foregroundImage": "./assets/brand/nhur-adaptive.png",
+        "monochromeImage": "./assets/brand/nhur-monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true
+    },
+    "web": {
+      "output": "static",
+      "favicon": "./assets/brand/nhur-favicon.png",
+      "name": "Nhur",
+      "shortName": "Nhur",
+      "themeColor": "#07070D",
+      "backgroundColor": "#07070D",
+      "lang": "es"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#07070D",
+          "image": "./assets/brand/nhur-splash.png",
+          "imageWidth": 148,
+          "resizeMode": "contain"
+        }
+      ],
+      "expo-sqlite",
+      "expo-secure-store",
+      [
+        "expo-audio",
+        {
+          "microphonePermission": "Permite grabar notas de voz en Nhur.",
+          "enableBackgroundPlayback": false,
+          "enableBackgroundRecording": false
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Permite elegir im\u00e1genes para adjuntar a tus mensajes.",
+          "cameraPermission": "Permite hacer una foto para enviarla en un mensaje.",
+          "microphonePermission": "Permite grabar notas de voz en Nhur."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}

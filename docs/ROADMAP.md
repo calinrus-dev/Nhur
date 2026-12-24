@@ -1,0 +1,102 @@
+# Roadmap
+
+> El 23 de diciembre de 2026 se rehízo la interfaz, el almacén y el servidor. El 24 se aplicó en un proyecto alojado de pruebas y dos cuentas reales completaron el recorrido. Siguiente orden de trabajo: terminar las pruebas en un teléfono real, notificaciones push, y después voz con un servidor de medios. El estado por área está en [PROGRESS](../PROGRESS.md).
+
+Cada etapa termina con un resultado verificable.
+
+## Plan de evolución acordado el 29 de noviembre de 2026
+
+El recorrido prioritario es recibir un enlace, entender dónde lleva, acceder con la identidad y permisos adecuados, conversar y crear. Los cambios visuales se prueban en esos recorridos. Una función compartida entra en beta cuando dos cuentas pueden completar la acción y una tercera sin permiso no puede leerla, encontrarla ni recibir una previsualización.
+
+### A. Navegación, superficies y rendimiento
+
+- Cabeceras, menús y compositores respetan las zonas seguras del dispositivo. Probar notch e isla en iOS, navegación gestual y de tres botones en Android, teclado superpuesto, escala de texto al 160 % y web desde 320 px. Las zonas táctiles apuntan a 48 dp en Android y 44 pt en iOS. Permitir que los rótulos rompan línea y que los menús largos se desplacen.
+- Navegación principal por Global, Entornos, Crear, Chats y Perfil. Dentro de Entornos, ruta de regreso clara desde Canal, hilo o Entrada. Biblioteca, tienda y ajustes se alcanzan desde Perfil y desde accesos relevantes. La bandeja de Chats ofrece Recientes, Directos y Solicitudes cuando su flujo remoto exista. Separar notificaciones de ajustes y moderación de preferencias personales.
+- Usar una capa de blur como máximo en la superficie activa del navegador o menú, con fondo sólido cuando el dispositivo o el modo visual lo pida. Transiciones de entrada, vuelta y menú con duración corta, sin bloqueo del toque y con alternativa de movimiento reducido. Mantener contraste de texto normal de 4,5:1 en temas admitidos.
+- Conservar contenido en caché durante el refresco y distinguir carga inicial, vacío, falta de red y error recuperable. Reservar en la carga el espacio de listas e imágenes para que no salten. Medir fotogramas, memoria y solicitudes durante scroll largo, escritura y apertura de menús antes de ampliar efectos.
+- En el editor, mantener Publicar arriba a la derecha. Dejar al lienzo y a la vista previa el alto disponible. Usar una sola fila desplazable de iconos con nombres para lector de pantalla. El formato de texto, las hojas acotadas y el selector de color se abren a demanda. La acción + ofrece empezar desde una plantilla sin pasar por la Biblioteca.
+- En chat, conservar texto, cita, adjunto y posición al abrir las herramientas. Al ampliar el compositor, preservar el mismo campo y su foco. Paginar por cursor conservando el anclaje al anteponer historial y mostrar «Ir al final» cuando corresponda. Virtualizar solo tras medir dónde se pierde fluidez.
+
+### B. Roles, etiquetas y solicitudes
+
+| Concepto | Contrato de producto |
+| --- | --- |
+| Rol de Entorno | Se asigna a una persona con pertenencia vigente. Tiene nombre, distintivo, orden y capacidades explícitas. La propiedad es una responsabilidad aparte. Un administrador solo delega capacidades que posee y en el ámbito que administra. |
+| Etiqueta de Canal | Clasifica, colorea y filtra Canales. Una etiqueta nunca concede lectura, escritura, invitación ni moderación. |
+| Regla de Canal | Puede exigir pertenencia, aprobación o un rol del mismo Entorno para una acción. La expulsión y el bloqueo se aplican antes que una concesión. Una denegación explícita del Canal prevalece sobre permisos heredados, con invariantes de propiedad documentados. |
+| Invitación | Distinguir «solicitar entrar» de «conceder acceso». Una solicitud indica destino, estado, caducidad y revisión. La aprobación y el consumo del cupo son una transacción. Revocar el código y revocar un acceso concedido son acciones distintas. |
+| Mensajes directos | «Personas a las que sigo» significa que el receptor sigue al emisor. «Con solicitud» abre una bandeja de aceptar o rechazar, sin entregar mensajes ni archivos antes de la aceptación. El bloqueo en cualquier sentido suspende entrega y solicitud. |
+
+Construir primero un decisor de capacidades en PostgreSQL y pruebas de pertenencia, roles y reglas por Canal. Reutilizarlo en lectura, escritura, moderación, búsqueda, enlaces y medios. Añadir auditoría para cambios de privilegios y aprobaciones, con revisión tras salida, expulsión o baja del propietario. La demo usa sus reglas actuales hasta que exista migración y contrato remoto. Las respuestas a clientes antiguos son aditivas porque su validador de política de DM solo acepta tres valores. Los nuevos controles se aplican en servidor también cuando escribe un cliente antiguo.
+
+Para invitaciones y DMs se prueban dos decisiones simultáneas, reintento del mismo ID, supresión de duplicados, caducidad, rechazo, bloqueo y una cuenta ajena. Definir por separado el permiso de leer el historial ya recibido y el de seguir enviando tras dejar de seguir, rechazar o bloquear. La revocación retira los datos locales del ámbito al volver a sincronizar. [Modelo offline](OFFLINE_FIRST_STRATEGY.md) · [Backend](BACKEND.md).
+
+### C. Enlaces, lectura y búsqueda
+
+- El primer paso cubre Entornos públicos y Canales abiertos con las rutas actuales. El enlace abre una ficha y conserva el acceso existente. Un Canal abierto puede exigir unirse al Entorno antes de mostrar el chat. El acceso por contraseña conserva el destino. Los retornos OAuth y el alta necesitan ese mismo comportamiento. El servidor de vista previa sirve `+not-found.html` con HTTP 404 y mantiene la distinción entre documento y recurso estático. Configurar la misma regla en el hospedaje web de producción.
+- Para perfiles, Entradas, mensajes, invitaciones y anclas de comentarios o secciones, definir destinos tipados con IDs estables. Resolver cada destino en servidor por ID y permiso, con paginación por cursor para alcanzar un mensaje antiguo. La apertura en frío conserva el destino mientras se inicia sesión. El resultado externo es uniforme para recursos privados, retirados o inexistentes. Un enlace nunca es una invitación implícita.
+- En producción, publicar enlaces HTTPS con dominio verificado, asociación de Android e iOS y fallback web. El esquema `nhur://` sirve a la app instalada durante pruebas. Evitar propagar parámetros de sesión, códigos de invitación o contenido de un directo como parte de una URL pública.
+- Búsqueda e indexación remotas validan el ámbito antes de devolver título, extracto, miniatura o coincidencia. Una referencia a Entrada o mensaje almacena tipo, ID y contexto autorizado. Bio, chat, historia, comentario y Entrada vuelven a resolver la referencia al mostrarla. El índice de enlaces entrantes aplica el mismo permiso y no incluye borradores ni conversaciones directas en resultados públicos.
+
+### D. Perfiles, Entradas e interacción
+
+- Editar nombre, alias, avatar y bio con vista previa, estado de guardado y recuperación ante conflicto. Una tarjeta de perfil por ID devuelve solo los campos publicados y puede mostrar la identidad contextual del Entorno. Añadir enlaces seguros, Entradas fijadas y referencias que desaparecen si el destino deja de estar disponible.
+- Dar a cada Entrada su hilo paginado con respuestas de un nivel, edición, moderación y orden explícito. Separar comentarios de las conversaciones del Canal. Guardar reacciones y votos sobre cada recurso de forma idempotente y reconciliar el estado optimista al recibir el acuse. Animar el cambio local con opacidad o escala breve y flechas de voto distinguibles también en modo reducido.
+- Las historias tienen audiencia y caducidad de servidor. Responder a una historia desde el chat crea una referencia al destino, comprueba consentimiento de DM y caducidad al enviar y al abrir. Para una historia retirada o expirada se muestra un estado neutro sin la cita privada.
+
+### E. Temas, stickers, plantillas y archivos
+
+- Constructor de temas con color de acento, fondo, superficies, bordes, profundidad, familia tipográfica y variantes de burbujas. Previsualizar contraste en chat y lectura, deshacer antes de guardar y conservar un tema legible si falla un recurso. El tema personal es la base y el Entorno y Canal aportan tokens contextualizados. Accesibilidad, tamaño, contraste y movimiento de la cuenta receptora prevalecen sobre los efectos.
+- Editor de stickers y packs de emotes con recorte, nombres accesibles, colección propia, guardados, recientes y vista previa. Los packs publicados tienen propietario, versión, visibilidad y herramientas de reporte. El catálogo y los recursos que ya existen en demo sirven para prototipos antes de habilitar compra o distribución.
+- Plantillas de Entradas y de Smart Blocks con copia editable y atribución. La primera tabla ordenable permite probar los datos en vista previa y lectura. Los packs posteriores usan acciones declarativas versionadas (ordenar, filtrar, plegar y saltar a sección) con funcionamiento local. Los formularios compartidos requieren permisos de envío y lectura, moderación y exportación. Los niveles de Glow pueden ofrecer diseños adicionales con una vista previa legible para cualquiera que acceda a la Entrada.
+- Compartir el selector de colores con el editor, burbujas y ajustes. Mantener HEX de seis dígitos como valor persistente. El mezclador usa tono, saturación y luminosidad. La paleta admite favoritos y un color medio de una imagen elegido en el dispositivo. Fondo y borde de texto usan el mismo selector, con contraste automático en lectura. Componer fondos, bordes y efectos como capas de presentación limitadas y reutilizables. Los diseños de dos o tres columnas se apilan cuando no hay ancho suficiente. Mantener orden lógico de lectura, escala de texto y margen para cambiar contraste y reducir animaciones.
+- Medios privados por recurso con límites de tamaño, formato y dimensiones. Comprimir en dispositivo, subir con reintento y cancelación, servir miniaturas y URLs breves, y limpiar objetos huérfanos según una política de retención. Medir tamaño real, egress y latencia sobre Staging antes de abrir uploads a un piloto amplio. [Cuotas y latencia](BACKEND.md#peticiones-cuotas-y-latencia).
+
+### F. Glow, Glow Up y tienda
+
+- Diferenciar los dos planes en una vista de comparación accesible y en previsualizaciones de marcos, burbujas, fondos y recursos. Los pulsos y reflejos se reservan para elementos visibles y se detienen fuera de pantalla. El diseño de Glow y Glow Up funciona también con marco estático y contraste alto.
+- Ordenar tienda y recursos por biblioteca propia, catálogo y packs. Mantener `VisualMode` separado de la suscripción. Para cobrar, usar derechos validados, restauración, caducidad y un registro transaccional. Probar de extremo a extremo antes de mostrar compra real. [Suscripciones](SUBSCRIPTIONS.md) · [Creación y LX](CREATION_AND_LX.md).
+
+Orden de ejecución. A y el recorte público de C pueden avanzar en paralelo. B desbloquea los enlaces protegidos de C y las interacciones compartidas de D y E. E puede empezar con experiencias locales sobre el editor actual. La facturación de F requiere validar distribución y restauración. Google y correo de Staging, galería física, permisos y dos cuentas siguen siendo condiciones del piloto.
+
+## 1. Reconstrucción de la interfaz
+
+Implementado: base editorial compacta, acceso, bienvenida, Global, búsqueda, Entornos/Canales, chat, lectura, editor, perfil/identidades, actividad, ajustes y propuestas Glow. Navegación inferior contextual, modales secundarios, movimiento reducido y estados de fallo. [Mapa completo](EXPERIENCE_MAP.md).
+
+El chat integra texto, citas, burbujas, emojis, stickers, imagen/archivo y grabación/reproducción local de audio. El editor permite formato de texto, tablas, listas, imágenes ajustables, vídeos y apoyos; biblioteca de borradores, plantillas y Smart Blocks. Incluye visibilidad local, roles, invitaciones, cola de revisión y tienda/monedero LX de demostración. [Alcance y contratos](CREATION_AND_LX.md).
+
+Aceptación: revisar escritorio y móvil con controles útiles visibles; comprobar navegar → unirse → conversar → crear → guardar/reabrir → publicar. Registrar resultados en [QA](UI_QA.md). Exportar Android/iOS no equivale a probar el dispositivo.
+
+La siguiente prueba de beta se centra en un recorrido completo con comunidades de anime, rol y aficiones de nicho. La persona recién llegada encuentra un Entorno, entiende sus reglas, se une y envía un primer mensaje. Quien vuelve debe poder retomar el hilo y encontrar una Entrada anterior. Los criterios de salida incluyen probar el recorrido en móvil y escritorio con el servicio alojado y comprobar que las acciones de moderación y los cambios de pertenencia se reflejan en ambas cuentas.
+
+El editor pasó las pruebas web de altura reducida, zoom, regreso a la posición de edición y publicación. En Android físico se probaron el teclado, la reapertura del borrador y la publicación en la demo al 160 %. Quedan la galería y repetir el recorrido con dos cuentas en un proyecto alojado. [QA del editor](UI_QA.md#editor-móvil-del-29-de-noviembre-de-2026).
+
+## 2. Recorrido remoto fiable
+
+Base existente: Auth, almacenamiento por cuenta, outbox transaccional y RPCs probados localmente. Un proyecto alojado de pruebas tiene el esquema, retornos web/nativos y una prueba de dos cuentas por API con Entradas, bloqueo y baja. Antes del piloto quedan el registro por correo con entrega, OAuth, el operador inicial, reconexión y cierre forzado en dispositivos, retención de caché y capacidad bajo tráfico representativo. El coste de los snapshots depende del volumen de contenido. [Backend](BACKEND.md) · [Offline first](OFFLINE_FIRST_STRATEGY.md).
+
+## 3. Comunicación y archivos compartidos
+
+Pendiente: upload remoto con cancelación/reintento y control de visibilidad, limpieza de medios, medios en mensajes directos, paginación de servidor, notificaciones y presencia. La UI local no implica que estos servicios existan. Voz multiusuario requiere WebRTC/SFU y flujo de permisos independiente.
+
+## 4. Comunidades operativas
+
+El propietario puede crear el Entorno y sus Canales, emitir invitaciones y revocarlas. Los miembros pueden intercambiar directos de texto según sus preferencias de privacidad. La consola de reportes permite decidir sobre Entradas dentro del ámbito autorizado y registra cada decisión. La baja de cuenta exige autenticación reciente y conserva las aportaciones ajenas. Las pruebas de entrega incluyen visibilidad tras revocar la pertenencia. [Contrato y límites](BACKEND.md).
+
+Un Entorno tiene además roles propios, medidas graduadas con recurso, normas que se aceptan, filtros, votaciones, traspaso, herencia y cierre. [Gobierno](GOVERNANCE.md). Las edades y los avisos se aplican en toda la app. [Edad](AGE.md).
+
+Quedan límites para las lecturas del servidor, pedir permiso antes de cargar una imagen de otro sitio, una comprobación de edad de verdad, su revisión legal, los avisos push de una medida y la política operativa de retención.
+
+## 5. Contenido colaborativo
+
+Hay estructuras de guía, ficha de rol y crónica, índice de secciones, fuentes, importación de formato clásico y borradores locales largos. Desde diciembre hay también comentarios, votos, cuestionarios, wiki por Entorno con revisión, estudio de aspecto y packs para reutilizar. Quedan la edición a la vez entre varias personas y un catálogo público de packs. La publicación de Entradas largas depende del contrato de paginación y del presupuesto de transferencia. [Cobertura de la referencia histórica](REFERENCES.md#amino-como-referencia-funcional).
+
+## 6. Distribución y suscripciones
+
+Arranque, editor y chat de la demostración comprobados en un teléfono con Android 17 y texto al 160 %. El [registro de QA](UI_QA.md) especifica el alcance de cada prueba. Pendiente: pruebas físicas de iOS y del recorrido remoto, firma/distribución EAS y publicación. Glow y Glow Up tienen estilos y simulación local de beneficios; las compras reales siguen deshabilitadas. Facturación, derechos en servidor y restauración deben validarse antes de activarlas.
+
+El código es abierto, con AGPL-3.0. [Qué se publica y qué no](OPEN_SOURCE.md). Queda sumar las librerías nativas a la pantalla de licencias antes de distribuir la app.
+
+## Integración de la maqueta ampliada
+
+La navegación, catálogos, contenido LX, límites de apertura, moderación, privacidad y configuración de bots ya tienen flujos locales. Para producción se necesitan contratos de servidor con autorización por recurso, ledger transaccional, subida privada, coedición, recibos/presencia, WebRTC y bóveda de credenciales. La creación y operación de bots permanecerá reservada al propietario de Nhur. Detalles en [Conversaciones y bots](COMMUNICATION_AND_BOTS.md) y [Creación y LX](CREATION_AND_LX.md).

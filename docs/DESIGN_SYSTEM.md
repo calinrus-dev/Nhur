@@ -1,0 +1,94 @@
+# Sistema de diseño
+
+Nhur se construye con luz y cristal sobre fondo oscuro, y cada Entorno decide cómo es su mundo. El código manda: los componentes están en `apps/expo/src/ui`, el tema en `packages/ui/src/theme/glow-theme.ts` y la galería viva en la ruta `/lab`.
+
+## Tema
+
+Un tema es un `ThemeSpec` (`packages/domain/src/social/theme-spec.ts`) con todos los campos opcionales. `resolveGlowTheme` junta las capas en este orden y la última gana:
+
+1. Global, o el aspecto personal de la cuenta.
+2. El Entorno.
+3. El Canal.
+4. Una pantalla concreta, como la ficha de una Máscara.
+
+Después se aplican el nivel de luz de la persona, su tamaño de letra, su contraste y la accesibilidad del sistema, que nadie puede anular. Las pantallas leen el resultado con `useTheme()`. No hay colores fijos en las pantallas, salvo blanco o negro translúcido sobre una imagen.
+
+### Niveles de luz
+
+| Nivel | Qué cambia |
+| --- | --- |
+| Calma (`reduced`) | Superficies opacas, sin desenfoque, brillo ni movimiento de fondo |
+| Equilibrio (`balanced`) | Cristal, halos suaves y fondos que respiran |
+| Inmersivo (`immersive`) | Partículas, bordes con luz, títulos con los colores del sitio y más color |
+
+El nivel de luz es una preferencia de cada persona, gratis con cualquier plan. **Glow y Glow Up son solo los nombres de los planes**: nunca nombran un nivel de luz.
+
+## Superficies
+
+Tres planos: fondo vivo (`Backdrop`), tarjetas (`Glass`, `Card`) y barras que flotan (`Glass overlay`, `Sheet`, barras inferiores).
+
+| Pieza | Fondo | Para qué |
+| --- | --- | --- |
+| `Card`, `Glass` | `glassBody` neutro y encima `glassFill` | Contenido quieto. No desenfoca |
+| `Glass solid` | `raised`, opaco | Texto largo o tarjetas de una lista |
+| `Glass overlay` | `glassOverlay`, con desenfoque | Lo que flota sobre contenido que se mueve |
+| `Veil` | El lienzo, que sube desde el borde | Apaga lo que pasa por detrás de una barra flotante |
+| `Dim` | `scrim`, con desenfoque si el tema y el aparato lo permiten | La pantalla entera detrás de algo que pide atención |
+
+Dentro de una tarjeta no va otro cristal: van filas, `wash`, `fill` y líneas finas. `surface` y `raised` son opacos: sobre ellos se garantiza la lectura.
+
+## Tinta
+
+- `ink`, `inkMuted` e `inkFaint` para el texto, de más a menos importante.
+- `accentInk` y `accentAltInk` son los colores del sitio movidos lo justo para leerse sobre el lienzo. `accent` a secas es para fondos, no para letras.
+- **Sobre el acento** o su degradado, siempre `tone="onAccent"`. Puede ser blanco o casi negro según el color que haya elegido la comunidad: nunca se escribe `#FFFFFF`.
+- El degradado del tema se reserva para la acción principal y para lo activo.
+
+## Texto
+
+`<T variant>` con `display`, `title`, `heading`, `subheading`, `body`, `callout`, `label`, `caption` y `micro`. **Outfit** pone los títulos grandes de Nhur y **Figtree** todo lo que se lee. Las dos viajan en el arranque; las demás familias se cargan cuando un tema las pide. La letra de un Entorno cambia sus títulos, y también el cuerpo si su familia tiene una versión cómoda de leer.
+
+`T` ya aplica el tamaño que elige cada persona, también a un `fontSize` escrito en `style`. Un `TextInput` multiplica el suyo por `useTextScale()`. Lo que encaja en un dibujo, como las iniciales de un retrato, usa `allowFontScaling={false}`.
+
+## Personas
+
+| Pieza | Uso |
+| --- | --- |
+| `MemberName` | Todo nombre de persona, con su estilo. Quieto en listas; `live` en un perfil o una ficha |
+| `RoleName`, `RoleBadge`, `RoleCrest` | Dentro de un Entorno: nombre con el color del rol, placa y escudo. El estilo que la persona eligió para su nombre gana al color del rol |
+| `MemberAvatar` | Todo retrato, con su marco o, sin él, el anillo de su plan |
+| `AvatarFrame` | Los marcos. Se mueven desde 72 puntos; en listas están quietos |
+| `Aura` | Luz y partículas detrás de un perfil, una ficha o una Entrada. En Calma queda solo el color |
+| `Bubble` | La burbuja del chat. La Tienda y el estudio enseñan esta misma, no una copia |
+
+Marcos, nombres, auras y burbujas son cosméticos. Un plan nunca cambia lo que alguien puede hacer, ganar o recibir.
+
+La luz de un plan va donde escribe esa persona: el borde de sus burbujas y de sus Entradas se enciende con Glow y, con Glow Up, además la cruza una banda de luz (`Sweep`). En Calma no hay ninguna de las dos.
+
+En web, `LegendList` recorta cada fila en su borde. `global.css` lo desactiva para que esa luz no acabe cortada en seco.
+
+## Filas y pestañas
+
+- `ScrollRow` para cualquier fila horizontal: se difumina en los bordes, se arrastra con el ratón y centra lo elegido. No se usa un `ScrollView` horizontal suelto.
+- `PageTabs` para las partes de una página. Va en `sticky`, bajo la cabecera.
+- `Segmented` para elegir un valor entre pocos, dentro de una tarjeta.
+
+## Movimiento
+
+Muelles compartidos en `ui/motion.ts`: `snappy` para toques, `smooth` para hojas y paneles, `bouncy` para lo que merece atención. Las entradas y salidas comunes están en `moves`. Los gestos, el teclado y los bucles de luz corren en el hilo de interfaz con Reanimated; `Animated` de React Native no se usa. Un solo reloj (`useGlowClock`) acompasa los halos.
+
+Todo bucle decorativo mira `theme.motion`: se detiene en Calma y cuando el sistema pide reducir el movimiento. La respuesta a un toque puede animarse siempre. Lo que señala un enlace, como un mensaje o un comentario, se ilumina con `FlashLight`.
+
+## Pantallas
+
+`Screen` aplica el tema del lugar, pinta el fondo, reserva los márgenes seguros y coloca cabecera, pestañas, pie y barra inferior. Por debajo de 900 px hay barra flotante. Desde 900 px, carril de Entornos y panel lateral con los Canales. Dónde vive cada cosa está en el [mapa de la app](EXPERIENCE_MAP.md).
+
+Las listas largas usan `LegendList`. El chat sigue al teclado fotograma a fotograma con `react-native-keyboard-controller`.
+
+## Accesibilidad
+
+- Zonas táctiles de 44 puntos, nombre en cada botón sin texto y foco visible en web. Los campos de texto señalan el foco con su propio borde.
+- 4,5:1 en el texto sobre el lienzo, sus superficies y el degradado. `resolveGlowTheme` corrige las tintas cuando una comunidad elige colores difíciles.
+- **Contraste alto**, en Ajustes: 7:1 en las tintas del tema, superficies opacas, fondo liso y líneas marcadas (`ui/contrast.ts`). Se aplica en `ThemeProvider`, así que ningún tema se lo salta. Quien calcule una tinta por su cuenta pide `readingRatio(theme)`. El texto sobre una fotografía queda fuera de esa garantía.
+- El tamaño de letra de Ajustes (100, 112 o 125 %) se suma al del sistema.
+- El estado nunca se indica solo con color.

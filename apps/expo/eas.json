@@ -1,0 +1,29 @@
+{
+  "cli": {
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "base": {
+      "node": "24.17.0",
+      "env": {
+        "EXPO_PUBLIC_SOURCE_URL": "https://github.com/calinrus-dev/Nhur"
+      }
+    },
+    "preview": {
+      "extends": "base",
+      "distribution": "internal",
+      "environment": "preview",
+      "android": {
+        "buildType": "apk"
+      }
+    },
+    "production": {
+      "extends": "base",
+      "environment": "production",
+      "autoIncrement": true,
+      "env": {
+        "NHUR_RELEASE": "production"
+      }
+    }
+  }
+}

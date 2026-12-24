@@ -1,0 +1,43 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Expo: Start",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "expo",
+        "start"
+      ],
+      "cwd": "${workspaceFolder}/apps/expo",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Expo: Android",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "expo",
+        "start",
+        "--android"
+      ],
+      "cwd": "${workspaceFolder}/apps/expo",
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Expo: Web",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "npx",
+      "runtimeArgs": [
+        "expo",
+        "start",
+        "--web"
+      ],
+      "cwd": "${workspaceFolder}/apps/expo",
+      "console": "integratedTerminal"
+    }
+  ]
+}

@@ -1,0 +1,60 @@
+# Expo HAS CHANGED
+
+Read the exact versioned docs at https://docs.expo.dev/versions/v57.0.0/ before writing code.
+
+# Nhur — Agent Guide
+
+Nhur is a social platform for shared interests, belonging and creation, built with Expo SDK 57 and strict TypeScript. Read README.md, docs/PRODUCT.md, docs/EXPERIENCE_MAP.md, docs/ARCHITECTURE.md and PROGRESS.md first.
+
+## Product language (repository-wide)
+
+- Nhur is the product. Glow and Glow Up are its two paid subscriptions; free is the default account state.
+- Spanish UI: Global, Entornos, Canales, Entradas, Máscaras, Smart Blocks.
+- English code: Global, Spaces, Channels, Entries, ChannelMask, Block.
+- Do not call Entornos servers/groups or Entradas posts.
+- Community describes people; Entorno names the product place.
+- VisualMode (reduced/balanced/immersive) reads Calma, Equilibrio, Inmersivo and is free. Glow and Glow Up only name the plans, and a plan only changes how someone looks.
+- «Chat» never names a Channel. If whoever enters the Space reads it, it is a Channel; if only the invited do, it is a chat.
+- Describe benefits directly; do not market Nhur through a literal comparison to another platform.
+
+## Where things live
+
+docs/EXPERIENCE_MAP.md decides it, and a screen that contradicts it is wrong. Read it before adding a screen, a menu entry or a way to create something.
+
+- Each thing has one home. It may show up elsewhere, but touching it leads there.
+- Create (`features/shell/create-sheet.tsx`) offers only what can live where the person is.
+- `useSignals()` holds every mark: a number means someone speaks to you, a dot that there is news.
+- The four main tabs use `MainHeader` and the four parts of a Space use `SpaceHeader`, both in `features/shell/headers.tsx`.
+- When something confuses, remove a step before writing an explanation.
+
+## Structure
+
+- apps/expo: Android, iOS and responsive web; configuration and platform adapters. Screens live in src/features/<area>, routes in src/app are thin exports.
+- packages/core, domain, blocks, ui: reusable packages imported as @nhur/*.
+- Install from root with one lockfile. Shared packages never import apps or the app-only @/ alias.
+- No installable desktop application is in scope; PC uses web.
+
+## Engineering
+
+- Dependencies point inward. Domain is pure TypeScript and imports only domain/core; core stays independent.
+- Use Result<T, Failure> with ok()/err() for expected failures.
+- Follow docs/OFFLINE_FIRST_STRATEGY.md: local reads, background refresh, transactional writes/outbox.
+- Keep unfinished prototypes explicitly labeled. Never equate installed packages with integrated features.
+- Preserve existing data, queued writes and unrelated working-tree changes.
+- Who can see or do something is decided in the domain, with a test, and every screen inherits it. A declared age never opens adult content, and nothing covered leaks through previews, labels or notices.
+- `useAreaReady(area)` hides from real accounts what the server does not support yet.
+- Client configuration uses EXPO_PUBLIC_; never expose service-role or signing secrets.
+- Screens are built with the kit in apps/expo/src/ui (`import { ... } from "@/ui"`) and read colours, radii and fonts from `useTheme()`. Rules in docs/DESIGN_SYSTEM.md; live gallery at `/lab`. Accessibility overrides effects on every plan.
+- Read state with `useSocialSelector` and write with `useSocialActions`. `useSocial()` subscribes to everything and is only for screens not migrated yet.
+- Every shared change is an operation in packages/domain/src/social/features.ts, or in `types.ts` of its area (safety, governance, portability), with a pure handler in its feature folder and a server function `nhur_private.op_<type>`. See docs/CONTRACTS.md.
+- Code identifiers and technical contracts use English; product copy uses Spanish.
+- Historical Flutter repositories are references only; see docs/REFERENCES.md.
+
+## Commands
+
+- npm ci — reproducible install on Node 24.17.0.
+- npm run verify — types, zero-warning lint, tests, doc links, Expo compatibility.
+- npm run export:web / npm run export:native — verify bundles.
+- npm start / npm run android / npm run ios / npm run web — development.
+
+Update docs/ROADMAP.md and PROGRESS.md when implementation status changes. External GitHub/EAS setup is documented in docs/CI_CD.md; never invent account IDs, production domains or completed deployments.

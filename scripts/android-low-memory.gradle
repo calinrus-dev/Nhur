@@ -1,0 +1,18 @@
+// Limits compiler concurrency for local APK builds on memory-constrained hosts.
+// Apply with Gradle -I; does not change app behavior or signing.
+gradle.beforeProject { project ->
+    project.afterEvaluate {
+        def android = project.extensions.findByName('android')
+        if (android != null && android.hasProperty('defaultConfig')) {
+            android.defaultConfig.externalNativeBuild.cmake.arguments(
+                '-DCMAKE_JOB_POOLS=nhur_build=1',
+                '-DCMAKE_JOB_POOL_COMPILE=nhur_build',
+                '-DCMAKE_JOB_POOL_LINK=nhur_build'
+            )
+        }
+        def react = project.extensions.findByName('react')
+        if (react != null && react.hasProperty('extraPackagerArgs')) {
+            react.extraPackagerArgs.addAll(['--max-workers', '1'])
+        }
+    }
+}

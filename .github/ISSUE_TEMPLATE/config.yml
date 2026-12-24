@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/calinrus-dev/Nhur/security/advisories/new
+    about: This one stays private. SECURITY.md explains what to include.
