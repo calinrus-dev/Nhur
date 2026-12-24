@@ -16,7 +16,7 @@ Una sola cola. Cada tanda se prueba en un teléfono antes de empezar la siguient
 2. **Maquetas.** Dos o tres formas de navegar, con la portada de un Entorno, un chat y un perfil, para elegir una. De aquí salen también la base sólida, las letras y dos ambientes de muestra. No se escribe código de la app hasta elegir.
 3. **Cimientos.** La navegación elegida, los textos en catálogo con español e inglés, la base sólida con cristal, brillos y movimiento por separado, la tipografía, los tamaños de letra y de pantalla, los gestos, la vibración y las animaciones comunes. Todo lo demás se apoya aquí.
 4. **Lo de cada día.** Global, la portada de un Entorno, el chat, los avisos y el perfil con sus apartados, con deslizar y mantener pulsado.
-5. **Crear.** El editor de Entradas, copiar y pegar, montar un Entorno en un minuto y editar Canales y perfiles. Después, escribir entre varios.
+5. **Crear.** El editor de Entradas con tipos, plantillas y enlaces, copiar y pegar, los destacados, montar un Entorno en un minuto y editar Canales y perfiles. Después, escribir entre varios y páginas dentro de páginas.
 6. **Enseñarla.** Los ambientes que falten, la demostración con comunidades corrientes y la primera impresión. Al acabar esta tanda se puede enseñar en público.
 7. **Abrir la beta.** Invitar a un Entorno con un enlace, la mesa de quien modera, el panel de administración con lo que falta de la app de Amino y los avisos del equipo. Nadie de fuera entra antes de que se pueda moderar.
 8. **Que la gente vuelva.** Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar, Monedas en lugar de LX, regalos, stickers propios y portugués de Brasil.
@@ -120,6 +120,28 @@ Tiene que dar un salto. Hoy hay bloques de texto, imagen, galería, vídeo enlaz
 - Un borrador admite 100.000 caracteres y al publicar solo caben 12.000. O sube el límite de publicación o el editor lo avisa desde el principio; no puede descubrirse al final.
 
 Aceptación: tres personas que no conocen el editor publican desde el móvil una guía con fotos, tabla y galería, sin ayuda, y las tres quedan presentables con la letra al 100 % y al 160 %.
+
+#### Una Entrada puede ser muchas cosas
+
+Blog, wiki, ficha, guía, galería, encuesta o proyecto son la misma pieza con otra forma. La meta es escribir con la comodidad de un documento de Google, montar con bloques como en Notion y enlazar ideas como en Obsidian, sin que quien solo quiere poner una foto y dos líneas note nada de eso.
+
+Primero:
+
+- Tipos de Entrada con sus datos: una reseña tiene nota y año; una receta, tiempo y raciones; una ficha, los campos que decida la comunidad. Con esos datos un Entorno monta tablas, galerías y calendarios que se rellenan solos.
+- Plantillas nuevas en lugar de las cuatro de ahora (Guía de recursos, Ficha de rol, Crónica y Tabla ordenable), al menos dos por cada tipo de comunidad, con ejemplo y con el ambiente puesto. Cada Entorno guarda las suyas y elige cuál sale primero.
+- Enlazar escribiendo: al nombrar otra Entrada, una página, un Canal o a alguien se ofrece la lista, y queda una tarjeta o un enlace. Al pie se ve qué otras Entradas apuntan a esta.
+
+Después:
+
+- Páginas dentro de páginas, índice que se pliega y bloques que se repiten en varias Entradas y se cambian una vez.
+- Notas al margen y propuestas de cambio, con lo de escribir entre varios.
+- Un mapa de cómo se relacionan las páginas de un Entorno.
+
+Destacados y paneles: el equipo monta la portada con lo mejor de la comunidad en carruseles, rejillas, tableros o una columna fija; programa cuándo entra y sale cada cosa, y puede dejar que algo suba por votos. Cada persona hace lo mismo en su perfil.
+
+Decoración: marcos, separadores, fondos, cabeceras, sellos y tipografías de un ambiente se ponen también en una Entrada. Lo que se consigue con Monedas sirve en todas partes: perfil, burbujas, Entradas y Entornos. Quien lee puede verla sin adornos, y una Entrada nunca pierde contenido por no tenerlos.
+
+Aceptación: la misma Entrada empieza como dos líneas y una foto y acaba siendo una guía con índice, tabla y enlaces, sin rehacerla ni cambiar de sitio.
 
 #### Lo que traía la app de administración de Amino
 
