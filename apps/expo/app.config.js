@@ -1,3 +1,4 @@
+/* global __dirname */
 const { Buffer } = require('node:buffer');
 const { existsSync } = require('node:fs');
 const path = require('node:path');
