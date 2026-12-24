@@ -39,7 +39,7 @@ Before using [Nhur EAS Build](../.github/workflows/eas-build.yml):
 
 The [preflight script](../scripts/check-eas.mjs) fails with a useful list when setup is missing; it does not print credentials. Branches other than main are skipped. EAS signing/project authorization are ultimately validated by EAS.
 
-No Expo account/project ID, signing identity or paid build is assumed. A custom development client and OTA updates are not configured. Add expo-dev-client or expo-updates with their own runtime/versioning checks when needed.
+`app.json` names the Expo project of Nhur; a fork replaces `owner` and `projectId` with its own. No signing identity or paid build is assumed. A custom development client and OTA updates are not configured. Add expo-dev-client or expo-updates with their own runtime/versioning checks when needed.
 
 ## Local Android preview
 

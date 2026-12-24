@@ -2,6 +2,7 @@
   "expo": {
     "name": "Nhur",
     "slug": "nhur",
+    "owner": "calinrus",
     "description": "Tus pasiones tienen un lugar. Descubre Entornos, comparte lo que creas y encuentra a tu gente.",
     "version": "0.1.0",
     "orientation": "portrait",
@@ -83,6 +84,11 @@
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "65e6cebe-2e9d-4254-ac16-d511e572b733"
+      }
     }
   }
 }
