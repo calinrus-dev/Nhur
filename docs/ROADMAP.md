@@ -30,13 +30,29 @@ Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfon
 - Faltan gestos. Un aviso se desliza para marcarlo como leído o quitarlo, igual que ya se desliza un chat de la lista. Se revisa qué más se resuelve deslizando: cambiar de pestaña, cerrar una hoja, volver o responder. El mismo gesto hace lo mismo en toda la app, sigue al dedo, se puede deshacer y tiene un botón equivalente.
 - Mantener pulsado abre siempre lo que esa persona puede hacer con lo que tiene debajo: un mensaje, una Entrada, un Canal, un Entorno, alguien de la lista o un aviso. El menú sale de sus [permisos](GOVERNANCE.md): quien modera ve retirar, silenciar o fijar, y a quien no puede no se le enseñan apagadas. Las mismas acciones están también en un botón visible.
 - Las animaciones cuentan de dónde sale algo y adónde va, y se cortan si la persona toca otra cosa. Se apagan con el movimiento reducido.
+- El perfil tiene que ser de quien lo lleva y reconocerse de un vistazo. Se rehace su portada y se ordenan sus apartados: lo destacado, lo publicado, lo compartido y el muro, cada uno en su sitio. Lo guardado es privado mientras la persona no diga otra cosa.
+- Compartido es un apartado nuevo: lo que alguien ha querido enseñar de otras personas, sea una Entrada, una página de wiki, un Entorno o un perfil, con su comentario. Lleva a la casa del original y nombra a quien lo hizo. Solo lo ve quien ya podía ver el original, y si se borra o se cierra deja de verse.
 - Crear y editar se parecen en todas partes: Entorno, Canal, perfil, Máscara, rol y Entrada. Se ve cómo queda mientras se cambia, se sabe qué falta por guardar y se puede deshacer. Los ajustes frecuentes van delante y el resto, detrás.
 - Quien modera tiene una sola mesa con lo que le espera: denuncias, recursos, contenido retenido y avisos. Cada caso enseña el contexto, las medidas anteriores de esa persona y lo que se puede hacer, y se resuelve sin salir de ahí. A la persona afectada le llega el motivo y cómo recurrir. Las reglas de [Gobierno](GOVERNANCE.md) no cambian; cambia cómo se usan.
+
+#### Ambientes
+
+Un repertorio que se reutiliza en perfiles, Entornos, Canales, Entradas y burbujas. Hoy hay 24 temas, diez fondos animados, marcos y auras, y cada pieza se elige por su lado. Un ambiente las junta: paleta, fondo, marco, aura, burbujas y portadas que combinan. Se aplica entero o por piezas y se comparte en un pack.
+
+- Elementos: fuego, agua, hielo y nieve, tormenta, tierra y viento.
+- Naturaleza: bosque, desierto, montaña, costa, selva y jardín.
+- Cielo: amanecer, noche, aurora y espacio.
+- Sitios: ciudad de noche, cafetería, biblioteca, estudio de música, cancha y taller.
+- Sobrios: papel, tinta, piedra y uno sin nada que se mueva, para quien solo quiera leer.
+
+Cada uno tiene versión clara y oscura, pasa el contraste de texto, funciona sin movimiento y se mide en un teléfono modesto. Los de serie son gratis; Glow añade variantes, como dice la [filosofía](PHILOSOPHY.es.md#personalizar-no-es-pagar-por-existir). Se diseñan con los cimientos y se terminan antes de la demostración, que los usa.
+
+#### Tandas
 
 Se hace por tandas, y cada una se prueba en el teléfono antes de empezar la siguiente:
 
 1. Cimientos: dónde va cada cosa, el panel, los tamaños de letra y de pantalla, la vibración, los gestos y las animaciones comunes.
-2. Lo de cada día: Global, la portada de un Entorno, el chat, las Entradas y los avisos, con deslizar y mantener pulsado.
+2. Lo de cada día: Global, la portada de un Entorno, el perfil con sus apartados, el chat, las Entradas y los avisos, con deslizar y mantener pulsado.
 3. Crear y editar.
 4. La mesa de quien modera.
 
