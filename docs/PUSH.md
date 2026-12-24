@@ -2,7 +2,7 @@
 
 Qué avisa, a quién, qué dice y qué falta para encenderlo. Escrito el 24 de diciembre de 2026.
 
-**Estado:** la decisión, el envío y la app están hechos y probados con PostgreSQL embebido. En el proyecto alojado de pruebas la migración está aplicada, y un ensayo dejó el aviso en la cola de `pg_net` sin llegar a enviarlo. Todavía no ha llegado ninguno a un teléfono: faltan las [credenciales](#encenderlo). Hasta entonces la app no enseña nada de esto.
+**Estado:** la decisión, el envío y la app están hechos y probados con PostgreSQL embebido. En el proyecto alojado de pruebas la migración está aplicada, y un ensayo dejó el aviso en la cola de `pg_net` sin llegar a enviarlo. La app ya tiene su proyecto de Expo y las cuentas ven el interruptor. Todavía no ha llegado ninguno a un teléfono: falta terminar las [credenciales de Android](#android) y [probarlo](#probarlo).
 
 ## Qué avisa
 
@@ -59,7 +59,7 @@ Si Expo no responde, ese aviso se pierde y el mensaje no. No hay reintentos: exi
 
 ## Encenderlo
 
-Todo esto lo crea la persona que lleva la instalación. En el repositorio no hay cuentas, identificadores ni claves.
+Todo esto lo crea la persona que lleva la instalación. En el repositorio solo están el `owner` y el `projectId` del proyecto de Expo de Nhur, que no son secretos. Otra instalación pone los suyos: con los de Nhur, sus avisos no salen. Las claves nunca van aquí.
 
 | Qué | Dónde se crea | Coste | Dónde va | ¿Secreto? |
 | --- | --- | --- | --- | --- |
@@ -72,7 +72,7 @@ Android funciona sin lo de Apple. La cuenta de pago puede esperar al primer iPho
 
 ### Android
 
-1. En `apps/expo`, `eas login` y `eas init`. La configuración pasa por `app.config.js` y EAS no puede escribir en ella, así que los dos valores se copian a mano en `app.json`.
+1. En `apps/expo`, `eas login` y `eas init`. Los dos valores van en `app.json`. EAS los escribe, pero cambia de paso otras líneas del archivo: conviene mirar el diff y dejar solo esos dos.
 2. En la [consola de Firebase](https://console.firebase.google.com), crear un proyecto. No hace falta activar la facturación.
 3. Añadirle una app Android con el paquete `com.calinrus.nhur`, descargar `google-services.json` y dejarlo en `apps/expo/`. Con EAS Build, subirlo como variable de tipo archivo con el nombre `GOOGLE_SERVICES_JSON`.
 4. En Settings, Service accounts, pulsar «Generate new private key». Descarga otro JSON, con una clave privada. **No va en el repositorio.**
