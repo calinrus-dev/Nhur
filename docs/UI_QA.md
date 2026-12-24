@@ -2,24 +2,38 @@
 
 ## Teléfono del 24 de diciembre de 2026
 
-Un teléfono Android ARM64 con Android 17, 120 Hz, navegación de tres botones y letra del sistema al 160 %. El APK compilado en GitHub se instaló con `adb install -r` sobre la versión de noviembre sin borrar datos. Se probó la demostración.
+Un teléfono Android ARM64 con Android 17, 120 Hz, navegación de tres botones y letra del sistema al 160 %. El APK compilado en GitHub se instaló con `adb install -r` sobre la versión anterior, sin borrar datos. Se probó la demostración en dos rondas, la segunda con la interfaz de ese mismo día.
 
-| Medida | Resultado |
-| --- | --- |
-| Primer arranque, con la migración del almacén anterior | 637 ms hasta la primera imagen |
-| Cinco arranques en frío | Entre 346 y 403 ms hasta la primera imagen |
-| Desplazamiento rápido en Global | 798 cuadros, 0,50 % con tirón, p99 de 23 ms |
-| Desplazamiento rápido en un chat | 682 cuadros, 0,15 % con tirón, p99 de 21 ms |
-| Enviar un mensaje | 152 cuadros, 0,66 % con tirón |
-| Abrir el panel de emojis | 162 cuadros, 1,85 % con tirón, p99 de 36 ms |
-| Unos dos minutos de uso libre | 7.322 cuadros, 1,12 % con tirón, p99 de 27 ms |
-| Memoria en la portada, con las cuatro pestañas y tras abrir un chat doce veces | 259, 456 y 584 MB |
+| Medida | Primera ronda | Segunda ronda |
+| --- | --- | --- |
+| Primer arranque, con la migración del almacén anterior | 637 ms hasta la primera imagen | |
+| Cinco arranques en frío | Entre 346 y 403 ms | Entre 401 y 481 ms |
+| Desplazamiento rápido en Global | 0,50 % con tirón, p99 de 23 ms | 0,86 %, p99 de 38 ms |
+| Desplazamiento rápido en un chat | 0,15 %, p99 de 21 ms | 0,32 %, p99 de 17 ms |
+| Enviar un mensaje | 0,66 % | 2,09 %, p99 de 57 ms |
+| Abrir el panel de emojis | 1,85 %, p99 de 36 ms | 2,42 %, p99 de 26 ms |
+| Mantener pulsado un mensaje, con desenfoque | | 0,64 %, p99 de 36 ms |
+| Deslizar para responder | | 1,40 %, p99 de 15 ms |
+| Hoja de buscar, con el teclado | | 1,20 %, p99 de 18 ms |
+| Abrir un Canal | | 2,08 %, p99 de 48 ms |
+| Abrir una Entrada | | 5,24 %, p99 de 73 ms |
+| Leer una Entrada | | 0,29 %, p99 de 16 ms |
+| Memoria en la portada, con las cuatro pestañas y tras abrir un chat doce veces | 259, 456 y 584 MB | |
+| Memoria con las cuatro partes de un Entorno y un Canal abiertos | | 610 MB |
 
-- El teclado abrió al primer toque en cinco de cinco intentos y la conversación subió con él. El panel de emojis ocupó su sitio y el botón atrás lo cerró.
-- El panel cerrado asomaba bajo la barra de tres botones. Está corregido y pendiente de ver en el teléfono.
-- El APK no declaraba el permiso de cámara que pide el chat. Está corregido y pendiente de probar.
+- El teclado abrió al primer toque en cinco de cinco intentos, en las dos rondas, y la conversación subió con él. El panel de emojis ocupó su sitio y el botón atrás lo cerró sin dejar nada asomando.
+- Deslizar un mensaje hacia la izquierda abrió la respuesta con su cita y el teclado. El doble toque puso el corazón y otro lo quitó.
+- La cámara pidió su permiso, se abrió y volvió al chat.
 - Abrir y cerrar un chat seis veces y doce veces dejó la misma memoria y el mismo número de vistas.
-- Falta probar deslizar para responder, mantener pulsado y el doble toque, el desenfoque de las hojas y la letra al 100 %. La memoria de base es alta para un teléfono de 4 GB y no se ha medido en ninguno.
+- La segunda ronda encontró cinco defectos. Se corrigieron y se vieron bien en el teléfono en una tercera, con el mismo binario y el JavaScript de los arreglos, sin el código de avisos con la app cerrada:
+  - La hora de cada mensaje salía dos veces, y en los cortos se pisaban. Dentro de otro texto, Android lee `transparent` como «sin color».
+  - Al volver de la cámara, el panel de adjuntar quedaba vacío. Cerrarlo antes de salir no bastó, porque la pausa cortaba también el cierre y dejaba la pantalla levantada. Ahora la cámara espera a que termine, y cinco de cinco vueltas quedaron bien.
+  - Con esta letra, los rótulos de ese panel se partían a mitad de palabra.
+  - Con esta letra, las pestañas de la wiki tapaban la primera línea de su portada. Las portadas crecen ahora con su texto.
+  - Las filas que se desplazan pintaban un degradado negro sobre las tarjetas claras. Ahora se desvanece el contenido, y solo por el lado donde hay más.
+- En la tercera ronda, abrir otra Entrada desde Global dio un 1,94 % de cuadros con tirón la primera vez y un 1,5 % las dos siguientes.
+- La app se cerró una vez, con `addViewAt` de React Native, tras abrirla mientras Android terminaba de reemplazarla por la versión nueva y creaba dos actividades seguidas. Con arranques normales, siete recorridos del mismo camino no lo repitieron.
+- Falta la letra al 100 %, un teléfono de 4 GB, para el que la memoria de base es alta, y que alguien valore la vibración en la mano.
 
 ## Ensayo local de dos cuentas del 24 de diciembre de 2026
 
@@ -49,6 +63,13 @@ Después, con las 21 migraciones del 23 y el 24 y la app con todas las áreas en
 - Un mensaje retenido por un filtro y publicado al aprobarlo, un aviso cuyo recurso no pudo contestar quien actuó, una votación con papeleta secreta y la copia de la cuenta.
 
 Por API se comprobaron una mudanza de Canal a un Entorno privado y el escudo de un rol. Un grupo necesita tres cuentas y se recorrió solo en local, con 7 pasos. Estas cuentas también se borraron.
+
+La revisión de las reglas, `202612240008_hardening`, se comprobó después por API en el mismo proyecto, ya con las 32 migraciones, y con otras dos cuentas que también se borraron. Pasaron los 16 casos:
+
+- Una cuenta subió una imagen y la otra la descargó con los mismos bytes. La de un Entorno privado no le llegó ni pudo firmar su enlace. Entraron 20 subidas sin terminar y la 21 se rechazó, sin contar las terminadas.
+- Crear un Entorno, unirse, editar el perfil, bloquear y desbloquear. Unirse a uno privado sin invitación se rechazó.
+- Enviar y editar un mensaje. El carácter nulo, escapado en una tarjeta o suelto, se rechazó sin afectar a la copia de la otra cuenta.
+- Un reintento exacto se aceptó una sola vez, también con los recibos que dejaba la versión anterior. Usar el mismo identificador para otra operación se rechazó.
 
 ## Gestos, plantillas y bandeja del 29 de noviembre de 2026
 

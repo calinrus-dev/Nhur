@@ -15,7 +15,7 @@ Revisión del 24 de diciembre de 2026. En desarrollo, sin versión pública.
 | Glow y Glow Up | Solo cambian el aspecto. Se notan en nombre, marco, aura, Entradas y burbujas | Compras reales |
 | Código abierto | AGPL-3.0, [acuerdo de aportaciones](CLA.md), [filosofía](docs/PHILOSOPHY.es.md), [guía para montarlo](docs/SELF_HOSTING.md) y licencias dentro de la app | Añadir las licencias de las librerías nativas |
 
-Recorrido en navegador, en tamaño de móvil y de PC, sobre la demostración: crear y personalizar un Entorno, escribir con Máscara, marcar una imagen, reaccionar, aceptar un traspaso, convertir un Canal en Entorno, hacer una copia con una imagen dentro y volver a traerla, y un recurso contra una medida. En teléfono no se ha probado esta ronda: faltan gestos, teclado, desenfoque, vibración y lector de pantalla.
+Recorrido en navegador, en tamaño de móvil y de PC, sobre la demostración: crear y personalizar un Entorno, escribir con Máscara, marcar una imagen, reaccionar, aceptar un traspaso, convertir un Canal en Entorno, hacer una copia con una imagen dentro y volver a traerla, y un recurso contra una medida. En un teléfono Android se probaron los gestos, el teclado, la cámara, el desenfoque y el desplazamiento. Falta el lector de pantalla. [Medidas](docs/UI_QA.md#teléfono-del-24-de-diciembre-de-2026).
 
 Un error de hidratación de React (n.º 418) apareció una vez en web y no ha vuelto en más de 19 cargas. La causa sigue sin conocerse.
 
@@ -34,7 +34,7 @@ Se ha rehecho la interfaz, el almacén local y el servidor sobre la misma base d
 | Datos | Una fila por entidad en SQLite e IndexedDB, historial paginado, migración desde el formato anterior | Probar varias pestañas y dispositivos a la vez |
 | Servidor | Veintitrés migraciones nuevas: operaciones, tiempo real, archivos privados, roles, invitaciones, Máscaras, wiki, comentarios, votos, reputación, aspecto del perfil, carpetas, edad y marcas, categorías de denuncia, grupos privados, gobierno de los Entornos, mudanza de Canales, copia de la cuenta, una revisión de las reglas antes de publicarlas y avisos con la app cerrada. Todas están aplicadas en un proyecto alojado de pruebas | Recorrer allí los grupos con tres cuentas y la copia completa desde la app |
 
-Medido en el equipo de desarrollo con 5.000 mensajes guardados: enviar uno cuesta 0,75 ms de almacén. Con el formato anterior, que reescribía todo el estado en cada cambio, eran 28,6 ms. En un teléfono de 120 Hz, el chat se desplaza con un 0,15 % de cuadros con tirón. [Medidas](docs/UI_QA.md#teléfono-del-24-de-diciembre-de-2026).
+Medido en el equipo de desarrollo con 5.000 mensajes guardados: enviar uno cuesta 0,75 ms de almacén. Con el formato anterior, que reescribía todo el estado en cada cambio, eran 28,6 ms. En un teléfono de 120 Hz, el chat se desplaza con entre un 0,15 % y un 0,32 % de cuadros con tirón. [Medidas](docs/UI_QA.md#teléfono-del-24-de-diciembre-de-2026).
 
 El tiempo real y los archivos funcionan en un proyecto alojado de pruebas: dos cuentas reales completaron allí 27 pasos con chat, roles, Máscaras, archivos, denuncias, Entradas y wiki. [Resultado](docs/UI_QA.md#dos-cuentas-en-un-proyecto-alojado-del-24-de-diciembre-de-2026). Las pruebas automáticas usan PostgreSQL embebido con sustitutos de Supabase Realtime y Storage. `EXPO_PUBLIC_ENABLE_REALTIME` los enciende. [Backend](docs/BACKEND.md) · [Contrato](docs/CONTRACTS.md).
 

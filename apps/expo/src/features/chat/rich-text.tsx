@@ -74,7 +74,8 @@ export function RichText({ message, ink, linkInk, variant = "body", style, prefi
           </Text>
         );
       })}
-      {!!reserve && <Text aria-hidden style={{ fontSize: 11, letterSpacing: 0.2, color: "transparent", userSelect: "none" }}>{`  ${reserve.replace(/ /g, "\u00A0")}`}</Text>}
+      {/* "transparent" is zero, and Android reads that as no colour of its own: it would paint the text with the one around it. */}
+      {!!reserve && <Text aria-hidden style={{ fontSize: 11, letterSpacing: 0.2, color: "#FFFFFF00", userSelect: "none" }}>{`  ${reserve.replace(/ /g, "\u00A0")}`}</Text>}
     </T>
   );
 }
