@@ -112,7 +112,6 @@ export function LookPicker({ initial = "name", colors = false, onLeave }: { init
               key={option.label}
               role="radio"
               selected={on}
-              haptic="select"
               label={from ? `${option.label}. Se puede probar; viene con ${from}` : option.label}
               onPress={() => void choose(kind, option.value)}
               style={{ flexGrow: 1, flexBasis: "29%", minWidth: 92, maxWidth: 190, minHeight: 116, alignItems: "center", justifyContent: "space-between", gap: 8, padding: 10, borderRadius: theme.radius.md, borderCurve: "continuous", borderWidth: 1.5, borderColor: on ? theme.accent : theme.line, backgroundColor: on ? theme.wash : theme.raised, overflow: "hidden" }}

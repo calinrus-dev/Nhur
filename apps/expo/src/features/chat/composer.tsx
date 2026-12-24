@@ -240,7 +240,6 @@ export function useComposer({ stage, features, resumesAt, placeholder, notifyTyp
               <Press
                 key={item.key}
                 label={item.hint ? `${item.title}. ${item.hint}` : item.title}
-                haptic="select"
                 pressScale={0.99}
                 onPress={item.pick}
                 hoverStyle={{ backgroundColor: theme.wash }}

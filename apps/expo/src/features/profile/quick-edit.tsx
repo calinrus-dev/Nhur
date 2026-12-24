@@ -56,7 +56,7 @@ function PictureForm({ field, spaceId, onDone }: { field: "cover" | "photo"; spa
       <Button full icon="image" loading={busy} onPress={() => void choose()}>Elegir una imagen</Button>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {art.map((name, index) => (
-          <Press key={name} label={`Usar la ilustración ${index + 1}`} selected={current === `asset:${name}`} haptic="select" disabled={busy} onPress={() => void apply(`asset:${name}`)} style={{ flexGrow: 1, flexBasis: "30%", height: 68, padding: 2, borderRadius: theme.radius.md, borderWidth: 2, borderColor: current === `asset:${name}` ? theme.accent : "transparent" }}>
+          <Press key={name} label={`Usar la ilustración ${index + 1}`} selected={current === `asset:${name}`} disabled={busy} onPress={() => void apply(`asset:${name}`)} style={{ flexGrow: 1, flexBasis: "30%", height: 68, padding: 2, borderRadius: theme.radius.md, borderWidth: 2, borderColor: current === `asset:${name}` ? theme.accent : "transparent" }}>
             <Picture source={`asset:${name}`} style={{ flex: 1, borderRadius: theme.radius.sm }} />
           </Press>
         ))}

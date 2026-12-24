@@ -110,7 +110,7 @@ function PresetBody({ preset, selected, onPress }: { preset: ThemePreset; select
   const theme = useTheme();
   return (
     <View style={{ borderRadius: theme.radius.lg, boxShadow: (selected && glowShadow(theme, 0.7)) || undefined }}>
-      <Press label={`Tema ${preset.name}. ${preset.mood}`} selected={selected} haptic="select" onPress={onPress} style={{ height: 156, padding: 12, justifyContent: "space-between", borderRadius: theme.radius.lg, borderCurve: "continuous", overflow: "hidden", borderWidth: 1, borderColor: theme.lineStrong }}>
+      <Press label={`Tema ${preset.name}. ${preset.mood}`} selected={selected} onPress={onPress} style={{ height: 156, padding: 12, justifyContent: "space-between", borderRadius: theme.radius.lg, borderCurve: "continuous", overflow: "hidden", borderWidth: 1, borderColor: theme.lineStrong }}>
         <Backdrop />
         <View style={{ gap: 5 }}>
           <TinyBubble width={54} />

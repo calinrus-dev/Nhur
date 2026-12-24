@@ -94,7 +94,7 @@ export function TableBlockEditor({ block }: { block: Block }) {
                         onLeave={(by) => (rows[at + by] && isField(typed(at + by, c)) ? go(at + by, c) : composer.step(`${id}:${by > 0 ? `${rows.length - 1}:${columns.length - 1}` : "0:0"}`, by))}
                       />
                     ) : (
-                      <Press key={c} role={type === "check" ? "checkbox" : undefined} selected={type === "check" ? !!text : undefined} label={`${rows[0][c] || `Columna ${c + 1}`}, fila ${at + 1}: ${text || "vacía"}`} pressScale={1} haptic="select" onPress={() => open(at, c)} style={[...box, { justifyContent: "center" }]}>
+                      <Press key={c} role={type === "check" ? "checkbox" : undefined} selected={type === "check" ? !!text : undefined} label={`${rows[0][c] || `Columna ${c + 1}`}, fila ${at + 1}: ${text || "vacía"}`} pressScale={1} onPress={() => open(at, c)} style={[...box, { justifyContent: "center" }]}>
                         {type === "check" ? <Tick on={!!text} /> : text ? <TableCell text={text} column={columns[c]} /> : <T variant="callout" tone="faint">—</T>}
                       </Press>
                     );

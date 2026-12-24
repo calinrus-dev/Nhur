@@ -132,7 +132,6 @@ function InsertSheet({ open, onClose, editor, afterId }: { open: boolean; onClos
           <Press
             key={label}
             label={label}
-            haptic="select"
             onPress={() => {
               const created = createBlock(block), at = editor.blocks.findIndex((item) => item.id === afterId) + 1;
               editor.change([...editor.blocks.slice(0, at), created, ...editor.blocks.slice(at)]);
@@ -172,7 +171,7 @@ export function FormatBar({ editor }: { editor: BlockEditorState }) {
         <IconButton icon="plus" label="Añadir bloque debajo" color={theme.accentInk} onPress={() => setAdding(true)} />
         <Chip onPress={() => patchBlock(editor, block.id, { textStyle: styles[(styles.indexOf(style) + 1) % styles.length] })} selected={style !== "paragraph"}>{names[style]}</Chip>
         {(["bold", "italic", "underline", "strike"] as const).map((key) => (
-          <IconButton key={key} icon={key} label={{ bold: "Negrita", italic: "Cursiva", underline: "Subrayado", strike: "Tachado" }[key]} haptic="select" disabled={!content} selected={isSelectionMarked(marks, range.start, range.end, key)} onPress={() => mark(key)} />
+          <IconButton key={key} icon={key} label={{ bold: "Negrita", italic: "Cursiva", underline: "Subrayado", strike: "Tachado" }[key]} disabled={!content} selected={isSelectionMarked(marks, range.start, range.end, key)} onPress={() => mark(key)} />
         ))}
       </ScrollRow></View>
       <IconButton icon="check" label="Terminar de escribir" color={theme.accentInk} onPress={() => editor.activate(null)} />
@@ -269,7 +268,7 @@ function TextBlock({ block, first, editor }: { block: Block; first: boolean; edi
   }
   if (!active)
     return (
-      <Press label={content || placeholder} hint="Editar este texto" pressScale={1} haptic={false} onPress={() => editor.activate(block.id)} style={{ minHeight: 40, justifyContent: "center", paddingVertical: 4 }}>
+      <Press label={content || placeholder} hint="Editar este texto" pressScale={1} onPress={() => editor.activate(block.id)} style={{ minHeight: 40, justifyContent: "center", paddingVertical: 4 }}>
         <View pointerEvents="none">{content ? <RichText props={block.props} /> : <Text style={[style, { color: theme.inkFaint }]}>{placeholder}</Text>}</View>
       </Press>
     );

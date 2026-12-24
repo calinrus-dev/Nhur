@@ -54,7 +54,7 @@ export function VeilPanel({ rating, state, onOpen, small = false, style }: { rat
   return closed || !onOpen ? (
     <View accessible accessibilityLabel={reason} style={[box, style]}>{body}</View>
   ) : (
-    <Press label={`Contenido tapado: ${reason}`} hint="Lo enseña" haptic="select" pressScale={0.99} onPress={onOpen} style={[box, style]}>{body}</Press>
+    <Press label={`Contenido tapado: ${reason}`} hint="Lo enseña" pressScale={0.99} onPress={onOpen} style={[box, style]}>{body}</Press>
   );
 }
 /** Covers what is inside until the person opens it, and lets them cover it again. */

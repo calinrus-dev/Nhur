@@ -25,11 +25,11 @@ export function PackCover({ pack, height, children }: { pack: PackContent; heigh
 export function PackCard({ pack, selected, onPress }: { pack: Pack; selected?: boolean; onPress: () => void }) {
   const theme = useTheme(), summary = packSummary(pack.pieces);
   return (
-    <Press label={`${pack.title}. ${pack.description} ${summary}`} selected={selected} haptic="select" pressScale={0.98} onPress={onPress} style={{ flex: 1, borderRadius: theme.radius.lg, borderCurve: "continuous", overflow: "hidden", borderWidth: 1, borderColor: selected ? theme.accent : theme.line, backgroundColor: selected ? theme.wash : theme.glassFill }}>
+    <Press label={`${pack.title}. ${pack.description} ${summary}`} selected={selected} pressScale={0.98} onPress={onPress} style={{ flex: 1, borderRadius: theme.radius.lg, borderCurve: "continuous", overflow: "hidden", borderWidth: 1, borderColor: selected ? theme.accent : theme.line, backgroundColor: selected ? theme.wash : theme.glassFill }}>
       <PackCover pack={pack} height={84} />
       <View style={{ gap: 3, padding: 12 }}>
-        <T variant="label" weight="semibold" numberOfLines={1}>{pack.title}</T>
-        <T variant="caption" tone="muted" numberOfLines={2}>{pack.description || summary}</T>
+        <T variant="label" weight="semibold" numberOfLines={3}>{pack.title}</T>
+        <T variant="caption" tone="muted" numberOfLines={4}>{pack.description || summary}</T>
       </View>
       {selected && <GlowEdge radius={theme.radius.lg} width={2} />}
     </Press>

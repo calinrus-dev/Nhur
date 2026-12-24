@@ -152,7 +152,7 @@ function ComposerBox({ place, text, onChange, onSend, onDone, note, quote, place
       {people.length > 0 && (
         <ScrollRow label="Personas a las que mencionar" bleed={0}>
           {people.map((person) => (
-            <Press key={person.userId} label={`Mencionar a ${person.name}`} haptic="select" onPress={() => mention(person.name)} style={{ flexDirection: "row", alignItems: "center", gap: 7, minHeight: 44, paddingLeft: 7, paddingRight: 13, borderRadius: theme.radius.pill, backgroundColor: theme.fill }}>
+            <Press key={person.userId} label={`Mencionar a ${person.name}`} onPress={() => mention(person.name)} style={{ flexDirection: "row", alignItems: "center", gap: 7, minHeight: 44, paddingLeft: 7, paddingRight: 13, borderRadius: theme.radius.pill, backgroundColor: theme.fill }}>
               <MemberAvatar userId={person.userId} spaceId={place.spaceId} size={28} />
               <T variant="label" numberOfLines={1}>{person.name}</T>
             </Press>

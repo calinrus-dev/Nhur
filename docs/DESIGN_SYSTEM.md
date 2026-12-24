@@ -56,7 +56,9 @@ Dentro de una tarjeta no va otro cristal: van filas, `wash`, `fill` y líneas fi
 
 `<T variant>` con `display`, `title`, `heading`, `subheading`, `body`, `callout`, `label`, `caption` y `micro`. **Onest** es la letra de Nhur, en los títulos y en todo lo que se lee, y viaja en el arranque. Tiene latino y cirílico. Las demás familias se cargan cuando un tema o una Entrada las pide. La letra de un Entorno cambia sus títulos, y también el cuerpo si su familia tiene una versión cómoda de leer.
 
-`T` ya aplica el tamaño que elige cada persona, también a un `fontSize` escrito en `style`. Un `TextInput` multiplica el suyo por `useTextScale()`. Lo que encaja en un dibujo, como las iniciales de un retrato, usa `allowFontScaling={false}`.
+`T` ya aplica el tamaño que elige cada persona, también a un `fontSize` escrito en `style`. Un `TextInput` multiplica el suyo por `useTextScale()`. Lo que tiene un alto o un ancho fijo se mide con `useLetterScale()`, que cuenta también la letra del teléfono. Lo que encaja en un dibujo, como las iniciales de un retrato, usa `allowFontScaling={false}`.
+
+Un control no corta su nombre: `Button`, `Chip`, `Row` y las cabeceras crecen o pasan a otra línea, y `Segmented` reserva sitio para el nombre más largo y se desplaza si no caben todos. Una sola línea con puntos suspensivos queda para lo que escribe la gente, como el nombre de un Entorno en una lista o la última frase de un chat.
 
 ## Personas
 
@@ -87,6 +89,12 @@ Muelles compartidos en `ui/motion.ts`: `snappy` para toques, `smooth` para hojas
 
 Todo bucle decorativo mira `theme.motion`: se detiene con el movimiento apagado y cuando el sistema pide reducir el movimiento. La respuesta a un toque puede animarse siempre. Lo que señala un enlace, como un mensaje o un comentario, se ilumina con `FlashLight`.
 
+## Toque y gestos
+
+- **Vibración.** Solo cuando algo cambia: enviar, reaccionar, votar, fichar, encender un interruptor, soltar lo que se arrastra o abrir un menú al mantener pulsado. Moverse, elegir una pestaña o filtrar no vibra. `Press` no lleva vibración de serie: quien la necesita la pide con `haptic`.
+- **Deslizar una fila.** `SwipeRow`: sigue al dedo, hacia la derecha hace una sola cosa al soltar y hacia la izquierda descubre botones. Hoy lo usan los chats y los avisos.
+- Todo gesto tiene un botón que hace lo mismo, a la vista o en el menú de la fila, y lo que quita algo se puede deshacer.
+
 ## Pantallas
 
 `Screen` aplica el tema del lugar, pinta el fondo, reserva los márgenes seguros y coloca cabecera, pestañas, pie y barra inferior. Por debajo de 900 px hay barra flotante. Desde 900 px, carril de Entornos y panel lateral con los Canales. Dónde vive cada cosa está en el [mapa de la app](EXPERIENCE_MAP.md).
@@ -98,5 +106,5 @@ Las listas largas usan `LegendList`. El chat sigue al teclado fotograma a fotogr
 - Zonas táctiles de 44 puntos, nombre en cada botón sin texto y foco visible en web. Los campos de texto señalan el foco con su propio borde.
 - 4,5:1 en el texto sobre el lienzo, sus superficies y el degradado. `resolveGlowTheme` corrige las tintas cuando una comunidad elige colores difíciles.
 - **Contraste alto**, en Ajustes: 7:1 en las tintas del tema, superficies opacas, fondo liso y líneas marcadas (`ui/contrast.ts`). Se aplica en `ThemeProvider`, así que ningún tema se lo salta. Quien calcule una tinta por su cuenta pide `readingRatio(theme)`. El texto sobre una fotografía queda fuera de esa garantía.
-- El tamaño de letra de Ajustes (100, 112 o 125 %) se suma al del sistema.
+- El tamaño de letra de Ajustes (100, 115, 130 o 160 %) multiplica al del sistema, hasta un 210 % entre los dos.
 - El estado nunca se indica solo con color.

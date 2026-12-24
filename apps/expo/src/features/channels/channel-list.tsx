@@ -155,7 +155,7 @@ function GroupHeader({ name, count, folded, onPress }: { name: string; count: nu
   const turn = useDerivedValue(() => withSpring(folded ? -90 : 0, springs.snappy));
   const chevron = useAnimatedStyle(() => ({ transform: [{ rotate: `${turn.get()}deg` }] }));
   return (
-    <Press label={`Grupo ${name}, ${count === 1 ? "1 Canal" : `${count} Canales`}`} expanded={!folded} haptic="select" pressScale={0.99} onPress={onPress} style={{ flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 8 }}>
+    <Press label={`Grupo ${name}, ${count === 1 ? "1 Canal" : `${count} Canales`}`} expanded={!folded} pressScale={0.99} onPress={onPress} style={{ flexDirection: "row", alignItems: "center", gap: 6, minHeight: 44, paddingHorizontal: 8 }}>
       <T variant="caption" weight="semibold" tone="muted" numberOfLines={1} style={{ flexShrink: 1 }}>{name}</T>
       <Animated.View style={chevron}><Icon name="chevronDown" size={14} color={theme.inkFaint} /></Animated.View>
       <View style={{ flex: 1 }} />

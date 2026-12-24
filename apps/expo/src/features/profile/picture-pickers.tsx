@@ -32,7 +32,7 @@ export function PicturePickers({ ownerId, name, color, avatar, cover, onAvatar, 
       </Press>
       <View style={{ flexDirection: "row", gap: 6, flexWrap: "wrap" }}>
         {(["world", "valley", "dragon", "planet", "role", "pixel"] as const).map((art, index) => (
-          <Press key={art} label={`Usar la portada incluida ${index + 1}`} selected={cover === `asset:${art}`} haptic="select" onPress={() => onCover(`asset:${art}`)} style={{ flexGrow: 1, flexBasis: 44, height: 44, borderRadius: theme.radius.sm, borderWidth: 2, borderColor: cover === `asset:${art}` ? theme.accent : "transparent" }}>
+          <Press key={art} label={`Usar la portada incluida ${index + 1}`} selected={cover === `asset:${art}`} onPress={() => onCover(`asset:${art}`)} style={{ flexGrow: 1, flexBasis: 44, height: 44, borderRadius: theme.radius.sm, borderWidth: 2, borderColor: cover === `asset:${art}` ? theme.accent : "transparent" }}>
             <Picture source={`asset:${art}`} style={{ flex: 1, borderRadius: theme.radius.xs }} />
           </Press>
         ))}

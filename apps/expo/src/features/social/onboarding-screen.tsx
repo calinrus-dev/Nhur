@@ -82,7 +82,6 @@ function Steps({ step, onStep: setStep }: { step: number; onStep: (step: number)
                   label={`${space.name}. ${space.description}`}
                   selected={active}
                   disabled={joined}
-                  haptic="select"
                   onPress={() => setChosen((list) => toggle(list, space.id))}
                   style={{ flexGrow: 1, flexBasis: "46%", height: 164, borderRadius: theme.radius.lg, overflow: "hidden", justifyContent: "flex-end", borderWidth: 2, borderColor: active ? theme.accent : "transparent" }}
                 >

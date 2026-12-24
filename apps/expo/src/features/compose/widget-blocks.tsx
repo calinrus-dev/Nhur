@@ -172,7 +172,7 @@ export function IconGrid({ value, color, onChange }: { value: string; color?: st
   return (
     <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
       {markIcons.map((icon) => (
-        <Press key={icon} label={`Icono ${icon}`} selected={value === icon} haptic="select" onPress={() => onChange(icon)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: theme.radius.sm, backgroundColor: value === icon ? theme.washStrong : "transparent" }}>
+        <Press key={icon} label={`Icono ${icon}`} selected={value === icon} onPress={() => onChange(icon)} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: theme.radius.sm, backgroundColor: value === icon ? theme.washStrong : "transparent" }}>
           <Icon name={icon} size={21} color={value === icon ? (color ?? theme.accentInk) : theme.inkMuted} />
         </Press>
       ))}

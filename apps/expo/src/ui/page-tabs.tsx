@@ -32,7 +32,6 @@ export function PageTabs<V extends string>({ options, value, onChange, label }: 
               role="tab"
               label={option.badge ? `${option.label}, ${option.badge}` : option.label}
               selected={active}
-              haptic="select"
               onPress={() => onChange(option.value)}
               hoverStyle={active ? {} : { backgroundColor: theme.fill }}
               style={{ borderRadius: theme.radius.pill }}
@@ -40,7 +39,7 @@ export function PageTabs<V extends string>({ options, value, onChange, label }: 
               {/* Measured inside, where the scale of a press does not count. */}
               <View
                 onLayout={({ nativeEvent: { layout } }) => setWidths((all) => (all[option.value] === layout.width ? all : { ...all, [option.value]: layout.width }))}
-                style={{ flexDirection: "row", alignItems: "center", gap: 7, height: 44, paddingHorizontal: 15 }}
+                style={{ flexDirection: "row", alignItems: "center", gap: 7, minHeight: 44, paddingHorizontal: 15 }}
               >
                 {option.icon && <Icon name={option.icon} size={17} color={active ? theme.accentInk : theme.inkMuted} strokeWidth={active ? 2.2 : 1.8} />}
                 <T variant="label" weight="semibold" tone={active ? "ink" : "muted"} numberOfLines={1}>{option.label}</T>

@@ -48,7 +48,7 @@ function Calendar({ value, time, onPick }: { value: Date | null; time: boolean; 
           const date = new Date(month.getFullYear(), month.getMonth(), index + 1), on = (value || time) && dayText(date) === dayText(chosen), now = dayText(date) === dayText(today);
           return (
             <View key={index} style={{ width: `${100 / 7}%`, alignItems: "center" }}>
-              <Press label={date.toLocaleDateString("es-ES", { day: "numeric", month: "long" })} selected={!!on} haptic="select" onPress={() => choose(date)} style={{ width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", backgroundColor: on ? theme.accent : now ? theme.wash : "transparent" }}>
+              <Press label={date.toLocaleDateString("es-ES", { day: "numeric", month: "long" })} selected={!!on} onPress={() => choose(date)} style={{ width: 42, height: 42, borderRadius: 21, alignItems: "center", justifyContent: "center", backgroundColor: on ? theme.accent : now ? theme.wash : "transparent" }}>
                 <T variant="label" tone={on ? "onAccent" : "ink"}>{index + 1}</T>
               </Press>
             </View>

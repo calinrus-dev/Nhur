@@ -41,7 +41,7 @@ function FolderForm({ draft, onClose, onSave }: { draft: FolderDraft; onClose: (
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {folderColors.map((color) => (
-          <Press key={color} label={`Color ${color}`} selected={folder.color === color} haptic="select" onPress={() => setFolder({ ...folder, color })} style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: color, borderWidth: 2.5, borderColor: folder.color === color ? theme.ink : "transparent" }} />
+          <Press key={color} label={`Color ${color}`} selected={folder.color === color} onPress={() => setFolder({ ...folder, color })} style={{ width: 36, height: 36, borderRadius: 18, backgroundColor: color, borderWidth: 2.5, borderColor: folder.color === color ? theme.ink : "transparent" }} />
         ))}
         <Press label="Otro color" selected={mixing} onPress={() => setMixing(!mixing)} style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: theme.fill }}><Icon name="palette" size={18} color={theme.ink} /></Press>
       </View>

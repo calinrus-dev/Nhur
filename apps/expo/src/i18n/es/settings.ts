@@ -55,7 +55,7 @@ export const settings = {
   },
   accessibility: {
     size: "Tamaño de letra",
-    sizes: { normal: "Normal", large: "Grande", largest: "Muy grande" },
+    sizes: { normal: "Normal", large: "Grande", largest: "Muy grande", huge: "Enorme" },
     sizeSample: "Así leerás los mensajes, las Entradas y el resto de la app.",
     contrast: "Contraste alto",
     contrastLine: "Texto y líneas más marcados, fondos lisos y sin cristal",

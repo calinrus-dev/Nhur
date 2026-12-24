@@ -115,7 +115,6 @@ function Playing({ source, levels, duration, ink, foot }: { source: AudioSource;
       speed={
         <Press
           label={`Velocidad ${speed}`}
-          haptic="select"
           hitSlop={12}
           onPress={() => {
             const next = speeds[(speeds.indexOf(speed) + 1) % speeds.length];

@@ -201,6 +201,9 @@ export const useUnreadNotices = () => useNotices().filter((notice) => notice.unr
 const KEPT = 1500;
 export const readNotices = (ids: readonly string[]) =>
   changeDevicePrefs(({ noticesRead }) => ({ noticesRead: [...new Set([...noticesRead, ...ids])].slice(-KEPT) }));
+/** Takes back a mark that was just put. */
+export const unreadNotices = (ids: readonly string[]) =>
+  changeDevicePrefs(({ noticesRead }) => ({ noticesRead: noticesRead.filter((id) => !ids.includes(id)) }));
 export const readAllNotices = (events: readonly NoticeEvent[]) =>
   changeDevicePrefs(({ noticesRead }) => {
     // Dated notices are covered by the mark. The rest have to be remembered one by one.

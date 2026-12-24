@@ -7,7 +7,7 @@ import { foldText, stickerIds, stickerNames, type StickerId } from "@nhur/domain
 import { StickerArt } from "@/components/sticker-art";
 import { useSocialSelector } from "@/features/social/social-context";
 import { emotePacks, productDetails } from "@/features/store/catalog";
-import { Empty, haptics, IconButton, Press, ScrollRow, SearchField, T, useTheme } from "@/ui";
+import { Empty, IconButton, Press, ScrollRow, SearchField, T, useTheme } from "@/ui";
 import { emojiGroups, type Emoji } from "./emoji-data";
 
 const recentLimit = 24;
@@ -82,7 +82,6 @@ export function EmojiGrid({ onPick, onSearch, autoFocus = false, extra }: { onPi
     ? linesOf("search", cellsOf(searchEmojis(query)))
     : groups.flatMap((group): Line[] => [{ id: group.id, title: group.name }, ...linesOf(group.id, group.cells())]);
   const pick = (emoji: string) => {
-    haptics.select();
     remember(emoji);
     onPick(emoji);
   };
@@ -107,7 +106,6 @@ export function EmojiGrid({ onPick, onSearch, autoFocus = false, extra }: { onPi
               label={name}
               role="radio"
               selected={mark === tone}
-              haptic="select"
               onPress={() => {
                 keepTaste({ tone: mark });
                 setChoosing(false);
@@ -132,7 +130,6 @@ export function EmojiGrid({ onPick, onSearch, autoFocus = false, extra }: { onPi
                   role="tab"
                   size="sm"
                   selected={group.id === current}
-                  haptic="select"
                   onPress={() => {
                     setCurrent(group.id);
                     void list.current?.scrollToIndex({ index: lines.findIndex((line) => line.id === group.id), animated: false });

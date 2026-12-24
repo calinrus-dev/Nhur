@@ -120,7 +120,7 @@ function Line({ label, href, onOpen, onMore, left, icon, ink, title, big = false
       {left ?? <View style={{ width: 50, alignItems: "center" }}><Icon name={icon!} size={19} color={ink ?? (signal?.calls ? theme.accentInk : theme.inkMuted)} /></View>}
       <View style={{ flex: 1, minWidth: 0 }}>
         <T variant={big ? "subheading" : "label"} weight="semibold" numberOfLines={1}>{title}</T>
-        {!!detail && <T variant="caption" tone={ink ? undefined : "muted"} color={ink} numberOfLines={1}>{detail}</T>}
+        {!!detail && <T variant="caption" tone={ink ? undefined : "muted"} color={ink} numberOfLines={big ? 2 : 1}>{detail}</T>}
       </View>
       {right ?? <SignalMark signal={signal} />}
     </Press>

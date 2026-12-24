@@ -40,7 +40,7 @@ export function ToggleBlock({ block, Inside }: HolderProps) {
   return (
     <View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 4, minHeight: 40 }}>
-        <Press label={open ? "Plegar" : "Desplegar"} expanded={open} haptic="select" hitSlop={8} onPress={() => setOpen(!open)} style={{ width: 28, height: 36, alignItems: "center", justifyContent: "center" }}><FoldMark open={open} /></Press>
+        <Press label={open ? "Plegar" : "Desplegar"} expanded={open} hitSlop={8} onPress={() => setOpen(!open)} style={{ width: 28, height: 36, alignItems: "center", justifyContent: "center" }}><FoldMark open={open} /></Press>
         <TitleField block={block} label="Título del desplegable" placeholder="Desplegable" max={240} />
       </View>
       {open && <View style={{ marginLeft: 13, paddingLeft: 6, borderLeftWidth: 1.5, borderLeftColor: theme.line }}><Inside parent={block} placeholder="Lo que se verá al abrirlo" /></View>}

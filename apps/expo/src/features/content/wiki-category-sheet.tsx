@@ -85,7 +85,7 @@ function CategoryForm({ spaceId, current, parentId, categories, onClose, onRemov
           {wikiIcons.map((icon) => {
             const chosen = wikiIcon(form.icon) === icon;
             return (
-              <Press key={icon} label={`Icono ${icon}`} role="radio" selected={chosen} haptic="select" onPress={() => patch({ icon })} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: theme.radius.sm, borderWidth: 1, borderColor: chosen ? theme.accent : theme.line, backgroundColor: chosen ? theme.washStrong : "transparent" }}>
+              <Press key={icon} label={`Icono ${icon}`} role="radio" selected={chosen} onPress={() => patch({ icon })} style={{ width: 44, height: 44, alignItems: "center", justifyContent: "center", borderRadius: theme.radius.sm, borderWidth: 1, borderColor: chosen ? theme.accent : theme.line, backgroundColor: chosen ? theme.washStrong : "transparent" }}>
                 <Icon name={icon} size={20} color={chosen ? theme.accentInk : theme.inkMuted} />
               </Press>
             );

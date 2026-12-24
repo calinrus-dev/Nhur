@@ -100,7 +100,7 @@ function OpenPhoto({ media, ink, onPress, onRatio, more = 0, style }: PhotoTileP
       </View>
     );
   return (
-    <Press label={more ? `Ver ${more} imágenes más` : `Ver imagen ${media.name}`} haptic={false} pressScale={0.985} onPress={onPress} style={box}>
+    <Press label={more ? `Ver ${more} imágenes más` : `Ver imagen ${media.name}`} pressScale={0.985} onPress={onPress} style={box}>
       <Image
         source={file}
         contentFit="cover"

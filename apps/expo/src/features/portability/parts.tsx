@@ -8,7 +8,7 @@ export function Fold({ title, detail, children }: { title: string; detail?: stri
   const [open, setOpen] = useState(false);
   return (
     <View style={{ borderRadius: theme.radius.md, borderCurve: "continuous", borderWidth: 1, borderColor: theme.line }}>
-      <Press label={title} expanded={open} haptic="select" pressScale={0.99} onPress={() => setOpen(!open)} style={{ minHeight: 50, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 14, paddingVertical: 8 }}>
+      <Press label={title} expanded={open} pressScale={0.99} onPress={() => setOpen(!open)} style={{ minHeight: 50, flexDirection: "row", alignItems: "center", gap: 10, paddingHorizontal: 14, paddingVertical: 8 }}>
         <View style={{ flex: 1, gap: 1 }}>
           <T variant="label" weight="semibold">{title}</T>
           {!!detail && <T variant="caption" tone="muted" numberOfLines={1}>{detail}</T>}

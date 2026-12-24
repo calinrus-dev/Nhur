@@ -42,7 +42,7 @@ export function Rail() {
             </View>
           ))}
         </ScrollView>
-        <Press label="Crear" haptic="press" onPress={() => openCreate(current)} style={[{ width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center", backgroundColor: theme.accent }, accentGradient(theme)]}>
+        <Press label="Crear" onPress={() => openCreate(current)} style={[{ width: 46, height: 46, borderRadius: 23, alignItems: "center", justifyContent: "center", backgroundColor: theme.accent }, accentGradient(theme)]}>
           <Icon name="plus" size={23} color={theme.onAccent} strokeWidth={2.4} />
         </Press>
         <IconButton icon="settings" label="Ajustes" selected={pathname === "/settings"} onPress={() => router.push(routes.settings())} />

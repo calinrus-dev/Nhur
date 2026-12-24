@@ -38,7 +38,7 @@ export function Choice({ title, subtitle, icon, selected, badge, disabled, onPre
   const theme = useTheme();
   return (
     <Press
-      role="radio" label={[title, subtitle, badge].filter(Boolean).join(". ")} selected={selected} disabled={disabled} haptic="select" pressScale={0.985} onPress={onPress}
+      role="radio" label={[title, subtitle, badge].filter(Boolean).join(". ")} selected={selected} disabled={disabled} pressScale={0.985} onPress={onPress}
       style={{ flexDirection: "row", alignItems: "center", gap: 12, minHeight: 48, paddingHorizontal: 13, paddingVertical: 9, borderRadius: theme.radius.md, borderCurve: "continuous", borderWidth: 1.5, borderColor: selected ? theme.accentInk : theme.line, backgroundColor: selected ? theme.wash : undefined }}
     >
       {icon && <Icon name={icon} size={19} color={selected ? theme.accentInk : theme.inkMuted} />}

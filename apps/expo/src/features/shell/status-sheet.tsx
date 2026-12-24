@@ -41,7 +41,7 @@ function StatusForm() {
       </View>
       <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
         {t.ideas.map(([symbol, words]) => (
-          <Press key={words} haptic="select" onPress={() => { setEmoji(symbol); setText(words); }} style={{ minHeight: 40, justifyContent: "center", paddingHorizontal: 13, borderRadius: theme.radius.pill, backgroundColor: theme.fill }}>
+          <Press key={words} onPress={() => { setEmoji(symbol); setText(words); }} style={{ minHeight: 40, justifyContent: "center", paddingHorizontal: 13, borderRadius: theme.radius.pill, backgroundColor: theme.fill }}>
             <T variant="caption" weight="medium">{`${symbol} ${words}`}</T>
           </Press>
         ))}

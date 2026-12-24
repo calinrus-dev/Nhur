@@ -58,17 +58,17 @@ export function Pulse() {
         )}
         {waiting.map((item) => <ThemeScope key={item.id} spaceId={item.spaceId}><ChatTile chat={item} /></ThemeScope>)}
         {pending && (
-          <Card style={{ width: TILE, height: HEIGHT, flexDirection: "row", alignItems: "center", gap: 10, padding: 10 }}>
+          <Card style={{ width: TILE, minHeight: HEIGHT, flexDirection: "row", alignItems: "center", gap: 10, padding: 10 }}>
             <StreakFlame days={visits.streak} size={42} lit={false} />
             <View style={{ flex: 1, minWidth: 0 }}>
-              <T variant="label" weight="semibold" numberOfLines={1}>{visits.streak ? daysText(visits.streak) : "Tu racha"}</T>
-              <T variant="caption" tone="muted" numberOfLines={1}>{visits.rescued ? "Protegida" : visits.streak ? "Sigue hoy" : "Empieza hoy"}</T>
+              <T variant="label" weight="semibold">{visits.streak ? daysText(visits.streak) : "Tu racha"}</T>
+              <T variant="caption" tone="muted">{visits.rescued ? "Protegida" : visits.streak ? "Sigue hoy" : "Empieza hoy"}</T>
             </View>
             <Button size="sm" loading={visits.busy} onPress={() => void visits.checkIn()}>Fichar</Button>
           </Card>
         )}
         {online.length > 0 && (
-          <Card style={{ height: HEIGHT, justifyContent: "center", gap: 6, paddingVertical: 8, paddingHorizontal: 12 }}>
+          <Card style={{ minHeight: HEIGHT, justifyContent: "center", gap: 6, paddingVertical: 8, paddingHorizontal: 12 }}>
             <T variant="caption" tone="muted">{counted(online.length, "persona conectada", "personas conectadas")}</T>
             <View style={{ flexDirection: "row", gap: 8 }}>
               {online.slice(0, FACES).map(({ userId, spaceId }) => <Face key={userId} userId={userId} spaceId={spaceId} />)}
@@ -93,7 +93,7 @@ function Tile({ label, href, onOpen, left, title, detail, right }: { label: stri
   const router = useRouter();
   return (
     <Press label={label} role="link" onPress={() => { onOpen?.(); router.push(href); }} style={{ width: TILE }}>
-      <Card style={{ height: HEIGHT, flexDirection: "row", alignItems: "center", gap: 11, padding: 11 }}>
+      <Card style={{ minHeight: HEIGHT, flexDirection: "row", alignItems: "center", gap: 11, padding: 11 }}>
         {left}
         <View style={{ flex: 1, minWidth: 0 }}>
           <T variant="label" weight="semibold" numberOfLines={1}>{title}</T>

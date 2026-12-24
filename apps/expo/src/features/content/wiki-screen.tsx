@@ -226,7 +226,7 @@ function WikiList({ space, category, categories, member, onEditCategory }: {
 export function Crumb({ label, onPress }: { label: string; onPress: () => void }) {
   const theme = useTheme();
   return (
-    <Press role="link" label={label} haptic="select" hitSlop={10} onPress={onPress} style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
+    <Press role="link" label={label} hitSlop={10} onPress={onPress} style={{ flexDirection: "row", alignItems: "center", gap: 5 }}>
       <T variant="label" tone="accent">{label}</T>
       <Icon name="chevronRight" size={14} color={theme.inkMuted} />
     </Press>

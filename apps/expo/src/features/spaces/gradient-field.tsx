@@ -70,7 +70,6 @@ export function GradientField({ value, onChange, names = ["Principal", "Segundo"
               key={pair.from}
               label={`Degradado de ${pair.from} a ${pair.to}`}
               selected={selected}
-              haptic="select"
               onPress={() => onChange(pair, `pair:${pair.from}`)}
               style={[{ width: 56, height: 44, borderRadius: theme.radius.sm, borderCurve: "continuous", borderWidth: 2, borderColor: selected ? theme.ink : theme.line, backgroundColor: pair.from }, gradient(`linear-gradient(120deg, ${pair.from}, ${pair.to})`)]}
             />

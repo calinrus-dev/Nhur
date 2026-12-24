@@ -65,7 +65,6 @@ export function QuestionEditor({ block }: { block: Block }) {
                     role={props.multiple ? "checkbox" : "radio"}
                     selected={right}
                     label={`Respuesta ${index + 1} correcta`}
-                    haptic="select"
                     onPress={() => mark(index)}
                     style={{ width: 48, height: 48, alignItems: "center", justifyContent: "center" }}
                   >

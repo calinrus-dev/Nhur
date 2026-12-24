@@ -84,7 +84,6 @@ export function TableBlock({ props }: { props: Record<string, unknown> }) {
                       label={`Ordenar por ${label}`}
                       hint={current ? (current.descending ? "Orden descendente" : "Orden ascendente") : undefined}
                       selected={!!current}
-                      haptic="select"
                       pressScale={1}
                       // The third touch goes back to the order of its author.
                       onPress={() => setOrder(!current ? { column, descending: false } : current.descending ? null : { column, descending: true })}

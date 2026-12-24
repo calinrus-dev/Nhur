@@ -208,7 +208,6 @@ export function GalleryBlock({ block }: { block: Block }) {
             label={`Imagen ${index + 1} de ${images.length}${image.caption ? `: ${image.caption}` : ""}`}
             hint="Muestra su pie y sus acciones. Mantén pulsado para moverla."
             selected={index === at}
-            haptic="select"
             onPress={() => {
               composer.enterField(id, null);
               setPicked(index === at ? null : image.source);

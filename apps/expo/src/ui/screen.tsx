@@ -13,14 +13,17 @@ import { IconButton } from "./button";
 import { Glass, GlassTarget, GlassTargetContext, useGlassStage, Veil } from "./glass";
 import { LightSweep, ScrollLightContext } from "./glow";
 import { T } from "./text";
-import { ThemeScope, useTheme } from "./theme";
+import { ThemeScope, useLetterScale, useTheme } from "./theme";
 
 const web = Platform.OS === "web";
 /** From this width the app shows its side rail instead of the floating dock. */
 export const WIDE = 900;
 export const useWide = () => useViewportWidth() >= WIDE;
-export const HEADER_HEIGHT = 58;
-const STICKY_HEIGHT = 50;
+/** Room for a title of two lines, or a title and what goes under it, whatever the size of the letters. */
+const useBars = () => {
+  const letters = useLetterScale();
+  return { header: Math.max(58, Math.round(46 * letters + 12)), sticky: Math.max(50, Math.round(20 * letters + 26)) };
+};
 const DOCK_HEIGHT = 84;
 /** How far above a floating bar the content starts to go out. */
 const VEIL = 30;
@@ -94,7 +97,7 @@ export function Screen({ spaceId, channelId, theme, ...props }: PropsWithChildre
   );
 }
 function ScreenBody({ title, header, sticky, footer, dock = false, scroll = true, step = 0, maxWidth = 760, contentStyle, children }: PropsWithChildren<Omit<ScreenProps, "spaceId" | "channelId" | "theme">>) {
-  const insets = useSafeAreaInsets(), wide = useWide(), theme = useTheme();
+  const insets = useSafeAreaInsets(), wide = useWide(), theme = useTheme(), heights = useBars();
   const focused = useIsFocused();
   const target = useRef<View | null>(null);
   const scrollY = useSharedValue(0);
@@ -105,8 +108,8 @@ function ScreenBody({ title, header, sticky, footer, dock = false, scroll = true
   useEffect(() => {
     if (focused && web) document.documentElement.style.setProperty("--nhur-accent", theme.accentInk);
   }, [focused, theme.accentInk]);
-  const bars = insets.top + (header ? HEADER_HEIGHT : 0);
-  const top = bars + (sticky ? STICKY_HEIGHT : 0);
+  const bars = insets.top + (header ? heights.header : 0);
+  const top = bars + (sticky ? heights.sticky : 0);
   const bottom = footer ? footerHeight : (dock && !wide ? DOCK_HEIGHT : 16) + insets.bottom;
   const onScroll = useAnimatedScrollHandler((event) => scrollY.set(event.contentOffset.y));
   const topBars = (
@@ -114,7 +117,7 @@ function ScreenBody({ title, header, sticky, footer, dock = false, scroll = true
       {!header && sticky && <View style={[s.header, { height: top, pointerEvents: "none" }]}><BarGlass height={top} /></View>}
       {header && <View style={[s.header, { height: bars }]}>{header}</View>}
       {sticky && (
-        <View style={[s.header, { top: bars, height: STICKY_HEIGHT, justifyContent: "center" }]}>
+        <View style={[s.header, { top: bars, height: heights.sticky, justifyContent: "center" }]}>
           <View style={{ width: "100%", maxWidth, alignSelf: "center", paddingHorizontal: 16 }}>{sticky}</View>
         </View>
       )}
@@ -216,17 +219,17 @@ export function ScreenHeader({
   /** Replaces the title. */
   children?: ReactNode;
 }) {
-  const router = useRouter(), insets = useSafeAreaInsets(), { top } = useScreen(), { kit } = useText();
+  const router = useRouter(), insets = useSafeAreaInsets(), { top } = useScreen(), { kit } = useText(), { header: height } = useBars();
   return (
     <View style={{ flex: 1, paddingTop: insets.top }}>
       <BarGlass height={top} />
-      <View style={[s.bar, !back && !left && !children && { paddingLeft: 16 }]}>
+      <View style={[s.bar, { height }, !back && !left && !children && { paddingLeft: 16 }]}>
         {back && <IconButton icon="back" label={kit.back} onPress={() => (router.canGoBack() ? router.back() : router.replace(fallback))} />}
         {left}
         <View style={{ flex: 1, minWidth: 0 }}>
           {children ?? (
             <>
-              <T variant="subheading" numberOfLines={1}>{title}</T>
+              <T variant="subheading" numberOfLines={subtitle ? 1 : 2}>{title}</T>
               {!!subtitle && <T variant="caption" tone="muted" numberOfLines={1}>{subtitle}</T>}
             </>
           )}
@@ -239,5 +242,5 @@ export function ScreenHeader({
 const s = StyleSheet.create({
   header: { position: "absolute", top: 0, left: 0, right: 0, zIndex: 1 },
   footer: { position: "absolute", bottom: 0, left: 0, right: 0 },
-  bar: { height: HEADER_HEIGHT, flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10 },
+  bar: { flexDirection: "row", alignItems: "center", gap: 8, paddingHorizontal: 10 },
 });

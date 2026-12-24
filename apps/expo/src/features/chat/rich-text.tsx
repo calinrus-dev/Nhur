@@ -5,7 +5,7 @@ import { parseRichText, type SocialMessage } from "@nhur/domain";
 import { withAlpha } from "@nhur/ui";
 import { useMemberNames } from "./people";
 import { openMemberSheet } from "@/features/profile/member-sheet";
-import { haptics, Icon, Press, T, useFonts, useTheme, type TextVariant } from "@/ui";
+import { Icon, Press, T, useFonts, useTheme, type TextVariant } from "@/ui";
 import { useChat } from "./chat-context";
 import { ownAddress } from "./link-card";
 
@@ -44,7 +44,6 @@ export function RichText({ message, ink, linkInk, variant = "body", style, prefi
               accessibilityLabel="Texto oculto. Tócalo para leerlo"
               suppressHighlighting
               onPress={() => {
-                haptics.select();
                 setOpened([...opened, span.spoiler!]);
               }}
               style={[look, { color: "transparent", backgroundColor: withAlpha(ink, 0.42) }]}
@@ -95,7 +94,6 @@ export function LongText({ style, ...text }: RichTextProps) {
       <Press
         label={open ? "Leer menos" : "Leer más"}
         expanded={open}
-        haptic="select"
         hitSlop={{ top: 6, bottom: 6 }}
         onPress={() => {
           if (open) unfolded.delete(message.id);

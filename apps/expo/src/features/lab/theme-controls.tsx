@@ -34,7 +34,7 @@ export function ThemePoster({ sample, selected, width, onPress }: { sample: Samp
 function Poster({ sample, selected, width, onPress }: { sample: SampleTheme; selected: boolean; width: number; onPress: () => void }) {
   const theme = useTheme();
   return (
-    <Press label={`${sample.name}. ${sample.mood}`} selected={selected} haptic="select" onPress={onPress} style={{ width, height: 188, borderRadius: theme.radius.lg, borderCurve: "continuous", overflow: "hidden", borderWidth: 1, borderColor: theme.lineStrong, justifyContent: "flex-end" }}>
+    <Press label={`${sample.name}. ${sample.mood}`} selected={selected} onPress={onPress} style={{ width, height: 188, borderRadius: theme.radius.lg, borderCurve: "continuous", overflow: "hidden", borderWidth: 1, borderColor: theme.lineStrong, justifyContent: "flex-end" }}>
       <BackdropPreview kind={theme.backdrop.kind} />
       <Glass radius={theme.radius.md} style={{ margin: 8, padding: 10, gap: 2 }}>
         <T variant="subheading" weight="display" numberOfLines={2}>{sample.name}</T>
@@ -70,7 +70,7 @@ export function ThemeControls({ spec, onChange }: ControlProps) {
         <Labeled title="Fondo">
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
             {backdropKinds.map((kind) => (
-              <Press key={kind} label={backdropNames[kind]} selected={spec.backdrop === kind} haptic="select" onPress={() => onChange({ backdrop: kind })} style={{ flexGrow: 1, flexBasis: "30%", height: 92, overflow: "hidden", justifyContent: "flex-end", padding: 9, borderRadius: theme.radius.md, borderCurve: "continuous", borderWidth: 1, borderColor: theme.line }}>
+              <Press key={kind} label={backdropNames[kind]} selected={spec.backdrop === kind} onPress={() => onChange({ backdrop: kind })} style={{ flexGrow: 1, flexBasis: "30%", height: 92, overflow: "hidden", justifyContent: "flex-end", padding: 9, borderRadius: theme.radius.md, borderCurve: "continuous", borderWidth: 1, borderColor: theme.line }}>
                 <BackdropPreview kind={kind} />
                 <T variant="caption" weight="semibold" numberOfLines={1}>{backdropNames[kind]}</T>
                 {spec.backdrop === kind && <GlowEdge radius={theme.radius.md} width={2} />}
@@ -80,11 +80,11 @@ export function ThemeControls({ spec, onChange }: ControlProps) {
         </Labeled>
         <Labeled title="Imagen de fondo">
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-            <Press label="Sin imagen" selected={!spec.backdropImage} haptic="select" onPress={() => onChange({ backdropImage: null })} style={{ width: 52, height: 52, borderRadius: theme.radius.sm, borderWidth: 2, borderColor: spec.backdropImage ? theme.line : theme.accentInk, backgroundColor: theme.fill, alignItems: "center", justifyContent: "center" }}>
+            <Press label="Sin imagen" selected={!spec.backdropImage} onPress={() => onChange({ backdropImage: null })} style={{ width: 52, height: 52, borderRadius: theme.radius.sm, borderWidth: 2, borderColor: spec.backdropImage ? theme.line : theme.accentInk, backgroundColor: theme.fill, alignItems: "center", justifyContent: "center" }}>
               <T variant="micro">Sin</T>
             </Press>
             {pictures.map((picture) => (
-              <Press key={picture} label={`Imagen ${picture.slice(6)}`} selected={spec.backdropImage === picture} haptic="select" onPress={() => onChange({ backdropImage: picture })} style={{ width: 52, height: 52, borderRadius: theme.radius.sm, overflow: "hidden", borderWidth: 2, borderColor: spec.backdropImage === picture ? theme.accentInk : theme.line }}>
+              <Press key={picture} label={`Imagen ${picture.slice(6)}`} selected={spec.backdropImage === picture} onPress={() => onChange({ backdropImage: picture })} style={{ width: 52, height: 52, borderRadius: theme.radius.sm, overflow: "hidden", borderWidth: 2, borderColor: spec.backdropImage === picture ? theme.accentInk : theme.line }}>
                 <Picture source={picture} style={{ flex: 1 }} />
               </Press>
             ))}
@@ -132,7 +132,7 @@ export function ThemeControls({ spec, onChange }: ControlProps) {
 function FontCard({ name, selected, onPress }: { name: string; selected: boolean; onPress: () => void }) {
   const theme = useTheme();
   return (
-    <Press label={`Letra ${name}`} selected={selected} haptic="select" onPress={onPress} style={{ flexGrow: 1, flexBasis: "22%", minWidth: 74, alignItems: "center", paddingVertical: 10, borderRadius: theme.radius.sm, borderWidth: 1, borderColor: selected ? theme.accentInk : theme.line, backgroundColor: selected ? theme.wash : theme.fill }}>
+    <Press label={`Letra ${name}`} selected={selected} onPress={onPress} style={{ flexGrow: 1, flexBasis: "22%", minWidth: 74, alignItems: "center", paddingVertical: 10, borderRadius: theme.radius.sm, borderWidth: 1, borderColor: selected ? theme.accentInk : theme.line, backgroundColor: selected ? theme.wash : theme.fill }}>
       <T variant="title">Ag</T>
       <T variant="micro" tone={selected ? "ink" : "muted"} numberOfLines={1}>{name}</T>
     </Press>
