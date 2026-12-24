@@ -34,6 +34,22 @@ Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfon
 - Compartido es un apartado nuevo: lo que alguien ha querido enseñar de otras personas, sea una Entrada, una página de wiki, un Entorno o un perfil, con su comentario. Lleva a la casa del original y nombra a quien lo hizo. Solo lo ve quien ya podía ver el original, y si se borra o se cierra deja de verse.
 - Crear y editar se parecen en todas partes: Entorno, Canal, perfil, Máscara, rol y Entrada. Se ve cómo queda mientras se cambia, se sabe qué falta por guardar y se puede deshacer. Los ajustes frecuentes van delante y el resto, detrás.
 - Quien modera tiene una sola mesa con lo que le espera: denuncias, recursos, contenido retenido y avisos. Cada caso enseña el contexto, las medidas anteriores de esa persona y lo que se puede hacer, y se resuelve sin salir de ahí. A la persona afectada le llega el motivo y cómo recurrir. Las reglas de [Gobierno](GOVERNANCE.md) no cambian; cambia cómo se usan.
+- Un aviso del equipo de un Entorno se ve siempre dentro de la app: queda arriba en Avisos y en el Entorno hasta que la persona lo abre, aunque lo tenga silenciado. Al teléfono solo llega si ella ha encendido los avisos. Quien lo manda sabe cuántas personas lo han abierto, no quiénes, y hay un límite para que no se use de altavoz.
+- Montar un Entorno tiene que costar un minuto: nombre, tema y dentro. Lo demás viene puesto según el tipo de comunidad y se cambia después desde la propia portada, tocando lo que se quiere cambiar. Una lista corta dice qué falta para abrirlo a la gente, y se puede ignorar.
+- Administrar se hace desde un solo panel con miembros, roles, Canales, normas, aspecto y actividad. Lo de todos los días se resuelve en dos toques, se puede hacer con varias personas o Canales a la vez, y lo que no tiene vuelta atrás se confirma.
+
+#### El editor de Entradas
+
+Tiene que dar un salto. Hoy hay bloques de texto, imagen, galería, vídeo enlazado, tabla, lista, encuesta y separadores, y aun así cuesta que algo quede bonito sin pelearse con él.
+
+- Se escribe en la página, tal como se va a leer. Las herramientas salen donde está el cursor y no tapan el texto con el teclado abierto.
+- Empezar por una maquetación hecha: artículo, guía, reseña, galería, receta, ficha, crónica o anuncio. Cambiar de maquetación conserva lo escrito.
+- Los bloques se mueven con el dedo, se ponen en columnas y se agrupan. Pegar un enlace, varias fotos o una tabla crea el bloque que toca.
+- Las imágenes mandan: portada, tamaño, encuadre, pie, galerías y texto alrededor. El ambiente del autor o del Entorno viste la Entrada entera.
+- Deshacer y rehacer siempre a mano, versiones guardadas y ninguna pérdida al cerrar la app.
+- Un borrador admite 100.000 caracteres y al publicar solo caben 12.000. O sube el límite de publicación o el editor lo avisa desde el principio; no puede descubrirse al final.
+
+Aceptación: tres personas que no conocen el editor publican desde el móvil una guía con fotos, tabla y galería, sin ayuda, y las tres quedan presentables con la letra al 100 % y al 160 %.
 
 #### Ambientes
 
@@ -53,8 +69,8 @@ Se hace por tandas, y cada una se prueba en el teléfono antes de empezar la sig
 
 1. Cimientos: dónde va cada cosa, el panel, los tamaños de letra y de pantalla, la vibración, los gestos y las animaciones comunes.
 2. Lo de cada día: Global, la portada de un Entorno, el perfil con sus apartados, el chat, las Entradas y los avisos, con deslizar y mantener pulsado.
-3. Crear y editar.
-4. La mesa de quien modera.
+3. Crear y editar: el editor de Entradas primero, después Entornos, Canales y perfiles.
+4. Gobernar: la mesa de quien modera, el panel de administración y los avisos del equipo.
 
 Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a su perfil sin ayuda y sin tarjeta explicativa, y Calin da por buena la sensación al usarla en su teléfono.
 
