@@ -38,6 +38,18 @@ Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfon
 - Montar un Entorno tiene que costar un minuto: nombre, tema y dentro. Lo demás viene puesto según el tipo de comunidad y se cambia después desde la propia portada, tocando lo que se quiere cambiar. Una lista corta dice qué falta para abrirlo a la gente, y se puede ignorar.
 - Administrar se hace desde un solo panel con miembros, roles, Canales, normas, aspecto y actividad. Lo de todos los días se resuelve en dos toques, se puede hacer con varias personas o Canales a la vez, y lo que no tiene vuelta atrás se confirma.
 
+#### Idiomas
+
+La app está solo en español, con unos 2.200 textos escritos dentro del código y ninguna pieza para traducirlos. Se resuelve con los cimientos: lo que se rehaga nace ya con sus textos en un catálogo, y así no se toca dos veces.
+
+- Primero español e inglés, completos los dos. Después portugués de Brasil, y luego francés, ruso y alemán. El árabe va al final porque cambia el sentido de lectura, pero desde el principio se maqueta con inicio y fin en vez de izquierda y derecha. Son los siete idiomas que tuvo [Amino](https://en.wikipedia.org/wiki/Amino_(app)); el orden se revisa con la gente que llegue.
+- Se escribe en cada idioma, sin traducir palabra por palabra. Entorno, Canal, Entrada, Máscara y las monedas tienen su nombre decidido en cada uno. Plurales, fechas, números y nombres largos salen bien, y un idioma no se publica hasta que lo ha leído alguien que lo habla.
+- La app sigue el idioma del teléfono y se puede cambiar dentro. Los avisos, los errores del servidor, las plantillas, los correos y la demostración van en el mismo idioma.
+- Lo que escribe la gente se queda como está. Cada persona dice qué idiomas lee, y Global y Descubrir le enseñan esos. Un Entorno dice los suyos. Traducir un mensaje a petición se estudia aparte, porque manda el texto fuera.
+- Las normas, la ayuda ante una urgencia y la seguridad infantil no se quedan a medias: sin ellas traducidas y con teléfonos del país, ese idioma no se abre.
+
+Aceptación: una persona que solo lee inglés completa el primer recorrido sin ver una palabra en español que no haya escrito alguien, y la CI falla si aparece un texto fuera del catálogo.
+
 #### Cristal, brillos y movimiento
 
 La base es una interfaz sólida, sin transparencias ni luz, que ya tiene que ser bonita. Encima hay tres controles que cada persona enciende por separado:
@@ -92,7 +104,7 @@ Cada uno tiene versión clara y oscura, pasa el contraste de texto, funciona sin
 
 Se hace por tandas, y cada una se prueba en el teléfono antes de empezar la siguiente:
 
-1. Cimientos: dónde va cada cosa, la interfaz sólida con sus tres controles, el panel, los tamaños de letra y de pantalla, la vibración, los gestos y las animaciones comunes.
+1. Cimientos: dónde va cada cosa, los textos en catálogo con español e inglés, la interfaz sólida con sus tres controles, el panel, los tamaños de letra y de pantalla, la vibración, los gestos y las animaciones comunes.
 2. Lo de cada día: Global, la portada de un Entorno, el perfil con sus apartados, el chat, las Entradas y los avisos, con deslizar y mantener pulsado.
 3. Crear y editar: el editor de Entradas primero, con copiar y escribir entre varios, y después Entornos, Canales y perfiles.
 4. Gobernar: la mesa de quien modera, el panel de administración y los avisos del equipo.
