@@ -1,6 +1,12 @@
+/* global __dirname */
 const { Buffer } = require('node:buffer');
+const { existsSync } = require('node:fs');
+const path = require('node:path');
 // Expo evaluates this on the build host, before embedding public variables.
 module.exports = ({ config }) => {
+  // What Firebase gives for the Android app, for the notices. EAS passes its path; a local build keeps it here, out of Git.
+  const googleServicesFile = process.env.GOOGLE_SERVICES_JSON ?? path.join(__dirname, 'google-services.json');
+  if (existsSync(googleServicesFile)) config = { ...config, android: { ...config.android, googleServicesFile } };
   const release = process.env.NHUR_RELEASE === 'production' || process.env.EAS_BUILD_PROFILE === 'production';
   const url = process.env.EXPO_PUBLIC_SUPABASE_URL?.trim();
   const key = process.env.EXPO_PUBLIC_SUPABASE_ANON_KEY?.trim();

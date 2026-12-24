@@ -1,5 +1,5 @@
 import type { Href } from "expo-router";
-import { canReadConversation, canReadEntry, canReadWikiPage, measuresOf, memberView, messageLine, openOffer, type MeasureKind, type SocialState } from "@nhur/domain";
+import { appealNotice, canReadConversation, canReadEntry, canReadWikiPage, measureNotice, measuresOf, memberView, messageLine, openOffer, type SocialState } from "@nhur/domain";
 import type { LocalSocialState } from "@/data/social/local-state";
 import { useContentQuery } from "@/features/content/derived";
 import { useSocialSelector } from "@/features/social/social-context";
@@ -49,12 +49,6 @@ export interface ActivityNotice {
   unread: boolean;
   events: string[];
 }
-const measures: Record<MeasureKind, string> = {
-  remove: "retiró algo que publicaste", warn: "te ha dado un aviso", mute: "ha silenciado tus mensajes", kick: "te ha sacado", ban: "ha suspendido tu acceso",
-};
-/** Opens a chat at one message. */
-const messageHref = (conversationId: string, message: string): Href => ({ pathname: "/chat", params: { id: conversationId, message } });
-const entryHref = (id: string, comment: string): Href => ({ pathname: "/entry", params: { id, focus: "comments", comment } });
 
 /** What other people did that concerns this account, newest first. Derived from data this account can already read. */
 export function noticeEvents(state: SocialState): NoticeEvent[] {
@@ -70,7 +64,7 @@ export function noticeEvents(state: SocialState): NoticeEvent[] {
   for (const message of state.messages) {
     if (message.deletedAt || !canRead(message.channelId)) continue;
     const conversationId = message.channelId, spaceId = channels.get(conversationId)?.spaceId ?? null;
-    const href = messageHref(conversationId, message.id);
+    const href = routes.message(conversationId, message.id);
     if (message.authorId === me) {
       const people = new Map<string, string[]>();
       for (const [emoji, ids] of Object.entries(message.reactions ?? {}))
@@ -96,7 +90,7 @@ export function noticeEvents(state: SocialState): NoticeEvent[] {
     const entry = comment.target === "entry" ? entries.get(comment.targetId) : undefined;
     const page = comment.target === "wiki" ? state.wikiPages?.find((item) => item.id === comment.targetId) : undefined;
     if ((comment.target === "entry" && !entry) || (comment.target === "wiki" && !(page && canReadWikiPage(state, page)))) continue;
-    const href: Href = entry ? entryHref(entry.id, comment.id) : page ? routes.wikiPage(page.id) : comment.targetId === me ? routes.profile(comment.spaceId) : routes.member(comment.targetId, comment.spaceId);
+    const href = entry ? routes.comment(entry.id, comment.id) : page ? routes.wikiPage(page.id) : comment.targetId === me ? routes.profile(comment.spaceId) : routes.member(comment.targetId, comment.spaceId);
     if (comment.authorId === me) {
       for (const userId of comment.likes)
         if (userId !== me && !blocked.has(userId))
@@ -135,10 +129,10 @@ export function noticeEvents(state: SocialState): NoticeEvent[] {
     for (const measure of measuresOf(state, spaceId)) {
       if (measure.targetId !== me) continue;
       const decision = measure.appeal?.decision;
-      team(measure.id, spaceId, `${name} ${measures[measure.kind]}`, measure.at, measure.at, routes.space(spaceId), measure.reason);
+      team(measure.id, spaceId, measureNotice(name, measure.kind), measure.at, measure.at, routes.space(spaceId), measure.reason);
       events.at(-1)!.measureId = measure.id;
       if (decision) {
-        team(`${measure.id}-appeal`, spaceId, `Han respondido a tu recurso en ${name}`, decision.at, decision.at, routes.space(spaceId), decision.reply);
+        team(`${measure.id}-appeal`, spaceId, appealNotice(name), decision.at, decision.at, routes.space(spaceId), decision.reply);
         events.at(-1)!.measureId = measure.id;
       }
     }

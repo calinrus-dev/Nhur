@@ -16,6 +16,7 @@ import {
 import { connectivityService } from '@/data/connectivity/connectivity.service';
 import { SocialContextProvider, type HistoryStore, type SocialActions, type SocialStore } from '@/features/social/social-context';
 
+import { clearNotices } from '@/data/push/device';
 import { comesBackLive, conversationsLive, RealtimeBridge } from '@/data/realtime';
 import { resumeAccountErasure, finishOtherAccountErasures } from "./account-erasure";
 import { SocialSyncScheduler } from './sync-scheduler';
@@ -166,7 +167,10 @@ function AccountScope({
     };
     return {
       applyRemote: (change) => settle((repo) => repo.applyRemote(change)),
-      markConversationRead: (id) => settle((repo) => repo.markConversationRead(id)),
+      markConversationRead: (id) => {
+        void clearNotices(id);
+        return settle((repo) => repo.markConversationRead(id));
+      },
       history: {
         open: (id) => reading((repo) => repo.openHistory(id)),
         close: (id) => reading((repo) => repo.closeHistory(id)),

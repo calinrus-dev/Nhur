@@ -12,6 +12,7 @@
 - The copy of a connected account asks the server for everything it wrote, instead of saving what the device has.
 - Opening a chat by its link marks it as read.
 - Reviewed the rules of the server before publishing them and closed what the review found: how texts are read, limits of the first operations, room for files, decisions of the team, votes, closed Channels and walls. Existing instances need `202612240008_hardening.sql`.
+- Added notices for when the app is closed: directs, mentions, answers, invitations and measures, grouped by conversation. They follow what is silenced, blocks, covered content and the night of a minor, and stay hidden until an installation has its own keys. Existing instances need `202612240020_push.sql`.
 - Glow and Glow Up light the bubbles and Entries of their author, not only the profile.
 - Profiles open on what their owner pinned instead of the last part someone looked at.
 - Sheets of the editor no longer close the page behind them, and text keeps its contrast on any paper.

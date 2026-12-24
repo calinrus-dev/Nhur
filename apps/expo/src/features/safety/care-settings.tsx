@@ -37,7 +37,7 @@ const protections = [
   { icon: "eye", text: "Si estás en línea y lo que has leído lo ve quien sigues y te sigue. Puedes cerrarlo más en Privacidad." },
   { icon: "user", text: "Tu perfil y tu muro son para gente con la que compartes algo." },
   { icon: "coins", text: "Sin compras ni apoyos." },
-  { icon: "bellOff", text: "Entre las 22 y las 8, los avisos llegan en silencio." },
+  { icon: "bellOff", text: "Entre las 22 y las 8 no te llega ningún aviso con Nhur cerrado, y dentro no suenan." },
 ] as const;
 function MinorCard() {
   const theme = useTheme(), { minor } = useAge();

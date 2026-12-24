@@ -39,11 +39,11 @@ Some places to start: open a Space and its roleplay channel, put on a Mask and r
 | Chat | Text, roleplay and voice channels, direct messages and groups, Masks, narration, dice, reactions, voice notes, long writing | Calls between people; the voice room is a local preview |
 | Posts and wiki | Block editor, library with folders, templates and packs to share, comments, polls, wiki with review | Photos and long text have limits when connected |
 | Identity | Profile with a wall, pinned things and its own look, another profile per Space, character sheets for Masks | A real way of checking an age |
-| Governance | Versioned rules, measures with a reason and an appeal, a log, filters, votes, handing over a Space | Push notices about a measure |
+| Governance | Versioned rules, measures with a reason and an appeal, a log, filters, votes, handing over a Space | Who answers appeals against an owner |
 | Care | Minimum age, content behind a warning, urgent reports with help lines | The legal review |
 | Your data | A copy of an account, a Space, a channel or a chat, to read and as data, and bringing it back | Measuring very large copies on a modest phone |
 | Server | PostgreSQL operations with permission checks, live updates and private files. Real accounts completed two runs, of 27 and 13 steps, on a hosted test project | A production project and load tests |
-| Phones | Android and iOS bundles are exported in CI; earlier builds ran on an Android phone | Physical iOS tests, frame and battery measurements, push notifications, store releases |
+| Phones | Android and iOS bundles are exported in CI; earlier builds ran on an Android phone | Physical iOS tests, frame and battery measurements, turning on [push notifications](docs/PUSH.md), which are written but have no credentials yet, store releases |
 | Subscriptions | Glow, Glow Up and the LX currency are simulated in the demo. They only change looks | Any real payment |
 
 "Today" is what the demo does. A connected account has the same, except for Glow and LX, which only exist in the demo. [The philosophy](docs/PHILOSOPHY.md) explains what has to exist before registration opens.

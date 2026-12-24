@@ -35,6 +35,7 @@ yarn-error.*
 .env
 .env.*
 !.env.example
+google-services.json
 supabase/.temp/
 coverage/
 dist-native/

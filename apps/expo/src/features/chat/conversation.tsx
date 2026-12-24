@@ -20,6 +20,7 @@ import { GroupFace } from "./inbox-row";
 import { KeyboardStage, useKeyboardStage } from "./keyboard-stage";
 import { leftAt, MessageList } from "./message-list";
 import { MessageMenu } from "./message-menu";
+import { startReading } from "./reading";
 import { ReactionSheet } from "./reactions";
 import { useConversationInfo, useMessageActions, useReadMark, type ConversationInfo } from "./use-conversation";
 
@@ -71,6 +72,7 @@ function OpenConversation({ id, message: linked, info, embedded }: { id: string;
   useEffect(() => {
     if (linked) arrive(linked);
   }, [linked]);
+  useEffect(() => startReading(id), [id]);
   const { typing, notifyTyping } = useConversationSignals(id);
   const presence = useSpacePresence(info.space?.id);
   return (

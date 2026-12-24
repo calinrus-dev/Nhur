@@ -32,7 +32,7 @@ Before using [Nhur EAS Build](../.github/workflows/eas-build.yml):
 1. Install/select a reviewed exact EAS CLI version. Run EAS login, init and build:configure from `apps/expo` interactively for the actual Nhur account.
 2. Commit the real `expo.owner` and `expo.extra.eas.projectId` to `apps/expo/app.json`. Android/iOS already use `com.calinrus.nhur`; verify this chosen identifier before the first store registration. See [native identity](APP_IDENTITY.md).
 3. Configure signing credentials and complete a successful interactive build for each target platform. Register iOS devices for internal distribution where required.
-4. Configure public app variables in EAS preview/production environments. Private service credentials belong to backend services.
+4. Configure public app variables in EAS preview/production environments. Private service credentials belong to backend services. Notices on phones need their own keys and `GOOGLE_SERVICES_JSON`: [PUSH.md](PUSH.md#encenderlo).
 5. Add the GitHub repository secret `EXPO_TOKEN` with appropriate Expo access. Set the repository variable `EAS_CLI_VERSION` to the exact validated CLI version.
 6. Builds are restricted to main and manual dispatch. If the account later supports protected GitHub environments, add preview/production environments and the job's environment field to require release reviewers. These are optional; EAS preview/production environments are configured independently.
 7. Dispatch **Nhur EAS Build** from main, choosing platform and profile. It re-runs verification, checks setup, waits for EAS, and reports the build result.

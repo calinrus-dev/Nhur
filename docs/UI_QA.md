@@ -62,6 +62,13 @@ Después, con las 21 migraciones del 23 y el 24 y la app con todas las áreas en
 
 Por API se comprobaron una mudanza de Canal a un Entorno privado y el escudo de un rol. Un grupo necesita tres cuentas y se recorrió solo en local, con 7 pasos. Estas cuentas también se borraron.
 
+La revisión de las reglas, `202612240008_hardening`, se comprobó después por API en el mismo proyecto, ya con las 32 migraciones, y con otras dos cuentas que también se borraron. Pasaron los 16 casos:
+
+- Una cuenta subió una imagen y la otra la descargó con los mismos bytes. La de un Entorno privado no le llegó ni pudo firmar su enlace. Entraron 20 subidas sin terminar y la 21 se rechazó, sin contar las terminadas.
+- Crear un Entorno, unirse, editar el perfil, bloquear y desbloquear. Unirse a uno privado sin invitación se rechazó.
+- Enviar y editar un mensaje. El carácter nulo, escapado en una tarjeta o suelto, se rechazó sin afectar a la copia de la otra cuenta.
+- Un reintento exacto se aceptó una sola vez, también con los recibos que dejaba la versión anterior. Usar el mismo identificador para otra operación se rechazó.
+
 ## Gestos, plantillas y bandeja del 29 de noviembre de 2026
 
 - En Chromium táctil de 390 px, el menú Crear mostró Plantillas antes de las demás acciones. Un movimiento horizontal en el tirador conservó la hoja y el arrastre hacia abajo la cerró. Un lienzo nuevo abrió con título y texto. El carril permitió añadir la tabla ordenable y verla con el ojo. Mantener pulsada una Entrada dejó abierto el menú al soltar y conservó la ruta del feed.

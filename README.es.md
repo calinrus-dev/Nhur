@@ -39,11 +39,11 @@ Para empezar: entra en un Entorno y en su Canal de rol, ponte una Máscara y tir
 | Chat | Canales de texto, rol y voz, directos y grupos, Máscaras, narración, dados, reacciones, notas de voz y escritura larga | Llamadas entre personas; la sala de voz es una vista previa local |
 | Entradas y wiki | Editor por bloques, biblioteca con carpetas, plantillas y packs que se comparten, comentarios, encuestas y wiki con revisión | Con cuenta conectada hay límites en las fotos y en los textos largos |
 | Identidad | Perfil con muro, cosas fijadas y aspecto propio, otro perfil por Entorno y Máscaras con ficha | Comprobar la edad de verdad |
-| Gobierno | Normas con versiones, medidas con motivo y recurso, registro, filtros, votaciones y traspaso de la propiedad | Avisos push de una medida |
+| Gobierno | Normas con versiones, medidas con motivo y recurso, registro, filtros, votaciones y traspaso de la propiedad | Quién atiende los recursos contra una propiedad |
 | Cuidado | Edad mínima, contenido con aviso y denuncias urgentes con teléfonos de ayuda | La revisión legal |
 | Tus datos | Copia de una cuenta, un Entorno, un Canal o un chat, para leer y como datos, y volver a traerla | Medir copias muy grandes en un teléfono modesto |
 | Servidor | Operaciones en PostgreSQL que comprueban permisos, tiempo real y archivos privados. Con cuentas reales se completaron dos recorridos, de 27 y 13 pasos, en un proyecto alojado de pruebas | Un proyecto definitivo y pruebas de carga |
-| Teléfonos | La CI exporta los paquetes de Android e iOS; versiones anteriores se probaron en un Android | Pruebas físicas en iOS, medir fotogramas y batería, notificaciones push y tiendas |
+| Teléfonos | La CI exporta los paquetes de Android e iOS; versiones anteriores se probaron en un Android | Pruebas físicas en iOS, medir fotogramas y batería, encender los [avisos con la app cerrada](docs/PUSH.md), que están escritos y sin credenciales, y tiendas |
 | Suscripciones | Glow, Glow Up y la moneda LX, simuladas en la demostración. Solo cambian el aspecto | Cualquier cobro real |
 
 «Hoy» es lo que hace la demostración. Una cuenta conectada tiene lo mismo, salvo Glow y LX, que solo existen en la demostración. [La filosofía](docs/PHILOSOPHY.es.md) explica qué tiene que existir antes de abrir el registro.

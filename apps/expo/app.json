@@ -70,6 +70,14 @@
           "cameraPermission": "Permite hacer una foto para enviarla en un mensaje.",
           "microphonePermission": "Permite grabar notas de voz en Nhur."
         }
+      ],
+      [
+        "expo-notifications",
+        {
+          "icon": "./assets/brand/nhur-notice.png",
+          "color": "#8B5CF6",
+          "defaultChannel": "people"
+        }
       ]
     ],
     "experiments": {

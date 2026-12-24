@@ -52,6 +52,12 @@ test('production blocks unbudgeted runtime integrations', () => {
   }
 });
 
+test('Android takes the file of Firebase only when it is there', () => {
+  assert.equal(evaluate('', '', false, { GOOGLE_SERVICES_JSON: '/nowhere.json' }).android, undefined);
+  const file = require.resolve('../package.json');
+  assert.equal(evaluate('', '', false, { GOOGLE_SERVICES_JSON: file }).android.googleServicesFile, file);
+});
+
 test('Expo Router decodes public links through its supported CommonJS API', () => {
   const query = require('query-string');
   const parameters = query.parse('space=Rol%20y%20aventuras&inter%C3%A9s=ilustraci%C3%B3n');
