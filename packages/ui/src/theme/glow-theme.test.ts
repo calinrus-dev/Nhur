@@ -2,7 +2,9 @@ import { backdropKinds, glassLevels, themePresets } from "@nhur/domain";
 import { colorHsl, contrastRatio, hexHsv, hexToRgb, hsvHex, legible } from "./color";
 import { globalThemeSpec, lightLimit, mixHex, resolveGlowTheme } from "./glow-theme";
 
-const light = { light: "balanced", reduceMotion: false } as const;
+const light = { effects: { glass: true, glow: true, motion: false }, reduceMotion: false } as const;
+const eitherWay = [false, true];
+const everyEffect = eitherWay.flatMap((glass) => eitherWay.flatMap((glow) => eitherWay.map((motion) => ({ glass, glow, motion }))));
 const picks = ["#000000", "#FFFFFF", "#808080", "#FACC15", "#1E1B4B", "#FF0000", "#0000FF", "#00FF00", "#F5E6D3", "#7F1D1D", "#EC4899"];
 
 it("keeps text readable whatever canvas and accents a community picks", () => {
@@ -29,7 +31,25 @@ it("inverts ink and lines on a light canvas and leaves the Global look as design
 });
 it("lets accessibility win over any theme", () => {
   for (const backdrop of backdropKinds) for (const glass of glassLevels)
-    expect(resolveGlowTheme([{ backdrop, glass, glow: 1 }], { light: "reduced", reduceMotion: true })).toMatchObject({ motion: false, glow: 0, glass: "none", backdrop: { kind: "plain" } });
+    expect(resolveGlowTheme([{ backdrop, glass, glow: 1 }], { effects: { glass: false, glow: false, motion: false }, reduceMotion: true })).toMatchObject({ motion: false, glow: 0, glass: "none", backdrop: { kind: "plain" } });
+});
+it("never lets a place turn on what a person turned off", () => {
+  for (const effects of everyEffect) {
+    const theme = resolveGlowTheme([{ backdrop: "embers", glass: "heavy", glow: 1 }], { effects, reduceMotion: false });
+    expect({ glass: theme.glass !== "none", glow: theme.glow > 0, motion: theme.motion }).toEqual(effects);
+    expect(theme.backdrop.kind).toBe(effects.glow || effects.motion ? "embers" : "plain");
+  }
+});
+it("reads in every preset with each of the eight combinations", () => {
+  for (const { id, theme: spec } of themePresets) for (const effects of everyEffect) {
+    const theme = resolveGlowTheme([spec], { effects, reduceMotion: false });
+    const worst = Math.min(...[theme.canvas, theme.surface, theme.raised].flatMap((surface) => [theme.ink, theme.inkMuted, theme.inkFaint, theme.accentInk, theme.accentAltInk].map((ink) => contrastRatio(ink, surface))));
+    expect({ id, effects, reads: worst >= 4.5 }).toEqual({ id, effects, reads: true });
+  }
+});
+it("says when nobody chose a letter, so the one of Nhur is used", () => {
+  expect(resolveGlowTheme([{ accent: "#FF0000" }], light).font).toBe("base");
+  expect(resolveGlowTheme([{ font: "outfit" }, null], light).font).toBe("outfit");
 });
 it("round-trips colours through the picker and moves them only when needed", () => {
   for (const hex of picks) expect(hsvHex(hexHsv(hex))).toBe(hex);
@@ -53,8 +73,8 @@ it("writes on golds and pastels with a deep ink of their hue, never white", () =
   }
 });
 it("reads over floating glass even when nothing blurs a bright picture behind it", () => {
-  for (const { theme: spec } of themePresets) for (const level of ["balanced", "immersive"] as const) {
-    const theme = resolveGlowTheme([spec], { light: level, reduceMotion: false });
+  for (const { theme: spec } of themePresets) for (const motion of eitherWay) {
+    const theme = resolveGlowTheme([spec], { effects: { glass: true, glow: true, motion }, reduceMotion: false });
     if (theme.glass === "none") continue;
     const [r, g, b, alpha] = theme.glassOverlay.match(/[\d.]+/g)!.map(Number);
     const behind = hexToRgb(theme.scheme === "dark" ? "#FFFFFF" : "#000000");

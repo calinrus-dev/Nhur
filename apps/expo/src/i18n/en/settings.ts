@@ -6,7 +6,7 @@ export const settings: Catalog["settings"] = {
   nothing: { title: "No setting matches that", body: "Try another word: colour, sound, password…" },
   editProfile: "Edit your profile",
   places: {
-    look: { title: "Appearance", detail: "Colours, light level and density", holds: ["Your colour", "Hex code", "Second gradient colour", "Light level", "Calm, Balanced and Immersive", "Global density", "Theme"] },
+    look: { title: "Appearance", detail: "Colours, effects and density", holds: ["Your colour", "Hex code", "Second gradient colour", "Glass", "Glow", "Motion", "Solid, Calm, Balanced and Immersive", "Light level", "Global density", "Theme"] },
     accessibility: { title: "Accessibility", detail: "Text size, contrast and motion", holds: ["Reduce motion", "Text size", "High contrast"] },
     language: { title: "Language", detail: "The language Nhur speaks to you in", holds: ["English", "Español", "Spanish", "Translation"] },
     alerts: { title: "Notifications and sound", detail: "When Nhur alerts you, and how it sounds", holds: ["Banners", "Sounds", "Volume", "Push notifications", "Mute"] },
@@ -18,13 +18,6 @@ export const settings: Catalog["settings"] = {
     help: { title: "Help", detail: "Finding your way around Nhur", holds: ["Global, Spaces and Chats", "What a Channel is", "What a Mask is", "What the number and the dot mean", "Open source", "Licences"] },
   },
   look: {
-    light: "Light level",
-    lights: { reduced: "Calm", balanced: "Balanced", immersive: "Immersive" },
-    lightLines: {
-      reduced: "No transparency and still backgrounds. The easiest on your battery.",
-      balanced: "Glass, soft light and backgrounds that breathe.",
-      immersive: "Particles, flowing edges and every Space in full colour.",
-    },
     feed: "Entries in Global",
     density: "Global density",
     comfortable: "Roomy",
@@ -50,6 +43,16 @@ export const settings: Catalog["settings"] = {
     original: "Back to Nhur's own",
     preview: "Preview of your colours",
     sample: { line: "How you look, and how you read", progress: "Sample progress", publish: "Publish", tag: "#YourTag", link: "A link" },
+  },
+  effects: {
+    title: "Effects",
+    line: "You are in charge. A Space suggests its look, but never turns on what you turned off.",
+    combos: { solid: "Solid", calm: "Calm", balanced: "Balanced", immersive: "Immersive" },
+    glass: { title: "Glass", line: "Bars, sheets and cards you can see through" },
+    glow: { title: "Glow", line: "Halos, neon and the light of each Space" },
+    motion: { title: "Motion", line: "Living backgrounds, particles and showy transitions" },
+    motionReduced: "Your device asks for less motion, so backgrounds stay still",
+    byDevice: "Nhur picked this for your device. Change it whenever you like.",
   },
   accessibility: {
     size: "Text size",

@@ -465,7 +465,7 @@ export function Backdrop() {
 export function BackdropPreview({ kind }: { kind: BackdropKind }) {
   const theme = useTheme();
   return (
-    <ThemeProvider theme={{ ...theme, motion: false, light: "balanced", backdrop: { ...theme.backdrop, kind, image: null } }}>
+    <ThemeProvider theme={{ ...theme, motion: false, light: "balanced", effects: { ...theme.effects, motion: false }, backdrop: { ...theme.backdrop, kind, image: null } }}>
       <Backdrop />
     </ThemeProvider>
   );

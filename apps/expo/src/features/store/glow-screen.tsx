@@ -5,18 +5,13 @@ import Animated, { FadeIn } from "react-native-reanimated";
 import type { MemberView } from "@nhur/domain";
 import { useMember, useOwnerId } from "@/data/social/selectors";
 import { LookSheet } from "@/features/profile/look-picker";
-import { useSocialActions, useSocialSelector, useSocialStatus } from "@/features/social/social-context";
-import { Button, celebrate, FooterBar, Glass, Icon, Screen, ScreenHeader, Section, Segmented, Sheet, T, toast, useTheme, useWide } from "@/ui";
+import { useSocialStatus } from "@/features/social/social-context";
+import { Button, Card, celebrate, FooterBar, Glass, Icon, Screen, ScreenHeader, Section, Segmented, Sheet, T, toast, useTheme, useWide } from "@/ui";
+import { EffectsControl } from "@/features/settings/effects";
 import { dressed, ListPreview, MessagePreview, ProfilePreview, type Model } from "./pieces";
 import { planAllows, planInfo, planLook, planOrder, useActivatePlan, type Plan } from "./plans";
 
 const planOptions = planOrder.map((value) => ({ value, label: planInfo[value].name }));
-/** Never named after a plan: this one is a preference of the device, and free. */
-const lightOptions = [
-  { value: "reduced", label: "Calma" },
-  { value: "balanced", label: "Equilibrio" },
-  { value: "immersive", label: "Inmersivo" },
-] as const;
 
 /** The plain one does not count as a style. */
 const styles = (kind: "name" | "frame" | "aura") => (plan: Plan) => String(planAllows(plan)[kind].length - 1);
@@ -118,16 +113,9 @@ function Looks({ model }: { model: Model }) {
 }
 
 function AppLight() {
-  const { update } = useSocialActions();
-  const light = useSocialSelector((s) => s.mode);
   return (
-    <Section title="La luz de la app es otra cosa" subtitle="Cambia lo que ves tú, no cómo te ven. Es gratis con cualquier plan.">
-      <Segmented
-        label="Luz de la app"
-        options={lightOptions}
-        value={light}
-        onChange={(mode) => void update((s) => ({ ...s, mode })).then((result) => !result.ok && toast.error(result.error.message))}
-      />
+    <Section title="Los efectos de la app son otra cosa" subtitle="Cambian lo que ves tú, no cómo te ven. Son gratis con cualquier plan.">
+      <Card><EffectsControl /></Card>
     </Section>
   );
 }

@@ -61,21 +61,21 @@ export const radii = {
 
 export const typography = {
   display: {
-    fontFamily: "Outfit_600SemiBold",
+    fontFamily: "Onest_700Bold",
     fontSize: 68,
     lineHeight: 70,
     letterSpacing: -3,
   },
   title: {
-    fontFamily: "Outfit_600SemiBold",
+    fontFamily: "Onest_700Bold",
     fontSize: 38,
     lineHeight: 44,
     letterSpacing: -1.4,
   },
-  heading: { fontFamily: "Figtree_600SemiBold", fontSize: 21, lineHeight: 28 },
-  body: { fontFamily: "Figtree_400Regular", fontSize: 16, lineHeight: 25 },
-  caption: { fontFamily: "Figtree_400Regular", fontSize: 13, lineHeight: 19 },
-  label: { fontFamily: "Figtree_500Medium", fontSize: 14, lineHeight: 20 },
+  heading: { fontFamily: "Onest_600SemiBold", fontSize: 21, lineHeight: 28 },
+  body: { fontFamily: "Onest_400Regular", fontSize: 16, lineHeight: 25 },
+  caption: { fontFamily: "Onest_400Regular", fontSize: 13, lineHeight: 19 },
+  label: { fontFamily: "Onest_500Medium", fontSize: 14, lineHeight: 20 },
 } as const;
 
 /** Per-mode effect budgets; these do not grant access to paid cosmetics. */

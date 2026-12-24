@@ -98,7 +98,7 @@ export function Glass({ overlay = false, radius, glow = 0, tint, border = true, 
               <View style={[StyleSheet.absoluteFill, { backgroundColor: fill }]} />
               {!!tint && <View style={[StyleSheet.absoluteFill, { backgroundColor: withAlpha(tint, 0.14) }]} />}
               <Sheen theme={theme} />
-              {theme.light === "immersive" && <Specular />}
+              {theme.light === "immersive" && theme.effects.glass && <Specular />}
               {blurred && grain && <View style={[StyleSheet.absoluteFill, grain]} />}
             </Layer>
           </View>

@@ -11,7 +11,7 @@ export const fullTheme = (space: SocialSpace): FullTheme => {
   };
 };
 
-const environment = { light: "balanced", reduceMotion: true } as const;
+const environment = { effects: { glass: true, glow: true, motion: false }, reduceMotion: true } as const;
 /** Best contrast that one ink, light or dark, reaches over every given colour. */
 const inkOver = (...colors: string[]) =>
   Math.max(...["#FFFFFF", "#0A0812"].map((ink) => Math.min(...colors.map((color) => contrastRatio(ink, color)))));

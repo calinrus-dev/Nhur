@@ -7,7 +7,7 @@ import {
   type TextMark,
 } from "@nhur/blocks";
 import { legible } from "@nhur/ui";
-import { readingRatio, useFonts, useTheme, type FontFaces, type GlowTheme } from "@/ui";
+import { readingRatio, useFontFaces, useFonts, useTheme, type FontFaces, type GlowTheme } from "@/ui";
 import { InlineText } from "./inline-text";
 import { usePageScale } from "./page-scope";
 import { refHref } from "./references";
@@ -80,7 +80,10 @@ export function richStyle(props: Record<string, unknown>, look: TextLook): TextS
       : "left",
   };
 }
+/** Asks for the letter a text was written in, when it is one that has to be loaded. */
+export const useWrittenFont = (font: unknown) => useFontFaces(font === "outfit" ? "outfit" : "base");
 export function RichText({ props }: { props: Record<string, unknown> }) {
+  useWrittenFont(props.font);
   const theme = useTheme(), fonts = useFonts(), scale = usePageScale();
   const content = String(props.content ?? ""),
     marks = Array.isArray(props.marks) ? (props.marks as TextMark[]) : [];

@@ -7,29 +7,11 @@ import { useMember, useOwnerId } from "@/data/social/selectors";
 import { useSocialActions, useSocialSelector, useSocialStore } from "@/features/social/social-context";
 import { useText } from "@/i18n";
 import { Avatar, Backdrop, BackdropPlayback, Button, Card, ColorPicker, Counter, Icon, MemberName, Press, Progress, routes, Row, Segmented, Switch, T, ThemeScope, toast, useTheme } from "@/ui";
+import { EffectsCard } from "./effects";
 
 const plainAppearance: Appearance = { frame: "none", bubble: "soft", style: "editorial", density: "comfortable", cover: "world" };
 const secondOf = (accent: string) => mixHex(accent, "#FFFFFF", 0.35);
 
-export function Light() {
-  const { update } = useSocialActions(), mode = useSocialSelector((s) => s.mode), { look: t } = useText().settings;
-  return (
-    <Card>
-      <T variant="subheading">{t.light}</T>
-      <Segmented
-        label={t.light}
-        value={mode}
-        onChange={(next) => void update((s) => ({ ...s, mode: next }))}
-        options={[
-          { value: "reduced", label: t.lights.reduced, icon: "moon" },
-          { value: "balanced", label: t.lights.balanced, icon: "sparkles" },
-          { value: "immersive", label: t.lights.immersive, icon: "wand" },
-        ]}
-      />
-      <T variant="caption" tone="muted">{t.lightLines[mode]}</T>
-    </Card>
-  );
-}
 export function Density() {
   const { update } = useSocialActions(), density = useSocialSelector((s) => s.appearance?.density ?? "comfortable"), { look: t } = useText().settings;
   return (
@@ -51,7 +33,7 @@ export function Look() {
   return (
     <>
       <Colors />
-      <Light />
+      <EffectsCard />
       <Density />
       <Card style={{ padding: 8 }}>
         <Row icon="palette" title={t.decorate} subtitle={t.decorateLine} onPress={() => router.push(routes.editProfile())} />

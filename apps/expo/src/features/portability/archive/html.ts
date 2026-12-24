@@ -36,7 +36,7 @@ const fonts: Record<string, string> = {
   serif: "Georgia,'Times New Roman',serif", fantasy: "Georgia,'Palatino Linotype',serif", mono: "ui-monospace,Menlo,Consolas,monospace", pixel: "ui-monospace,Menlo,Consolas,monospace",
 };
 export function pageLook(spec: ThemeSpec | undefined, scriptHash: string): PageLook {
-  const theme = resolveGlowTheme([spec], { light: "balanced", reduceMotion: true });
+  const theme = resolveGlowTheme([spec], { effects: { glass: true, glow: true, motion: false }, reduceMotion: true });
   const round = theme.radius.lg;
   return {
     scriptHash,

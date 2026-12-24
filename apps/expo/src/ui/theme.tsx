@@ -2,12 +2,13 @@ import { createContext, useContext, type PropsWithChildren } from "react";
 import type { SocialChannel, SocialSpace, SocialState, ThemeSpec } from "@nhur/domain";
 import { accentPalette, globalThemeSpec, resolveGlowTheme, type GlowTheme } from "@nhur/ui";
 import { useSocialSelector } from "@/features/social/social-context";
+import { useEffects } from "@/hooks/use-effects";
 import { useReading } from "@/hooks/use-reading";
 import { useReducedMotion } from "@/hooks/use-reduced-motion";
 import { strongTheme } from "./contrast";
 import { useFontFaces, type FontFaces } from "./fonts";
 
-const ThemeContext = createContext<GlowTheme>(resolveGlowTheme([], { light: "balanced", reduceMotion: true }));
+const ThemeContext = createContext<GlowTheme>(resolveGlowTheme([], { effects: { glass: true, glow: true, motion: false }, reduceMotion: true }));
 const FontContext = createContext<FontFaces>({});
 const TextScaleContext = createContext(1);
 
@@ -38,11 +39,11 @@ export function ThemeScope({
   children,
 }: PropsWithChildren<{ spaceId?: string | null; channelId?: string | null; override?: ThemeSpec }>) {
   const reduceMotion = useReducedMotion();
-  const light = useSocialSelector((s) => s.mode);
+  const { effects } = useEffects();
   const personal = useSocialSelector((s) => (spaceId ? undefined : personalTheme(s)));
   const space = useSocialSelector((s) => (spaceId ? s.spaces.find((item) => item.id === spaceId) : undefined));
   const channel = useSocialSelector((s) => (channelId ? s.channels.find((item) => item.id === channelId) : undefined));
-  const theme = resolveGlowTheme([personal, spaceTheme(space), channelTheme(channel), override], { light, reduceMotion });
+  const theme = resolveGlowTheme([personal, spaceTheme(space), channelTheme(channel), override], { effects, reduceMotion });
   return <ThemeProvider theme={theme}>{children}</ThemeProvider>;
 }
 /**

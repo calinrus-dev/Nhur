@@ -11,9 +11,10 @@ import { MyMeasures } from "@/features/governance";
 import { StreakFlame } from "@/features/rewards/flame";
 import { daysText } from "@/features/rewards/streaks";
 import { useVisits } from "@/features/rewards/use-visits";
-import { useSocialActions, useSocialSelector } from "@/features/social/social-context";
+import { EffectsControl } from "@/features/settings/effects";
+import { useSocialSelector } from "@/features/social/social-context";
 import { useText } from "@/i18n";
-import { AvatarStack, durations, easeOut, Glass, Icon, MemberAvatar, MemberName, Press, routes, Row, Segmented, springs, T, useTheme } from "@/ui";
+import { AvatarStack, durations, easeOut, Glass, Icon, MemberAvatar, MemberName, Press, routes, Row, springs, T, useTheme } from "@/ui";
 import { openStatus } from "./status-sheet";
 
 const useDrawer = create<{ open: boolean }>(() => ({ open: false }));
@@ -119,12 +120,11 @@ function Drawer({ open, onGone }: { open: boolean; onGone: () => void }) {
 }
 
 function Panel() {
-  const theme = useTheme(), router = useRouter(), { update } = useSocialActions();
+  const theme = useTheme(), router = useRouter();
   const ownerId = useOwnerId(), me = useMember(ownerId);
   const masks = useSocialSelector((s) => (s.masks ?? []).filter((mask) => mask.ownerId === s.ownerId && !mask.archived));
   const status = useSocialSelector((s) => s.profile.card?.status), presence = useSocialSelector((s) => s.privacy?.status ?? "online");
-  const mode = useSocialSelector((s) => s.mode);
-  const { streak, done, visits } = useVisits(), { presence: presenceNames } = useText().shell;
+  const { streak, done, visits } = useVisits(), { shell: { presence: presenceNames }, settings: { effects } } = useText();
   const go = (href: Href) => {
     close();
     router.push(href);
@@ -162,13 +162,8 @@ function Panel() {
           {line("sparkles", "Glow", routes.glow())}
         </View>
         <View style={{ gap: 8 }}>
-          <T variant="label" tone="muted">Nivel de luz</T>
-          <Segmented
-            label="Nivel de luz"
-            value={mode}
-            onChange={(next) => void update((state) => ({ ...state, mode: next }))}
-            options={[{ value: "reduced", label: "Calma" }, { value: "balanced", label: "Equilibrio" }, { value: "immersive", label: "Inmersivo" }]}
-          />
+          <T variant="label" tone="muted">{effects.title}</T>
+          <EffectsControl />
         </View>
       </ScrollView>
       <View style={{ paddingHorizontal: 8, paddingTop: 6, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme.lineStrong }}>

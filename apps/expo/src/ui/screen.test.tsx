@@ -16,7 +16,7 @@ jest.mock("expo-blur", () => ({ BlurView: () => null, BlurTargetView: ({ childre
 jest.mock("expo-router", () => ({ useFocusEffect: jest.requireActual<typeof import("react")>("react").useEffect, useIsFocused: () => true, useRouter: () => ({}) }));
 jest.mock("expo-router/head", () => () => null);
 jest.mock("react-native-safe-area-context", () => ({ useSafeAreaInsets: () => ({ top: 0, right: 0, bottom: 0, left: 0 }) }));
-jest.mock("@/hooks/use-device-prefs", () => ({ useDevicePrefs: () => null }));
+jest.mock("@/hooks/use-device-prefs", () => ({ useDevicePrefs: () => null, useDevicePrefsReady: () => true }));
 jest.mock("@/features/social/social-context", () => ({ useSocialSelector: (read: (state: SocialState) => unknown) => read(mockState) }));
 jest.mock("./icon", () => ({ Icon: () => null }));
 jest.mock("./backdrop", () => ({ Backdrop: () => null, BackdropPlayback: ({ children }: { children: ReactNode }) => children }));

@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { AppState } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { create } from "zustand";
+import type { Effects } from "@nhur/ui";
 import { useSocialSelector, useSocialStatus } from "@/features/social/social-context";
 
 /** Choices and marks of this account on this device. They never travel to the server. */
@@ -18,6 +19,8 @@ export interface DevicePrefs {
   banners: boolean;
   /** Notices with the app closed. Null until the question is answered. */
   push: boolean | null;
+  /** Null until this person chooses: meanwhile the device decides. */
+  effects: Effects | null;
   textSize: "normal" | "large" | "largest";
   /** Stronger lines and secondary text. */
   contrast: boolean;
@@ -28,7 +31,7 @@ export interface DevicePrefs {
   mapSeen: boolean;
 }
 const initial: DevicePrefs = {
-  lastActive: 0, since: null, noticesReadUntil: "", noticesFrom: "", noticesRead: [], banners: true, push: null, textSize: "normal", contrast: false, visitedDays: [], protectedDays: [], mapSeen: false,
+  lastActive: 0, since: null, noticesReadUntil: "", noticesFrom: "", noticesRead: [], banners: true, push: null, effects: null, textSize: "normal", contrast: false, visitedDays: [], protectedDays: [], mapSeen: false,
 };
 const FIRST_NEWS_MS = 3 * 86_400_000;
 const AWAY_MS = 30 * 60_000;

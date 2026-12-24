@@ -73,7 +73,7 @@ La base es una interfaz sólida, sin transparencias ni luz, que ya tiene que ser
 - Brillos: neón, halos, auras y luz de los ambientes. Se pueden llevar con cristal o sobre superficies sólidas.
 - Movimiento: fondos animados, partículas y transiciones vistosas. Lo que explica un gesto se queda, más corto.
 
-Hoy hay un solo ajuste con tres niveles que une brillos y movimiento, y el cristal lo pone el tema de cada Entorno. Calma, Equilibrio e Inmersivo pasan a ser combinaciones hechas de los tres controles, más una sólida. Manda la persona: un Entorno propone su aspecto y no puede encender lo que alguien ha apagado. Las ocho combinaciones se ven bien y pasan el contraste.
+Hecho el 24 de diciembre de 2026: los tres se encienden por separado en Ajustes, con Sólida, Calma, Equilibrio e Inmersivo como combinaciones con nombre. Manda la persona: un Entorno propone su aspecto y no puede encender lo que alguien ha apagado. Las ocho combinaciones pasan el contraste de texto en los 24 temas, con una prueba automática. La letra de Nhur ya es Onest y cada Entorno conserva la que eligió para sus títulos; las de los ambientes nuevos piden una migración, porque el servidor comprueba la lista. Falta bajar los efectos con ahorro de batería o el teléfono caliente, y medirlos.
 
 Rendimiento, con cifras de un teléfono modesto y del de prueba:
 
