@@ -46,7 +46,7 @@ These are the ones a review will ask about:
 - **Prototypes say so.** If something is only simulated, the interface and the documentation have to make it clear.
 - **Expo SDK 57.** Read the [documentation for that version](https://docs.expo.dev/versions/v57.0.0/); older examples often no longer apply.
 
-[AGENTS.md](AGENTS.md) has the short version for coding assistants. You can use one. You answer for what you send, so read it and test it first.
+[AGENTS.md](AGENTS.md) has the short version for coding assistants. You can use one. You answer for what you send, so read it and test it first. Do not add `Co-Authored-By:` trailers or `Generated with ...` footers (keep only `Signed-off-by:` from `git commit -s`); when an AI model materially contributes to a PR, end the description with one line naming the exact model (`AI: <exact model>`, e.g. `AI: Claude Opus 5.6`).
 
 ## Before opening a pull request
 
