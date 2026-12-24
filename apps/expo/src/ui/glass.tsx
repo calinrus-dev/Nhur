@@ -1,7 +1,7 @@
 import { createContext, useContext, type PropsWithChildren, type RefObject } from "react";
 import { Platform, StyleSheet, View, type StyleProp, type ViewProps, type ViewStyle } from "react-native";
 import Animated, { useAnimatedStyle, type SharedValue } from "react-native-reanimated";
-import { BlurView } from "expo-blur";
+import { BlurTargetView, BlurView } from "expo-blur";
 import { GlassView, isGlassEffectAPIAvailable } from "expo-glass-effect";
 import { create } from "zustand";
 import { withAlpha, type GlowTheme } from "@nhur/ui";
@@ -10,9 +10,21 @@ import { gradient } from "./gradient";
 import { useTheme } from "./theme";
 
 type Target = RefObject<View | null>;
-/** View that Android blurs. Overlays inside a screen use it, floating ones use the visible screen. */
-export const GlassTargetContext = createContext<Target | null>(null);
+/** View that Android blurs: the content of the screen for its bars, the visible screen for floating layers and nothing inside that content. */
+export const GlassTargetContext = createContext<Target | "stage" | null>("stage");
 export const useGlassStage = create<{ target: Target | null }>(() => ({ target: null }));
+
+/**
+ * What the glass drawn over it blurs. Glass inside it stays dense on Android: a view that blurs one of its own parents
+ * draws itself without end and takes the app down.
+ */
+export function GlassTarget({ target, style, children }: PropsWithChildren<{ target: Target; style?: StyleProp<ViewStyle> }>) {
+  return (
+    <GlassTargetContext.Provider value={null}>
+      <BlurTargetView ref={target} style={style}>{children}</BlurTargetView>
+    </GlassTargetContext.Provider>
+  );
+}
 
 export const glowShadow = (theme: GlowTheme, amount: number, color = theme.accent) => {
   if (amount * theme.glow <= 0) return "";
@@ -23,7 +35,12 @@ const lift = (theme: GlowTheme) => `0 14px 38px rgba(0, 0, 0, ${theme.scheme ===
 
 const liquid = Platform.OS === "ios" && isGlassEffectAPIAvailable();
 /** Blur needs Android 12. Before it, overlays use a denser fill instead. */
-const canBlur = Platform.OS !== "android" || Number(Platform.Version) >= 31;
+const supportsBlur = Platform.OS !== "android" || Number(Platform.Version) >= 31;
+/** Only Android needs to be told what is behind. The others find it on their own, also inside the content. */
+function useCanBlur() {
+  const target = useContext(GlassTargetContext);
+  return supportsBlur && (Platform.OS !== "android" || target !== null);
+}
 /** Static noise that keeps large blurred areas from looking like plastic. Browsers cache the tile once. */
 const grain =
   Platform.OS === "web"
@@ -59,7 +76,7 @@ export interface GlassProps extends ViewProps {
 }
 /** The material of the app: tinted fill, light from above, fine edge and an optional halo. */
 export function Glass({ overlay = false, radius, glow = 0, tint, border = true, solid = false, lit, presence, style, children, ...props }: PropsWithChildren<GlassProps>) {
-  const theme = useTheme();
+  const theme = useTheme(), canBlur = useCanBlur();
   const borderRadius = radius ?? theme.radius.lg;
   const shape: ViewStyle = { borderRadius, borderCurve: "continuous" };
   const blurred = overlay && !solid && theme.glassBlur > 0;
@@ -102,7 +119,7 @@ function Fading({ presence, style, children }: PropsWithChildren<{ presence: Sha
 }
 /** The whole screen going dark behind something that asks for attention, and out of focus where the device and the theme can. */
 export function Dim() {
-  const theme = useTheme();
+  const theme = useTheme(), canBlur = useCanBlur();
   return (
     <View style={StyleSheet.absoluteFill}>
       {theme.glassBlur > 0 && canBlur && <Blur theme={theme} />}
@@ -150,7 +167,7 @@ function Blur({ theme, presence }: { theme: GlowTheme; presence?: SharedValue<nu
   return (
     <Layer presence={presence}>
       <BlurView
-        blurTarget={screenTarget ?? stageTarget ?? undefined}
+        blurTarget={(screenTarget === "stage" ? stageTarget : screenTarget) ?? undefined}
         blurMethod="dimezisBlurViewSdk31Plus"
         intensity={theme.glassBlur}
         tint={theme.scheme}

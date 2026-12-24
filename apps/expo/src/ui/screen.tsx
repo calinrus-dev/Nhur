@@ -1,6 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type PropsWithChildren, type ReactNode } from "react";
 import { Platform, StyleSheet, View, type NativeScrollEvent, type NativeSyntheticEvent, type StyleProp, type ViewStyle } from "react-native";
-import { BlurTargetView } from "expo-blur";
 import { useFocusEffect, useIsFocused, useRouter, type Href } from "expo-router";
 import Head from "expo-router/head";
 import { StatusBar } from "expo-status-bar";
@@ -10,7 +9,7 @@ import type { ThemeSpec } from "@nhur/domain";
 import { useViewportWidth } from "@/hooks/use-viewport-width";
 import { Backdrop, BackdropPlayback } from "./backdrop";
 import { IconButton } from "./button";
-import { Glass, GlassTargetContext, useGlassStage, Veil } from "./glass";
+import { Glass, GlassTarget, GlassTargetContext, useGlassStage, Veil } from "./glass";
 import { LightSweep, ScrollLightContext } from "./glow";
 import { T } from "./text";
 import { ThemeScope, useTheme } from "./theme";
@@ -131,7 +130,7 @@ function ScreenBody({ title, header, sticky, footer, dock = false, scroll = true
         <View role="main" onLayout={(event) => setWidth(event.nativeEvent.layout.width)} style={{ flex: 1, overflow: "hidden" }}>
           {/* The Tab key follows the order of the page. On phones the glass needs what it blurs to be there first. */}
           {web && topBars}
-          <BlurTargetView ref={target} style={{ flex: 1 }}>
+          <GlassTarget target={target} style={{ flex: 1 }}>
             <BackdropPlayback playing={focused}>
               <Backdrop />
             </BackdropPlayback>
@@ -152,7 +151,7 @@ function ScreenBody({ title, header, sticky, footer, dock = false, scroll = true
             ) : (
               <View style={[{ flex: 1, minHeight: 0 }, contentStyle]}>{children}</View>
             )}
-          </BlurTargetView>
+          </GlassTarget>
           {!web && topBars}
           <GlassTargetContext.Provider value={target}>
             {footer ? footerHeight > 0 && <Veil height={footerHeight + VEIL} /> : dock && !wide && <Veil height={bottom + VEIL} />}

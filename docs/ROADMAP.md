@@ -12,7 +12,7 @@ Decidido el 24 de diciembre de 2026. Nhur es una red social de código abierto p
 
 Una sola cola. Cada tanda se prueba en un teléfono antes de empezar la siguiente, y lo que se decide en una no se rehace en otra.
 
-1. **El cierre al abrir Perfil en Android.** En un teléfono con Android 17, tocar Perfil cierra la app. El registro da un desbordamiento de pila en `RenderThread`, con `RenderNode::prepareTree` llamándose a sí mismo. Encaja con un cristal que desenfoca un contenedor donde está él mismo; falta confirmarlo. Se mira en `apps/expo/src/ui/glass.tsx` y en el `BlurTargetView` de `screen.tsx`. Aceptación: veinte aperturas seguidas de Perfil sin cierres, en ese teléfono.
+1. **El cierre al abrir Perfil en Android.** En un teléfono con Android 17, tocar Perfil cierra la app. Era el botón de cristal de la portada, que desenfocaba el contenedor donde está él mismo y se dibujaba sin fin. Corregido en `apps/expo/src/ui/glass.tsx` para toda la app; falta probarlo en el teléfono con un APK nuevo. Aceptación: veinte aperturas seguidas de Perfil sin cierres, en ese teléfono.
 2. **Maquetas.** Dos o tres formas de navegar, con la portada de un Entorno, un chat y un perfil, para elegir una. De aquí salen también la base sólida, las letras y dos ambientes de muestra. No se escribe código de la app hasta elegir.
 3. **Cimientos.** La navegación elegida, los textos en catálogo con español e inglés, la base sólida con cristal, brillos y movimiento por separado, la tipografía, los tamaños de letra y de pantalla, los gestos, la vibración y las animaciones comunes. Todo lo demás se apoya aquí.
 4. **Lo de cada día.** Global, la portada de un Entorno, el chat, los avisos y el perfil con sus apartados, con deslizar y mantener pulsado.
