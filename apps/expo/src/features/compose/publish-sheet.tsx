@@ -110,12 +110,12 @@ function PlacePicker({ draft, onChange }: { draft: EntryDraft; onChange: (values
   return (
     <View style={{ gap: 10 }}>
       <ScrollRow label="Entorno" bleed={20} gap={4}>
-        <Press role="radio" label="Global" selected={!draft.spaceId} haptic="select" onPress={() => go(null)} style={tile(!draft.spaceId)}>
+        <Press role="radio" label="Global" selected={!draft.spaceId} onPress={() => go(null)} style={tile(!draft.spaceId)}>
           <View style={{ width: 50, height: 50, borderRadius: 17, borderCurve: "continuous", alignItems: "center", justifyContent: "center", backgroundColor: theme.washStrong }}><Icon name="global" size={25} color={theme.accentInk} /></View>
           <T variant="caption" weight="medium" align="center">Global</T>
         </Press>
         {spaces.map((space) => (
-          <Press key={space.id} role="radio" label={space.name} selected={draft.spaceId === space.id} haptic="select" onPress={() => go(space.id)} style={tile(draft.spaceId === space.id)}>
+          <Press key={space.id} role="radio" label={space.name} selected={draft.spaceId === space.id} onPress={() => go(space.id)} style={tile(draft.spaceId === space.id)}>
             <SpaceIcon space={space} size={50} />
             <T variant="caption" weight="medium" align="center" numberOfLines={2}>{space.name}</T>
           </Press>

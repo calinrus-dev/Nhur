@@ -56,7 +56,7 @@ export const settings: Catalog["settings"] = {
   },
   accessibility: {
     size: "Text size",
-    sizes: { normal: "Normal", large: "Large", largest: "Largest" },
+    sizes: { normal: "Normal", large: "Large", largest: "Larger", huge: "Huge" },
     sizeSample: "This is how messages, Entries and the rest of the app will read.",
     contrast: "High contrast",
     contrastLine: "Stronger text and lines, plain backgrounds and no glass",

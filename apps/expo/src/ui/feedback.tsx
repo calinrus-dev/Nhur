@@ -19,7 +19,7 @@ import { Portal } from "./overlay";
 import { Press } from "./press";
 import { Sheet } from "./sheet";
 import { T } from "./text";
-import { useTheme } from "./theme";
+import { useLetterScale, useTheme } from "./theme";
 
 // ── Toasts ──────────────────────────────────────────────────────────────────
 interface ToastMessage { id: number; text: string; tone: "info" | "success" | "error"; action?: { label: string; run: () => void } }
@@ -212,9 +212,10 @@ export interface RowProps {
   disabled?: boolean;
 }
 export function Row({ title, subtitle, icon, left, right, onPress, onLongPress, danger = false, selected, disabled }: RowProps) {
-  const theme = useTheme();
+  // With large letters what goes at the end moves under the text instead of squeezing it.
+  const theme = useTheme(), large = useLetterScale() >= 1.3;
   const ink = danger ? theme.danger : theme.ink;
-  const style: ViewStyle = { flexDirection: "row", alignItems: "center", gap: 13, minHeight: 54, paddingVertical: 8, paddingHorizontal: 12, borderRadius: theme.radius.md, ...(selected ? { backgroundColor: theme.wash } : {}) };
+  const style: ViewStyle = { flexDirection: "row", flexWrap: large && right ? "wrap" : "nowrap", alignItems: "center", gap: 13, minHeight: 54, paddingVertical: 8, paddingHorizontal: 12, borderRadius: theme.radius.md, ...(selected ? { backgroundColor: theme.wash } : {}) };
   const body = (
     <>
       {left ?? (icon && (
@@ -222,9 +223,9 @@ export function Row({ title, subtitle, icon, left, right, onPress, onLongPress, 
           <Icon name={icon} size={19} color={danger ? theme.danger : theme.accentInk} />
         </View>
       ))}
-      <View style={{ flex: 1, minWidth: 0, gap: 1 }}>
-        <T variant="label" color={ink} numberOfLines={1}>{title}</T>
-        {!!subtitle && <T variant="caption" tone="muted" numberOfLines={2}>{subtitle}</T>}
+      <View style={[{ flex: 1, minWidth: 0, gap: 1 }, large && !!right && { flexBasis: "60%" }]}>
+        <T variant="label" color={ink} numberOfLines={large ? undefined : 3}>{title}</T>
+        {!!subtitle && <T variant="caption" tone="muted" numberOfLines={large ? undefined : 4}>{subtitle}</T>}
       </View>
       {right === undefined ? onPress && <Icon name="chevronRight" size={18} color={theme.inkFaint} /> : right}
     </>

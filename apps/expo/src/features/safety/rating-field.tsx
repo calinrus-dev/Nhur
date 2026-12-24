@@ -41,7 +41,7 @@ export function RatingField({ value, onChange, floor, title = "Para quién es", 
     change({ ...own, reasons: own.reasons.includes(reason) ? own.reasons.filter((item) => item !== reason) : [...own.reasons, reason] });
   return (
     <View style={{ borderRadius: theme.radius.md, borderCurve: "continuous", borderWidth: 1, borderColor: theme.line, backgroundColor: theme.glassFill }}>
-      <Press label={`${title}: ${isPlainRating(shown) ? "para todos" : ratingText(shown)}`} expanded={open} haptic="select" pressScale={0.99} onPress={() => setOpen(!open)} style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 8 }}>
+      <Press label={`${title}: ${isPlainRating(shown) ? "para todos" : ratingText(shown)}`} expanded={open} pressScale={0.99} onPress={() => setOpen(!open)} style={{ minHeight: 56, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 14, paddingVertical: 8 }}>
         <Icon name="shield" size={20} color={theme.accentInk} />
         <View style={{ flex: 1, minWidth: 0 }}>
           <T variant="label">{title}</T>

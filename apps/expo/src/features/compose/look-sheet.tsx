@@ -74,7 +74,7 @@ function LookForm() {
         <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 2 }}>
           <IconButton icon="ban" label="Sin icono" selected={!look.icon} onPress={() => save({ icon: undefined })} />
           {emojis.map((icon) => (
-            <Press key={icon} label={`Icono ${icon}`} selected={look.icon === icon} haptic="select" onPress={() => save({ icon })} style={{ width: 42, height: 42, alignItems: "center", justifyContent: "center", borderRadius: theme.radius.sm, backgroundColor: look.icon === icon ? theme.washStrong : "transparent" }}>
+            <Press key={icon} label={`Icono ${icon}`} selected={look.icon === icon} onPress={() => save({ icon })} style={{ width: 42, height: 42, alignItems: "center", justifyContent: "center", borderRadius: theme.radius.sm, backgroundColor: look.icon === icon ? theme.washStrong : "transparent" }}>
               <T style={{ fontSize: 23, lineHeight: 30 }}>{icon}</T>
             </Press>
           ))}
@@ -99,7 +99,7 @@ function PaperCard({ name, style, selected, onPress }: { name: string; style: Pa
   const theme = useTheme(), look = pageTheme(theme, style);
   return (
     <ThemeProvider theme={look}>
-      <Press label={`Papel ${name}`} selected={selected} haptic="select" onPress={onPress} style={{ width: 96, height: 104, padding: 11, gap: 6, justifyContent: "flex-end", borderRadius: theme.radius.md, borderCurve: "continuous", borderWidth: 2, borderColor: selected ? theme.accent : theme.line, backgroundColor: look.canvas }}>
+      <Press label={`Papel ${name}`} selected={selected} onPress={onPress} style={{ width: 96, height: 104, padding: 11, gap: 6, justifyContent: "flex-end", borderRadius: theme.radius.md, borderCurve: "continuous", borderWidth: 2, borderColor: selected ? theme.accent : theme.line, backgroundColor: look.canvas }}>
         <T variant="title" accessibilityRole="none" color={look.accentInk}>{style.icon ?? "Aa"}</T>
         <T variant="caption" weight="medium" color={look.ink} numberOfLines={1}>{name}</T>
       </Press>

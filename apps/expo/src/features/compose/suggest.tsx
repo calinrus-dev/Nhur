@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "re
 import { Platform, ScrollView, View, type ViewProps } from "react-native";
 import Animated, { FadeInDown } from "react-native-reanimated";
 import { useOwnBlocks } from "@/features/packs/own-blocks";
-import { Avatar, Glass, haptics, Icon, Picture, Press, T, useTheme, useWide, type IconName } from "@/ui";
+import { Avatar, Glass, Icon, Picture, Press, T, useTheme, useWide, type IconName } from "@/ui";
 import { useKindsHere } from "./block-body";
 import { kindGroups, kindInfo, plain, searchKinds } from "./block-kinds";
 import { dismissMenu, mention, openMenu, targetKey, useCompose, useComposer, type OpenMenu } from "./composer";
@@ -72,7 +72,7 @@ function OptionList({ options }: { options: Option[] }) {
                 focusable={false}
                 pressScale={0.985}
                 hoverStyle={{ backgroundColor: theme.fill }}
-                onPress={() => { haptics.select(); option.take(); }}
+                onPress={option.take}
                 style={{ minHeight: ROW, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 10, borderRadius: theme.radius.sm, backgroundColor: index === at ? theme.wash : "transparent" }}
               >
                 {option.left ?? <View style={{ width: 28, alignItems: "center" }}><Icon name={option.icon} size={19} color={theme.accentInk} /></View>}

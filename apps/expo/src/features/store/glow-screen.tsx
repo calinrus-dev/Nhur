@@ -6,7 +6,7 @@ import type { MemberView } from "@nhur/domain";
 import { useMember, useOwnerId } from "@/data/social/selectors";
 import { LookSheet } from "@/features/profile/look-picker";
 import { useSocialStatus } from "@/features/social/social-context";
-import { Button, Card, celebrate, FooterBar, Glass, Icon, Screen, ScreenHeader, Section, Segmented, Sheet, T, toast, useTheme, useWide } from "@/ui";
+import { Button, Card, celebrate, FooterBar, Glass, Icon, Screen, ScreenHeader, Section, Segmented, Sheet, T, toast, useLetterScale, useTheme, useWide } from "@/ui";
 import { EffectsControl } from "@/features/settings/effects";
 import { dressed, ListPreview, MessagePreview, ProfilePreview, type Model } from "./pieces";
 import { planAllows, planInfo, planLook, planOrder, useActivatePlan, type Plan } from "./plans";
@@ -152,14 +152,15 @@ function Transformation({ before, after }: { before: Model; after: Model }) {
 
 function Comparison({ highlight }: { highlight: Plan }) {
   const theme = useTheme();
-  const cell = (plan: Plan) => ({ width: 62, alignItems: "center", justifyContent: "center", alignSelf: "stretch", paddingVertical: 10, backgroundColor: plan === highlight ? theme.wash : "transparent" }) as const;
+  const letters = useLetterScale();
+  const cell = (plan: Plan) => ({ width: Math.round(62 * Math.min(letters, 1.35)), alignItems: "center", justifyContent: "center", alignSelf: "stretch", paddingVertical: 10, backgroundColor: plan === highlight ? theme.wash : "transparent" }) as const;
   return (
     <Glass solid style={{ paddingHorizontal: 12, paddingVertical: 4, overflow: "hidden" }}>
       <View aria-hidden style={{ flexDirection: "row", alignItems: "center" }}>
         <View style={{ flex: 1 }} />
         {planOrder.map((plan) => (
           <View key={plan} style={cell(plan)}>
-            <T variant="caption" weight="semibold" tone={plan === highlight ? "ink" : "muted"} numberOfLines={1}>{planInfo[plan].name}</T>
+            <T variant="caption" weight="semibold" tone={plan === highlight ? "ink" : "muted"} align="center">{planInfo[plan].name}</T>
           </View>
         ))}
       </View>
@@ -176,7 +177,7 @@ function Comparison({ highlight }: { highlight: Plan }) {
             return (
               <View key={plan} style={cell(plan)}>
                 {typeof value === "string" ? (
-                  <T variant="callout" weight="semibold" align="center" numberOfLines={1}>{value}</T>
+                  <T variant="callout" weight="semibold" align="center">{value}</T>
                 ) : (
                   <Icon name={value ? "check" : "minus"} size={18} color={value ? theme.success : theme.inkFaint} />
                 )}

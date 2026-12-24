@@ -54,13 +54,13 @@ export function Toolbar({ onAdd, onLink, onPaint }: { onAdd: () => void; onLink:
                 {format ? (
                   <ScrollRow label="Formato" bleed={0} gap={0}>
                     {format.isText && <IconButton icon="type" label="Estilo de texto" selected={open === "style"} onPress={() => toggle("style")} />}
-                    {marks.map(({ key, label }) => <IconButton key={key} icon={key} label={label} selected={format[key]} haptic="select" onPress={() => toggleMark(composer, key)} />)}
+                    {marks.map(({ key, label }) => <IconButton key={key} icon={key} label={label} selected={format[key]} onPress={() => toggleMark(composer, key)} />)}
                     <IconButton icon="link" label="Enlace" selected={!!format.link} onPress={onLink} />
                     <Press label="Color" selected={open === "color"} onPress={() => toggle("color")} style={s.tool}>
                       <View style={{ width: 20, height: 20, borderRadius: 10, borderWidth: 2, borderColor: theme.ink, backgroundColor: format.color ?? theme.ink }} />
                     </Press>
                     {format.isText && (
-                      <Press label={`Alineado ${alignNames[format.align]}`} hint="Cambia la alineación" haptic="select" onPress={() => setLook(composer, { align: aligns[(aligns.indexOf(format.align) + 1) % aligns.length] })} style={s.tool}>
+                      <Press label={`Alineado ${alignNames[format.align]}`} hint="Cambia la alineación" onPress={() => setLook(composer, { align: aligns[(aligns.indexOf(format.align) + 1) % aligns.length] })} style={s.tool}>
                         <AlignGlyph align={format.align} color={theme.ink} />
                       </Press>
                     )}
@@ -69,11 +69,11 @@ export function Toolbar({ onAdd, onLink, onPaint }: { onAdd: () => void; onLink:
                 ) : active && kind ? (
                   <ScrollRow label="Bloque" bleed={0} gap={0}>
                     <Chip icon={kindInfo[kind].icon} onPress={() => composer.openPanel("menu", active)} style={{ alignSelf: "center", marginHorizontal: 4 }}>{kindInfo[kind].label}</Chip>
-                    <IconButton icon="up" label="Subir bloque" haptic="select" onPress={() => composer.nudge(active, -1)} />
-                    <IconButton icon="down" label="Bajar bloque" haptic="select" onPress={() => composer.nudge(active, 1)} />
+                    <IconButton icon="up" label="Subir bloque" onPress={() => composer.nudge(active, -1)} />
+                    <IconButton icon="down" label="Bajar bloque" onPress={() => composer.nudge(active, 1)} />
                     <IconButton icon="trash" label="Eliminar bloque" onPress={() => composer.remove(active)} />
                   </ScrollRow>
-                ) : <T variant="callout" tone="muted" style={{ paddingHorizontal: 8 }} numberOfLines={1}>Imágenes, listas, tablas…</T>}
+                ) : <T variant="callout" tone="muted" style={{ paddingHorizontal: 8 }}>Imágenes, listas, tablas…</T>}
               </View>
               <IconButton icon="undo" label="Deshacer" disabled={!undo} onPress={composer.undo} />
               <IconButton icon="redo" label="Rehacer" disabled={!redo} onPress={composer.redo} />
@@ -97,8 +97,8 @@ function PickedBar({ count, onPaint }: { count: number; onPaint: () => void }) {
       <T variant="label" weight="semibold" numberOfLines={1} accessibilityLiveRegion="polite" style={{ paddingHorizontal: 4 }}>{count}</T>
       <View style={{ flex: 1, minWidth: 0 }}>
         <ScrollRow label="Acciones de los bloques elegidos" bleed={0} gap={0}>
-          <IconButton icon="up" label="Subir" haptic="select" onPress={() => composer.movePicked(-1)} />
-          <IconButton icon="down" label="Bajar" haptic="select" onPress={() => composer.movePicked(1)} />
+          <IconButton icon="up" label="Subir" onPress={() => composer.movePicked(-1)} />
+          <IconButton icon="down" label="Bajar" onPress={() => composer.movePicked(1)} />
           <IconButton icon="palette" label="Convertir y colorear" onPress={onPaint} />
           <IconButton icon="layers" label="Guardar en un desplegable" onPress={() => composer.foldPicked()} />
           <IconButton icon="copy" label="Copiar" onPress={() => void copyPicked(composer)} />
@@ -140,11 +140,11 @@ export function Swatches({ value, label, colors = palette, onChange, onMore }: {
   const theme = useTheme(), current = value?.toUpperCase();
   return (
     <ScrollRow label={label} bleed={12}>
-      <Press label="Sin color" selected={!current} haptic="select" onPress={() => onChange(undefined)} style={[s.swatch, { borderColor: current ? theme.line : theme.ink }]}>
+      <Press label="Sin color" selected={!current} onPress={() => onChange(undefined)} style={[s.swatch, { borderColor: current ? theme.line : theme.ink }]}>
         <Icon name="ban" size={18} color={theme.inkMuted} />
       </Press>
       {[...new Set([theme.accent, theme.accentAlt, ...colors].map((color) => color.toUpperCase()))].map((color) => (
-        <Press key={color} label={`Usar ${color}`} selected={current === color} haptic="select" onPress={() => onChange(color)} style={[s.swatch, { backgroundColor: color, borderColor: current === color ? theme.ink : "rgba(0, 0, 0, 0.12)" }]} />
+        <Press key={color} label={`Usar ${color}`} selected={current === color} onPress={() => onChange(color)} style={[s.swatch, { backgroundColor: color, borderColor: current === color ? theme.ink : "rgba(0, 0, 0, 0.12)" }]} />
       ))}
       {onMore && <Button size="sm" variant="ghost" icon="palette" onPress={onMore}>Otro</Button>}
     </ScrollRow>

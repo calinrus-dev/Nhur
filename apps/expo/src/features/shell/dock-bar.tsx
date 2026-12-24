@@ -68,7 +68,6 @@ export function DockBar({ items, onCreate, label }: { items: DockItem[]; onCreat
               label={item.news ? `${item.label}, ${item.news}` : item.label}
               role="tab"
               selected={item.active}
-              haptic="select"
               pressScale={0.88}
               hint={item.hint}
               onPress={item.onPress}
@@ -87,7 +86,6 @@ export function DockBar({ items, onCreate, label }: { items: DockItem[]; onCreat
             <View key="create" style={{ flex: 1, alignItems: "center" }}>
               <Press
                 label="Crear"
-                haptic="press"
                 pressScale={0.86}
                 onPress={onCreate}
                 style={[

@@ -119,7 +119,7 @@ export function StepRow({ step, alone, onToggle }: { step: PlanStep; alone: bool
   const style = { minHeight: 52, flexDirection: "row", alignItems: "center", gap: 13, paddingVertical: 7, paddingHorizontal: 12, borderRadius: theme.radius.md } as const;
   if (alone || step.problem) return <View style={style}>{body}</View>;
   return (
-    <Press role="checkbox" label={[step.label, step.detail, replaces, step.warning].filter(Boolean).join(". ")} selected={on} haptic="select" pressScale={0.99} hoverStyle={{ backgroundColor: theme.fill }} onPress={onToggle} style={style}>
+    <Press role="checkbox" label={[step.label, step.detail, replaces, step.warning].filter(Boolean).join(". ")} selected={on} pressScale={0.99} hoverStyle={{ backgroundColor: theme.fill }} onPress={onToggle} style={style}>
       {body}
       <Icon name={on ? "squareCheck" : "square"} size={21} color={on ? theme.accentInk : theme.inkFaint} />
     </Press>

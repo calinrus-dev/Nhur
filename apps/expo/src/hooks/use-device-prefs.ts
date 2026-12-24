@@ -21,7 +21,7 @@ export interface DevicePrefs {
   push: boolean | null;
   /** Null until this person chooses: meanwhile the device decides. */
   effects: Effects | null;
-  textSize: "normal" | "large" | "largest";
+  textSize: "normal" | "large" | "largest" | "huge";
   /** Stronger lines and secondary text. */
   contrast: boolean;
   /** Days of the calendar, and those covered by the streak protector. */

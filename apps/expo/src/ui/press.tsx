@@ -23,7 +23,8 @@ export interface PressProps {
   busy?: boolean;
   /** Size while pressed. 1 keeps it still, for full-width rows. */
   pressScale?: number;
-  haptic?: keyof typeof haptics | false;
+  /** Only for what changes something: sending, reacting, checking in, turning a switch. Moving around stays silent. */
+  haptic?: keyof typeof haptics;
   hitSlop?: number | Insets;
   style?: StyleProp<ViewStyle>;
   hoverStyle?: StyleProp<ViewStyle>;
@@ -80,7 +81,7 @@ export function Press({
   expanded,
   busy,
   pressScale = 0.955,
-  haptic = "tap",
+  haptic,
   hitSlop,
   style,
   hoverStyle,

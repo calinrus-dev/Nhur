@@ -95,7 +95,7 @@ function Look({ draft, set }: PartProps) {
           <T variant="label" tone="muted">Forma</T>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
             {roleShapes.map((shape) => (
-              <Press key={shape} label={`Forma: ${shapeNames[shape]}`} selected={look.shape === shape} haptic="select" onPress={() => set({ shape })} style={{ flexGrow: 1, flexBasis: "28%", alignItems: "center", gap: 6, paddingVertical: 10, borderRadius: theme.radius.md, borderWidth: 1.5, borderColor: look.shape === shape ? theme.accentInk : theme.line }}>
+              <Press key={shape} label={`Forma: ${shapeNames[shape]}`} selected={look.shape === shape} onPress={() => set({ shape })} style={{ flexGrow: 1, flexBasis: "28%", alignItems: "center", gap: 6, paddingVertical: 10, borderRadius: theme.radius.md, borderWidth: 1.5, borderColor: look.shape === shape ? theme.accentInk : theme.line }}>
                 <RoleCrest role={{ ...draft, shape, glow: false }} size={40} />
                 <T variant="micro" tone={look.shape === shape ? "ink" : "muted"}>{shapeNames[shape]}</T>
               </Press>

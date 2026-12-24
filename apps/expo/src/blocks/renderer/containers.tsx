@@ -20,7 +20,7 @@ export function Toggle({ block, children }: { block: Block; children: ReactNode 
   const title = text(block.props.title).trim() || "Más detalles";
   return (
     <View>
-      <Press label={title} expanded={open} haptic="select" pressScale={0.99} hoverStyle={{ backgroundColor: theme.wash }} onPress={() => setOpen(!open)} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 6, marginHorizontal: -6, borderRadius: theme.radius.sm }}>
+      <Press label={title} expanded={open} pressScale={0.99} hoverStyle={{ backgroundColor: theme.wash }} onPress={() => setOpen(!open)} style={{ minHeight: 44, flexDirection: "row", alignItems: "center", gap: 8, paddingVertical: 8, paddingHorizontal: 6, marginHorizontal: -6, borderRadius: theme.radius.sm }}>
         <FoldMark open={open} />
         <T variant="body" weight="semibold" style={{ flex: 1 }}>{title}</T>
       </Press>
@@ -41,7 +41,7 @@ export function TabBar({ titles, value, onChange, children }: { titles: string[]
         {titles.map((title, index) => {
           const active = index === value;
           return (
-            <Press key={index} role="tab" label={title || `Pestaña ${index + 1}`} selected={active} haptic="select" onPress={() => onChange(index)} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderBottomWidth: 2.5, borderBottomColor: active ? theme.accent : "transparent" }}>
+            <Press key={index} role="tab" label={title || `Pestaña ${index + 1}`} selected={active} onPress={() => onChange(index)} style={{ minHeight: 44, justifyContent: "center", paddingHorizontal: 14, borderBottomWidth: 2.5, borderBottomColor: active ? theme.accent : "transparent" }}>
               <T variant="label" weight="semibold" tone={active ? "ink" : "muted"} numberOfLines={1}>{title || `Pestaña ${index + 1}`}</T>
             </Press>
           );

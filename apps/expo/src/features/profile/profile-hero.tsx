@@ -73,7 +73,7 @@ export function Bio({ text, onEdit }: { text: string; onEdit?: () => void }) {
     <View style={{ gap: 2 }}>
       {onEdit ? <Press label="Editar tu biografía" pressScale={0.99} onPress={onEdit}>{words}</Press> : words}
       {long && (
-        <Press haptic="select" hitSlop={10} expanded={open} onPress={() => setOpen(!open)} style={{ alignSelf: "flex-start" }}>
+        <Press hitSlop={10} expanded={open} onPress={() => setOpen(!open)} style={{ alignSelf: "flex-start" }}>
           <T variant="caption" weight="semibold" tone="accent">{open ? "Ver menos" : "Ver más"}</T>
         </Press>
       )}

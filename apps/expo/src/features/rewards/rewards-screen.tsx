@@ -159,7 +159,7 @@ function Place({ space, visit, busy, onCheckIn }: { space: SocialSpace; visit: V
           <T variant="label" weight="semibold" numberOfLines={1}>{space.name}</T>
           {levelsEnabled(space) ? (
             <>
-              <T variant="caption" tone="muted" numberOfLines={1}>{`Nivel ${level}${name ? ` · ${name}` : ""}`}</T>
+              <T variant="caption" tone="muted">{`Nivel ${level}${name ? ` · ${name}` : ""}`}</T>
               <Progress ratio={ratio} height={5} label={`Progreso en ${space.name}`} />
             </>
           ) : (

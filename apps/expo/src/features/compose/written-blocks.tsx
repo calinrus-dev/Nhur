@@ -239,7 +239,6 @@ export function ChecklistBlock({ block }: { block: Block }) {
               role="checkbox"
               label={item.text || `Tarea ${index + 1}`}
               selected={!!item.done}
-              haptic="select"
               hitSlop={9}
               onPress={() => composer.patch(block.id, { items: items.map((other, at) => (at === index ? { ...other, done: !other.done } : other)) })}
               style={{ paddingTop: 2 }}

@@ -142,7 +142,6 @@ export function SectionList({ sections, onPick }: { sections: DocumentSection[];
           role={onPick ? undefined : "text"}
           focusable={!!onPick}
           hint={onPick && "Ir a este apartado"}
-          haptic={onPick ? "select" : false}
           pressScale={onPick ? 0.985 : 1}
           hoverStyle={{ backgroundColor: theme.wash }}
           onPress={onPick && (() => onPick(section.id))}
@@ -269,7 +268,7 @@ function Spoiler({ title, children }: { title: string; children: ReactNode }) {
   const name = title.trim() || "Contenido oculto";
   return (
     <View style={{ borderRadius: theme.radius.lg, borderCurve: "continuous", borderWidth: 1, borderColor: theme.line, backgroundColor: theme.glassFill, overflow: "hidden" }}>
-      <Press label={name} hint={open ? "Vuelve a ocultarlo" : "Muestra lo que hay dentro"} expanded={open} haptic="select" pressScale={0.99} hoverStyle={{ backgroundColor: theme.wash }} onPress={() => setOpen(!open)} style={{ minHeight: 54, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingVertical: 10 }}>
+      <Press label={name} hint={open ? "Vuelve a ocultarlo" : "Muestra lo que hay dentro"} expanded={open} pressScale={0.99} hoverStyle={{ backgroundColor: theme.wash }} onPress={() => setOpen(!open)} style={{ minHeight: 54, flexDirection: "row", alignItems: "center", gap: 12, paddingHorizontal: 16, paddingVertical: 10 }}>
         <Icon name={open ? "eye" : "eyeOff"} size={19} color={theme.accentInk} />
         <T variant="label" weight="semibold" style={{ flex: 1 }}>{name}</T>
         <FoldMark open={open} />
@@ -339,7 +338,7 @@ function Checklist({ items, color }: { items: ChecklistLine[]; color: unknown })
       {items.map((item, index) => {
         const checked = done.has(index);
         return (
-          <Press key={index} role="checkbox" label={item.text} selected={checked} haptic="select" pressScale={0.985} onPress={() => toggle(index)} style={{ minHeight: 44, flexDirection: "row", alignItems: "flex-start", gap: 12, paddingVertical: 8 }}>
+          <Press key={index} role="checkbox" label={item.text} selected={checked} pressScale={0.985} onPress={() => toggle(index)} style={{ minHeight: 44, flexDirection: "row", alignItems: "flex-start", gap: 12, paddingVertical: 8 }}>
             <View style={{ paddingTop: 2 }}><Tick on={checked} /></View>
             <View style={{ flex: 1, opacity: checked ? 0.6 : 1 }}><RichText props={{ content: item.text, marks: item.marks, color, strike: checked }} /></View>
           </Press>

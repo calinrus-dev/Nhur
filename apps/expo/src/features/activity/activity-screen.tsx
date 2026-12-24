@@ -7,8 +7,9 @@ import { useSpace } from "@/data/social/selectors";
 import { openMeasure } from "@/features/governance";
 import { counted } from "@/features/content/formats";
 import { useSocialSelector } from "@/features/social/social-context";
-import { Button, Card, Empty, Icon, IconButton, MemberAvatar, PageTabs, Press, Row, Screen, ScreenHeader, Section, Sheet, SpaceIcon, T, ThemeScope, useTheme, type IconName } from "@/ui";
-import { readAllNotices, readNotices, useNoticeEvents, useNotices, type ActivityNotice, type NoticeKind } from "./notices";
+import { useText } from "@/i18n";
+import { Button, Card, Empty, Icon, IconButton, MemberAvatar, PageTabs, Press, Row, Screen, ScreenHeader, Section, Sheet, SpaceIcon, SwipeRow, T, ThemeScope, toast, useTheme, type IconName } from "@/ui";
+import { readAllNotices, readNotices, unreadNotices, useNoticeEvents, useNotices, type ActivityNotice, type NoticeKind } from "./notices";
 import { Outbox } from "./outbox";
 import { QuickReply } from "./quick-reply";
 
@@ -103,42 +104,49 @@ function Place({ spaceId, notices, replying, onReply }: ListProps & { spaceId: s
 }
 function NoticeRow({ notice, replying, onReply }: { notice: ActivityNotice; replying: boolean; onReply: (on: boolean) => void }) {
   const theme = useTheme(), router = useRouter();
-  const [person, second] = notice.people;
+  const [person, second] = notice.people, { notices: t } = useText();
+  const read = () => {
+    readNotices(notice.events);
+    toast.info(t.markedRead, { label: t.undo, run: () => unreadNotices(notice.events) });
+  };
   const open = () => {
     if (notice.unread) readNotices(notice.events);
     if (notice.measureId) openMeasure(notice.measureId);
     else router.push(notice.href);
   };
   return (
-    <View style={{ borderRadius: theme.radius.md, backgroundColor: notice.unread ? theme.wash : undefined }}>
-      <View style={{ flexDirection: "row", alignItems: "center" }}>
-        <Press label={`${notice.unread ? "Nuevo. " : ""}${notice.text}${notice.preview ? `: ${notice.preview}` : ""}`} role="link" onPress={open} pressScale={0.985} style={{ flex: 1, minWidth: 0, flexDirection: "row", gap: 13, padding: 10 }}>
-          <View style={{ width: 44, height: 44 }}>
-            {person ? (
-              <>
-                {second && <MemberAvatar userId={second.id} spaceId={notice.spaceId} name={second.name} size={32} style={{ position: "absolute", right: 0, top: 0, opacity: 0.75 }} />}
-                <MemberAvatar userId={person.id} spaceId={notice.spaceId} name={person.name} size={second ? 34 : 42} style={second ? { position: "absolute", left: 0, bottom: 0 } : undefined} />
-              </>
-            ) : (
-              <View style={{ width: 42, height: 42, borderRadius: theme.radius.sm, backgroundColor: theme.fill }} />
-            )}
-            <View style={{ position: "absolute", ...(person ? { right: -4, bottom: -4 } : { left: 10, top: 10 }), width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: theme.raised, borderWidth: person ? 1 : 0, borderColor: theme.lineStrong }}>
-              <Icon name={noticeIcons[notice.kind]} size={12} color={theme.accentInk} strokeWidth={2.4} />
+    <SwipeRow onRight={notice.unread ? { icon: "checkAll", label: t.read, onPress: read } : undefined}>
+      <View style={{ borderRadius: theme.radius.md, backgroundColor: notice.unread ? theme.wash : undefined }}>
+        <View style={{ flexDirection: "row", alignItems: "center" }}>
+          <Press label={`${notice.unread ? "Nuevo. " : ""}${notice.text}${notice.preview ? `: ${notice.preview}` : ""}`} role="link" onPress={open} pressScale={0.985} style={{ flex: 1, minWidth: 0, flexDirection: "row", gap: 13, padding: 10 }}>
+            <View style={{ width: 44, height: 44 }}>
+              {person ? (
+                <>
+                  {second && <MemberAvatar userId={second.id} spaceId={notice.spaceId} name={second.name} size={32} style={{ position: "absolute", right: 0, top: 0, opacity: 0.75 }} />}
+                  <MemberAvatar userId={person.id} spaceId={notice.spaceId} name={person.name} size={second ? 34 : 42} style={second ? { position: "absolute", left: 0, bottom: 0 } : undefined} />
+                </>
+              ) : (
+                <View style={{ width: 42, height: 42, borderRadius: theme.radius.sm, backgroundColor: theme.fill }} />
+              )}
+              <View style={{ position: "absolute", ...(person ? { right: -4, bottom: -4 } : { left: 10, top: 10 }), width: 22, height: 22, borderRadius: 11, alignItems: "center", justifyContent: "center", backgroundColor: theme.raised, borderWidth: person ? 1 : 0, borderColor: theme.lineStrong }}>
+                <Icon name={noticeIcons[notice.kind]} size={12} color={theme.accentInk} strokeWidth={2.4} />
+              </View>
             </View>
-          </View>
-          <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
-            <T variant="callout" weight={notice.unread ? "medium" : "regular"} numberOfLines={3}>{notice.text}</T>
-            {!!notice.preview && <T variant="caption" tone="muted" numberOfLines={2}>{notice.preview}</T>}
-            {notice.at && <T variant="caption" tone="faint">{relativeTime(notice.at)}</T>}
-          </View>
-        </Press>
-        {notice.reply && <IconButton icon={replying ? "close" : "reply"} label={replying ? "Cerrar la respuesta" : `Responder a ${person.name}`} color={theme.inkMuted} onPress={() => onReply(!replying)} />}
-      </View>
-      {replying && notice.reply && (
-        <View style={{ paddingHorizontal: 10, paddingBottom: 10 }}>
-          <QuickReply target={notice.reply} name={person.name} onSent={() => { onReply(false); readNotices(notice.events); }} />
+            <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
+              <T variant="callout" weight={notice.unread ? "medium" : "regular"} numberOfLines={3}>{notice.text}</T>
+              {!!notice.preview && <T variant="caption" tone="muted" numberOfLines={2}>{notice.preview}</T>}
+              {notice.at && <T variant="caption" tone="faint">{relativeTime(notice.at)}</T>}
+            </View>
+          </Press>
+          {notice.unread && <IconButton icon="check" label={t.markRead} color={theme.inkMuted} onPress={read} />}
+          {notice.reply && <IconButton icon={replying ? "close" : "reply"} label={replying ? "Cerrar la respuesta" : `Responder a ${person.name}`} color={theme.inkMuted} onPress={() => onReply(!replying)} />}
         </View>
-      )}
-    </View>
+        {replying && notice.reply && (
+          <View style={{ paddingHorizontal: 10, paddingBottom: 10 }}>
+            <QuickReply target={notice.reply} name={person.name} onSent={() => { onReply(false); readNotices(notice.events); }} />
+          </View>
+        )}
+      </View>
+    </SwipeRow>
   );
 }

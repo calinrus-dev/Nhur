@@ -10,7 +10,7 @@ import { RateSheet, ReportSheet, useVeil } from "@/features/safety";
 import { useAreaReady } from "@/features/social/areas";
 import { openMemberSheet } from "@/features/profile/member-sheet";
 import { useSocialSelector } from "@/features/social/social-context";
-import { confirm, Dim, durations, easeOut, Glass, haptics, Icon, IconButton, Portal, Press, Row, Sheet, springs, T, toast, useTheme, type MenuAction } from "@/ui";
+import { confirm, Dim, durations, easeOut, Glass, Icon, IconButton, Portal, Press, Row, Sheet, springs, T, toast, useLetterScale, useTheme, type MenuAction } from "@/ui";
 import { ChatContext, useChat, useChatUi, type RaisedMessage } from "./chat-context";
 import { EmojiGrid } from "./emoji-panel";
 import { MessageContent } from "./message-content";
@@ -58,11 +58,14 @@ export function MessageMenu() {
   );
 }
 
-const rowHeight = 54, quickHeight = 70, bar = 60, gap = 10;
+const bar = 60, gap = 10;
+/** From this size of letter the daily actions no longer fit side by side, and join the list. */
+const ROOMY = 1.15;
 function Raised({ message, frame, first, last, onGone, onReport, onRate, onMoreEmojis, onSelect }: RaisedMessage & { onGone: () => void; onReport: () => void; onRate: () => void; onMoreEmojis: () => void; onSelect: () => void }) {
   const theme = useTheme(), insets = useSafeAreaInsets(), screen = useWindowDimensions();
   const { ownerId, spaceId, ui, react } = useChat();
-  const actions = useMessageActions();
+  const actions = useMessageActions(), letters = useLetterScale();
+  const rowHeight = Math.max(54, Math.round(20 * letters + 34)), quickHeight = 70, together = letters <= ROOMY;
   const rights = useSocialSelector((s) => messageRights(s, message));
   const pinned = useSocialSelector((s) => !!s.pins?.some((pin) => pin.messageId === message.id));
   const mine = message.authorId === ownerId, canRate = useAreaReady("age"), governed = useAreaReady("governance");
@@ -92,7 +95,7 @@ function Raised({ message, frame, first, last, onGone, onReport, onRate, onMoreE
   const copyable = rights.open && !covered && !media && !parseSticker(message.body);
   const pin: MenuAction | false = rights.pin && { label: pinned ? "Soltar" : "Fijar", icon: pinned ? "pinOff" : "pin", onPress: () => void actions.pin(message, !pinned).then((done) => done && toast.success(pinned ? "Ya no está fijado" : "Mensaje fijado")) };
   // What is done every day, in one row under the thumb.
-  const daily = ([
+  const everyday = ([
     rights.reply && { label: "Responder", icon: "reply", onPress: () => ui.setState({ replyTo: message, editing: null }) },
     copyable && {
       label: "Copiar",
@@ -124,7 +127,8 @@ function Raised({ message, frame, first, last, onGone, onReport, onRate, onMoreE
         }),
     },
   ];
-  const items = list.filter((item) => !!item);
+  const daily = together ? everyday : [];
+  const items = [...(together ? [] : everyday), ...list.filter((item) => !!item)];
 
   const top = insets.top + 12, bottom = screen.height - insets.bottom - 12;
   const menuHeight = items.length * rowHeight + (daily.length ? quickHeight : 0) + 12;
@@ -177,9 +181,9 @@ function Raised({ message, frame, first, last, onGone, onReport, onRate, onMoreE
               {daily.length > 0 && (
                 <View style={{ flexDirection: "row", height: quickHeight, paddingBottom: 6, marginBottom: items.length ? 4 : 0, borderBottomWidth: items.length ? 1 : 0, borderBottomColor: theme.line }}>
                   {daily.map((item) => (
-                    <Press key={item.label} label={item.label} haptic="select" onPress={() => leave(item.onPress)} hoverStyle={{ backgroundColor: theme.wash }} style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 5, borderRadius: theme.radius.sm }}>
+                    <Press key={item.label} label={item.label} onPress={() => leave(item.onPress)} hoverStyle={{ backgroundColor: theme.wash }} style={{ flex: 1, alignItems: "center", justifyContent: "center", gap: 5, borderRadius: theme.radius.sm }}>
                       <Icon name={item.icon} size={21} color={theme.ink} />
-                      <T variant="caption" weight="medium" numberOfLines={1}>{item.label}</T>
+                      <T variant="caption" weight="medium" align="center">{item.label}</T>
                     </Press>
                   ))}
                 </View>
@@ -192,7 +196,6 @@ function Raised({ message, frame, first, last, onGone, onReport, onRate, onMoreE
                   danger={item.danger}
                   right={null}
                   onPress={() => {
-                    haptics.select();
                     leave(item.onPress);
                   }}
                 />

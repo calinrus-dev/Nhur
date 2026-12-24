@@ -93,9 +93,9 @@ export function QuestionBlock({ question, blockId, entryId, flat = false }: { qu
             {votes.length === 0 ? "Sé la primera persona en votar" : `${votes.length.toLocaleString("es-ES")} ${votes.length === 1 ? "voto" : "votos"}`}
           </T>
           {answered ? (
-            <Press label="Cambiar mi voto" haptic="select" hitSlop={12} onPress={() => setChanging(true)}><T variant="caption" weight="semibold" tone="accent">Cambiar voto</T></Press>
+            <Press label="Cambiar mi voto" hitSlop={12} onPress={() => setChanging(true)}><T variant="caption" weight="semibold" tone="accent">Cambiar voto</T></Press>
           ) : changing ? (
-            <Press label="Dejar mi voto como estaba" haptic="select" hitSlop={12} onPress={() => { setChanging(false); setPicked([]); }}><T variant="caption" weight="semibold" tone="accent">Cancelar</T></Press>
+            <Press label="Dejar mi voto como estaba" hitSlop={12} onPress={() => { setChanging(false); setPicked([]); }}><T variant="caption" weight="semibold" tone="accent">Cancelar</T></Press>
           ) : null}
         </View>
       )}
@@ -124,7 +124,6 @@ function Option({ letter, text, chosen, multiple, ratio, votes, verdict, disable
     <Press
       role={multiple ? "checkbox" : "radio"}
       selected={chosen}
-      haptic={disabled ? false : "select"}
       pressScale={disabled ? 1 : 0.985}
       label={[text, votes === null ? "" : `${percent} %`, verdict === "right" ? "Respuesta correcta" : verdict === "wrong" ? "Tu respuesta, incorrecta" : ""].filter(Boolean).join(". ")}
       onPress={disabled ? undefined : onPress}

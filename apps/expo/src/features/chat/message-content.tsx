@@ -109,7 +109,7 @@ function CoveredMessage({ rating, state, onOpen }: { rating: ContentRating; stat
     </>
   );
   return state === "cover"
-    ? <Press label={`Mensaje tapado: ${ratingText(rating)}`} hint="Lo enseña" haptic="select" pressScale={0.98} onPress={onOpen} style={box}>{body}</Press>
+    ? <Press label={`Mensaje tapado: ${ratingText(rating)}`} hint="Lo enseña" pressScale={0.98} onPress={onOpen} style={box}>{body}</Press>
     : <View accessible accessibilityLabel={title} style={box}>{body}</View>;
 }
 interface MessageContentProps { message: SocialMessage; first: boolean; last: boolean; joined?: boolean; /** Pictures shown together with this one. */ album?: SocialMessage[]; fresh?: boolean }
@@ -131,7 +131,7 @@ export function MessageContent(props: MessageContentProps) {
   return (
     <>
       <Spoken {...props} />
-      <Press label="Volver a tapar" haptic="select" hitSlop={8} onPress={veil.toggle} style={{ minHeight: 28, justifyContent: "center", paddingHorizontal: 6 }}>
+      <Press label="Volver a tapar" hitSlop={8} onPress={veil.toggle} style={{ minHeight: 28, justifyContent: "center", paddingHorizontal: 6 }}>
         <T variant="caption" weight="medium" tone="accent">Volver a tapar</T>
       </Press>
     </>

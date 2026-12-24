@@ -90,7 +90,7 @@ function Branch({ branch: { comment, replies }, ...context }: { branch: CommentB
         <View style={{ gap: 12, marginLeft: 19, paddingLeft: 18, borderLeftWidth: 1.5, borderLeftColor: theme.line }}>
           {shown.map((reply) => <CommentRow key={reply.id} comment={reply} {...context} />)}
           {replies.length > folded.length && (
-            <Press haptic="select" hitSlop={8} expanded={open} onPress={() => setOpen(!open)} style={{ flexDirection: "row", alignItems: "center", gap: 5, minHeight: 32, alignSelf: "flex-start" }}>
+            <Press hitSlop={8} expanded={open} onPress={() => setOpen(!open)} style={{ flexDirection: "row", alignItems: "center", gap: 5, minHeight: 32, alignSelf: "flex-start" }}>
               <T variant="caption" weight="semibold" tone="accent">{open ? "Mostrar menos" : `Ver ${replies.length - folded.length} más`}</T>
               <Icon name={open ? "chevronUp" : "chevronDown"} size={14} color={theme.accentInk} />
             </Press>
@@ -140,7 +140,7 @@ function CommentRow({ comment, place, people, authorId, pointed }: { comment: So
         <View style={{ flexDirection: "row", alignItems: "center", gap: 16, marginLeft: -2 }}>
           <LikeButton size="sm" liked={comment.likes.includes(ownerId)} count={comment.likes.length} what="este comentario" onToggle={(on) => void like(on)} />
           {writable && (
-            <Press label={`Responder a ${member.name}`} haptic="select" hitSlop={10} onPress={() => startWriting(place, { mode: "reply", parentId: comment.parentId ?? comment.id, to: comment.id, name: member.name, quote: comment.body.replace(/\s+/g, " ").slice(0, 160) })} style={{ minHeight: 28, justifyContent: "center" }}>
+            <Press label={`Responder a ${member.name}`} hitSlop={10} onPress={() => startWriting(place, { mode: "reply", parentId: comment.parentId ?? comment.id, to: comment.id, name: member.name, quote: comment.body.replace(/\s+/g, " ").slice(0, 160) })} style={{ minHeight: 28, justifyContent: "center" }}>
               <T variant="caption" weight="semibold" tone="muted">Responder</T>
             </Press>
           )}

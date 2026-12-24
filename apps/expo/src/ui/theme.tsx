@@ -1,4 +1,5 @@
 import { createContext, useContext, type PropsWithChildren } from "react";
+import { useWindowDimensions } from "react-native";
 import type { SocialChannel, SocialSpace, SocialState, ThemeSpec } from "@nhur/domain";
 import { accentPalette, globalThemeSpec, resolveGlowTheme, type GlowTheme } from "@nhur/ui";
 import { useSocialSelector } from "@/features/social/social-context";
@@ -17,6 +18,8 @@ export const useTheme = () => useContext(ThemeContext);
 export const useFonts = () => useContext(FontContext);
 /** How much larger this person wants the text. `T` already applies it; text fields have to do it themselves. */
 export const useTextScale = () => useContext(TextScaleContext);
+/** The same with the size of the phone on top: how much room the letters really take. For bars and cells of a fixed size. */
+export const useLetterScale = () => useContext(TextScaleContext) * useWindowDimensions().fontScale;
 
 const named = (accent: keyof typeof accentPalette, custom?: string): ThemeSpec => ({
   accent: custom ?? accentPalette[accent].border,

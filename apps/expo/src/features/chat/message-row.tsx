@@ -157,7 +157,7 @@ function SpokenRow({ row, mine, fresh }: { row: MessageChatRow; mine: boolean; f
           {avatar}
           <View style={[{ flexShrink: 1, minWidth: 0, alignItems: mine ? "flex-end" : "flex-start" }, wide ? { flex: 1 } : { maxWidth: face ? "86%" : "82%" }]}>
             {named && (
-              <Press label={`Ver a ${speaker.name}`} onPress={profile} haptic={false} pressScale={0.98} hitSlop={{ top: 6 }} style={{ maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 5, marginBottom: 4, marginHorizontal: 4 }}>
+              <Press label={`Ver a ${speaker.name}`} onPress={profile} pressScale={0.98} hitSlop={{ top: 6 }} style={{ maxWidth: "100%", flexDirection: "row", alignItems: "center", gap: 5, marginBottom: 4, marginHorizontal: 4 }}>
                 {message.mask
                   ? <T variant="label" weight="semibold" color={speaker.color} numberOfLines={1} style={{ flexShrink: 1 }}>{speaker.name}</T>
                   : <MemberName name={speaker.name} look={speaker.member.cosmetics?.name} color={speaker.color} style={{ flexShrink: 1 }} />}

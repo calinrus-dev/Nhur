@@ -130,7 +130,7 @@ function PieceTile({ piece, model, access, tried, onPress }: { piece: Piece; mod
   const status = access.state === "worn" ? "Puesto" : access.state === "plan" ? `Con ${planInfo[access.plan].name}` : access.state === "price" ? `${access.price} LX` : "Es tuyo";
   const color = isProduct(piece.kind) ? productDetails[piece.id as ProductId].color : theme.accent;
   return (
-    <Press label={`${name}. ${status}`} hint="Te lo pruebas" selected={tried} haptic="select" onPress={onPress} pressScale={0.97}>
+    <Press label={`${name}. ${status}`} hint="Te lo pruebas" selected={tried} onPress={onPress} pressScale={0.97}>
       <Glass solid style={{ overflow: "hidden" }}>
         <View aria-hidden style={[{ height: 124, alignItems: "center", justifyContent: "center", padding: 12 }, pieceLight(color, 0.6)]}>
           <Art piece={piece} model={model} />

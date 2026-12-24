@@ -72,7 +72,7 @@ function Colors() {
         <T variant="subheading">{t.colors}</T>
         <T variant="caption" tone="muted">{t.colorsLine}</T>
       </View>
-      <View style={{ flexDirection: "row", gap: 10 }}>
+      <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
         <End label={t.color} hex={colors.accent} selected={end === "accent"} onPress={() => setEnd("accent")} />
         {!follows && <End label={t.secondColor} hex={colors.accentAlt} selected={end === "accentAlt"} onPress={() => setEnd("accentAlt")} />}
       </View>
@@ -106,11 +106,11 @@ function Colors() {
 function End({ label, hex, selected, onPress }: { label: string; hex: string; selected: boolean; onPress: () => void }) {
   const theme = useTheme();
   return (
-    <Press label={`${label}, ${hex}`} selected={selected} haptic="select" onPress={onPress} style={{ flex: 1, flexDirection: "row", alignItems: "center", gap: 10, minHeight: 54, padding: 9, borderRadius: theme.radius.md, borderWidth: 1.5, borderColor: selected ? theme.accentInk : theme.line }}>
+    <Press label={`${label}, ${hex}`} selected={selected} onPress={onPress} style={{ flexGrow: 1, flexBasis: "44%", minWidth: 150, flexDirection: "row", alignItems: "center", gap: 10, minHeight: 54, padding: 9, borderRadius: theme.radius.md, borderWidth: 1.5, borderColor: selected ? theme.accentInk : theme.line }}>
       <View style={{ width: 32, height: 32, borderRadius: 16, backgroundColor: hex, borderWidth: 1, borderColor: theme.lineStrong }} />
       <View style={{ flex: 1, minWidth: 0 }}>
-        <T variant="caption" tone="muted" numberOfLines={1}>{label}</T>
-        <T variant="label" weight="semibold" numberOfLines={1}>{hex}</T>
+        <T variant="caption" tone="muted">{label}</T>
+        <T variant="label" weight="semibold">{hex}</T>
       </View>
     </Press>
   );

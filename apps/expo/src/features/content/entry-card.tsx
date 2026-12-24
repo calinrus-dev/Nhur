@@ -100,7 +100,7 @@ function FullCard(props: CardProps) {
         <View style={{ paddingHorizontal: 16, paddingBottom: 8 }}>
           <ScrollRow label="Etiquetas" gap={14}>
             {tags.map((tag) => (
-              <Press key={tag} role="link" label={`Buscar ${tag}`} hitSlop={8} haptic="select" onPress={() => router.push(routes.search("#" + tag))}>
+              <Press key={tag} role="link" label={`Buscar ${tag}`} hitSlop={8} onPress={() => router.push(routes.search("#" + tag))}>
                 <T variant="caption" weight="medium" tone="muted">#{tag}</T>
               </Press>
             ))}

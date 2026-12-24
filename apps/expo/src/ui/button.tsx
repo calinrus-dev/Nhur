@@ -58,7 +58,7 @@ export function Button({ children, variant = "primary", size = "md", icon, iconR
       {variant === "primary" && <AccentFlow radius={radius} />}
       {variant === "glass" && <Glass radius={radius} lit={false} style={{ position: "absolute", inset: 0 }} />}
       {icon && <Icon name={icon} size={size === "sm" ? 15 : 18} color={content} strokeWidth={2.1} />}
-      <T variant={size === "sm" ? "caption" : "label"} weight="semibold" color={content} numberOfLines={1} style={[{ flexShrink: 1 }, size === "lg" && { fontSize: 16 }]}>
+      <T variant={size === "sm" ? "caption" : "label"} weight="semibold" color={content} align="center" numberOfLines={3} style={[{ flexShrink: 1 }, size === "lg" && { fontSize: 16 }]}>
         {children}
       </T>
       {iconRight && <Icon name={iconRight} size={size === "sm" ? 15 : 18} color={content} strokeWidth={2.1} />}
@@ -133,14 +133,14 @@ export function Chip({ children, icon, selected = false, onPress, onRemove, colo
   const content = (
     <>
       {icon && <Icon name={icon} size={15} color={ink} />}
-      <T variant="caption" weight="medium" color={ink} numberOfLines={1}>
+      <T variant="caption" weight="medium" color={ink} numberOfLines={2} style={{ flexShrink: 1 }}>
         {children}
       </T>
       {onRemove && <IconButton icon="close" label={kit.remove} size="sm" onPress={onRemove} style={{ width: 20, height: 20, marginRight: -6 }} color={ink} />}
     </>
   );
   return onPress ? (
-    <Press onPress={onPress} selected={selected} haptic="select" hitSlop={{ top: 5, bottom: 5 }} style={[box, style]}>
+    <Press onPress={onPress} selected={selected} hitSlop={{ top: 5, bottom: 5 }} style={[box, style]}>
       {content}
     </Press>
   ) : (

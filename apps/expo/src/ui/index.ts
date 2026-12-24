@@ -24,5 +24,6 @@ export * from "./screen";
 export * from "./scroll-row";
 export * from "./sheet";
 export * from "./stage";
+export * from "./swipe-row";
 export * from "./text";
 export * from "./theme";

@@ -12,7 +12,7 @@ import { durations, springs } from "./motion";
 import { Press } from "./press";
 import { T } from "./text";
 import { useSheetDrag } from "./sheet";
-import { useFonts, useTextScale, useTheme } from "./theme";
+import { useFonts, useLetterScale, useTextScale, useTheme } from "./theme";
 
 const web = Platform.OS === "web";
 /** Keyboard handler for browsers. Returns nothing elsewhere, where the prop does not exist. */
@@ -144,9 +144,9 @@ export function Switch({ value, onChange, label, disabled }: { value: boolean; o
     <Press
       label={label}
       role="switch"
+      haptic="select"
       selected={value}
       disabled={disabled}
-      haptic="select"
       pressScale={0.94}
       hitSlop={8}
       onPress={() => onChange(!value)}
@@ -159,6 +159,8 @@ export function Switch({ value, onChange, label, disabled }: { value: boolean; o
 }
 
 const SEGMENT = 74;
+/** Room that a letter takes in a cell, on average. */
+const LETTER = 7.6;
 /** Mounted once the widths are known, so it opens in its place and only travels when the choice changes. */
 function Pill({ index, cell }: { index: number; cell: number }) {
   const theme = useTheme();
@@ -175,7 +177,9 @@ function Pill({ index, cell }: { index: number; cell: number }) {
 }
 /** One choice among a few. When they do not fit, the row scrolls instead of cutting the names. */
 export function Segmented<V extends string>({ options, value, onChange, label }: { options: readonly { value: V; label: string; icon?: IconName }[]; value: V; onChange: (value: V) => void; label: string }) {
-  const theme = useTheme(), textScale = useTextScale();
+  const theme = useTheme(), letters = useLetterScale();
+  // Every cell has room for the longest name. If they do not fit together, the row scrolls.
+  const least = Math.max(SEGMENT, Math.max(...options.map((option) => option.label.length)) * LETTER * letters + 18);
   const scroller = useRef<ScrollView>(null), row = useRef<View>(null);
   const [frame, setFrame] = useState(0), [content, setContent] = useState(0);
   const index = Math.max(0, options.findIndex((option) => option.value === value));
@@ -215,9 +219,9 @@ export function Segmented<V extends string>({ options, value, onChange, label }:
           {options.map((option) => {
             const active = option.value === value;
             return (
-              <Press key={option.value} role="tab" selected={active} focusable={active} haptic="select" label={option.label} onPress={() => onChange(option.value)} style={{ flexGrow: 1, flexBasis: 0, minWidth: SEGMENT * textScale, minHeight: 40, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 6 }}>
+              <Press key={option.value} role="tab" selected={active} focusable={active} label={option.label} onPress={() => onChange(option.value)} style={{ flexGrow: 1, flexBasis: 0, minWidth: least, minHeight: 40, flexDirection: "row", alignItems: "center", justifyContent: "center", gap: 6, paddingHorizontal: 6 }}>
                 {/* With large text the words need the room. */}
-                {option.icon && textScale === 1 && <Icon name={option.icon} size={16} color={active ? theme.ink : theme.inkMuted} />}
+                {option.icon && letters === 1 && frame / options.length >= least + 22 && <Icon name={option.icon} size={16} color={active ? theme.ink : theme.inkMuted} />}
                 <T variant="caption" weight="semibold" tone={active ? "ink" : "muted"} numberOfLines={1} style={{ flexShrink: 1 }}>
                   {option.label}
                 </T>
@@ -359,7 +363,7 @@ export function ColorPicker({ value, onChange, label, presets = swatches }: { va
         {presets.map((preset) => {
           const active = preset.toUpperCase() === value.toUpperCase();
           return (
-            <Press key={preset} label={color.use(preset)} haptic="select" selected={active} hitSlop={5} onPress={() => onChange(preset.toUpperCase())} style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: preset, borderWidth: 2, borderColor: active ? theme.ink : withAlpha("#000000", 0.12) }}>
+            <Press key={preset} label={color.use(preset)} selected={active} hitSlop={5} onPress={() => onChange(preset.toUpperCase())} style={{ width: 36, height: 36, borderRadius: 18, alignItems: "center", justifyContent: "center", backgroundColor: preset, borderWidth: 2, borderColor: active ? theme.ink : withAlpha("#000000", 0.12) }}>
               {active && <Icon name="check" size={17} strokeWidth={3} color={contrastInk("#FFFFFF", preset)} />}
             </Press>
           );

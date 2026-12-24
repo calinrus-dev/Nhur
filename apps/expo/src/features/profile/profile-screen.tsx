@@ -64,7 +64,7 @@ export function ProfileScreen() {
         viewer ? <ViewerBar viewer={viewer} onChange={() => setPanel("viewer")} onExit={() => setViewer(null)} /> : (
           <MainHeader title="Perfil" right={<IconButton icon="eye" label="Ver tu perfil como los demás" onPress={() => setPanel("viewer")} />}>
             <Press label={`${space ? `Tu perfil en ${space.name}` : "Tu perfil general"}. Cambiar`} onPress={() => setPanel("identity")} style={{ flexDirection: "row", alignItems: "center", alignSelf: "flex-start", maxWidth: "100%", gap: 6, minHeight: 44 }}>
-              <T variant="subheading" weight="display" numberOfLines={1} style={{ flexShrink: 1 }}>{space?.name ?? "Tu perfil"}</T>
+              <T variant="subheading" weight="display" numberOfLines={2} style={{ flexShrink: 1 }}>{space?.name ?? "Tu perfil"}</T>
               <Icon name="chevronDown" size={17} />
             </Press>
           </MainHeader>

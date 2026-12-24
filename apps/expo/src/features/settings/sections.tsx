@@ -47,7 +47,7 @@ export function Accessibility() {
     <>
       <Card>
         <T variant="subheading">{t.size}</T>
-        <Segmented label={t.size} value={size} onChange={(textSize) => changeDevicePrefs(() => ({ textSize }))} options={(["normal", "large", "largest"] as const).map((value) => ({ value, label: t.sizes[value] }))} />
+        <Segmented label={t.size} value={size} onChange={(textSize) => changeDevicePrefs(() => ({ textSize }))} options={(["normal", "large", "largest", "huge"] as const).map((value) => ({ value, label: t.sizes[value] }))} />
         <T variant="callout" tone="muted">{t.sizeSample}</T>
       </Card>
       <Card style={{ padding: 8 }}>

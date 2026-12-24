@@ -35,13 +35,13 @@ export function PictureField({ label, value, onChange, aspect, none, spaceId }: 
         </Press>
         {own && <View style={box(true)}><Picture source={own} label={`${label} actual`} style={{ position: "absolute", inset: 0 }} /></View>}
         {none && (
-          <Press label={`${label}: ${none}`} selected={value === null} haptic="select" onPress={() => onChange(null)} style={box(value === null)}>
+          <Press label={`${label}: ${none}`} selected={value === null} onPress={() => onChange(null)} style={box(value === null)}>
             <Icon name="ban" size={20} />
             <T variant="micro" tone="muted">{none}</T>
           </Press>
         )}
         {bundled.map(([name, title]) => (
-          <Press key={name} label={`${label}: ${title}`} selected={value === `asset:${name}`} haptic="select" onPress={() => onChange(`asset:${name}`)} style={box(value === `asset:${name}`)}>
+          <Press key={name} label={`${label}: ${title}`} selected={value === `asset:${name}`} onPress={() => onChange(`asset:${name}`)} style={box(value === `asset:${name}`)}>
             <Picture source={`asset:${name}`} style={{ position: "absolute", inset: 0 }} />
           </Press>
         ))}

@@ -39,15 +39,15 @@ function Cover({ space, from = 0.05 }: { space: SocialSpace; from?: number }) {
 function People({ space }: { space: SocialSpace }) {
   const theme = useTheme();
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
+    <View style={{ flexDirection: "row", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
       {space.visibility === "private" && <Icon name="lock" size={13} color={theme.inkMuted} />}
       {space.memberCount !== undefined && (
-        <T variant="caption" tone="muted" numberOfLines={1}>{countLabel(space.memberCount, "miembro", "miembros")}</T>
+        <T variant="caption" tone="muted">{countLabel(space.memberCount, "miembro", "miembros")}</T>
       )}
       {!!space.onlineCount && (
         <>
           <View style={{ width: 7, height: 7, borderRadius: 4, marginLeft: 4, backgroundColor: theme.success }} />
-          <T variant="caption" tone="muted" numberOfLines={1}>{space.onlineCount.toLocaleString("es-ES")}</T>
+          <T variant="caption" tone="muted">{space.onlineCount.toLocaleString("es-ES")}</T>
         </>
       )}
     </View>

@@ -1,14 +1,13 @@
-import { useRef, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { View } from "react-native";
-import Animated, { interpolate, useAnimatedStyle, ZoomIn, type SharedValue } from "react-native-reanimated";
-import ReanimatedSwipeable, { SwipeDirection, type SwipeableMethods } from "react-native-gesture-handler/ReanimatedSwipeable";
+import Animated, { ZoomIn } from "react-native-reanimated";
 import { messageLine, messageSpeaker, plainText, shortWhen } from "@nhur/domain";
 import { withAlpha } from "@nhur/ui";
 import { useConversationSignals } from "@/data/realtime";
 import { useChannel, useOwnerId, useSpace, type ConversationSummary } from "@/data/social/selectors";
 import { channelIcon } from "@/features/channels/channel-kinds";
 import { useSocialSelector } from "@/features/social/social-context";
-import { Avatar, Counter, gradient, haptics, Icon, MemberAvatar, Press, SpaceIcon, T, useTheme, type IconName } from "@/ui";
+import { Avatar, Counter, gradient, Icon, MemberAvatar, Press, SpaceIcon, SwipeRow, T, useTheme } from "@/ui";
 import { TypingDots, typingText } from "./chat-top";
 
 export interface InboxRowProps {
@@ -33,7 +32,6 @@ export function InboxRow({ item, now, pinned, muted, calls, selected, live, onOp
   const draft = useSocialSelector((s) => s.messageDrafts?.[item.id] ?? "");
   const line = useSocialSelector((s) => (item.last ? messageLine(s, item.last) : (channel?.topic || channel?.description || "")));
   const own = useSocialSelector((s) => item.last?.authorId === s.ownerId);
-  const swipe = useRef<SwipeableMethods>(null);
   const direct = item.kind === "direct";
   const spoken = item.last && !item.last.deletedAt && item.last.kind !== "system" ? item.last : null;
   const speaker = !spoken ? "" : own && !spoken.mask ? "Tú: " : direct ? "" : `${messageSpeaker(spoken)}: `;
@@ -48,29 +46,12 @@ export function InboxRow({ item, now, pinned, muted, calls, selected, live, onOp
       </T>
     );
   return (
-    <ReanimatedSwipeable
-      ref={swipe}
-      friction={1.6}
-      leftThreshold={64}
-      rightThreshold={56}
-      overshootLeft={false}
-      overshootRight={false}
-      // Towards the right there is only one thing to do, so letting go does it.
-      renderLeftActions={item.unread > 0 ? (progress) => <SwipeHint progress={progress} /> : undefined}
-      onSwipeableWillOpen={(side) => {
-        // The name of the side is the one the row moves to.
-        if (side !== SwipeDirection.RIGHT || !item.unread) return;
-        swipe.current?.close();
-        haptics.success();
-        onRead();
-      }}
-      renderRightActions={(progress, _translation, methods) => (
-        // Behind the row until it slides. The menu of the row says the same to the keyboard and to screen readers.
-        <View aria-hidden style={{ flexDirection: "row", gap: 8, paddingLeft: 10, paddingRight: 6, alignItems: "center" }}>
-          <SwipeAction progress={progress} icon={muted ? "bell" : "bellOff"} label={muted ? "Avisar" : "Silenciar"} onPress={() => { methods.close(); onMute(); }} />
-          <SwipeAction progress={progress} icon={pinned ? "pinOff" : "pin"} label={pinned ? "Soltar" : "Fijar"} onPress={() => { methods.close(); onPin(); }} />
-        </View>
-      )}
+    <SwipeRow
+      onRight={item.unread > 0 ? { icon: "checkAll", label: "Leído", onPress: onRead } : undefined}
+      left={[
+        { icon: muted ? "bell" : "bellOff", label: muted ? "Avisar" : "Silenciar", onPress: onMute },
+        { icon: pinned ? "pinOff" : "pin", label: pinned ? "Soltar" : "Fijar", onPress: onPin },
+      ]}
     >
       <Press
         label={`${item.name}${place ? `, ${place}` : ""}. ${urgent ? "Te hablan a ti. " : ""}${item.unread ? `${item.unread} sin leer. ` : ""}${pinned ? "Fijado. " : ""}${muted ? "Silenciado. " : ""}${speaker}${line}`}
@@ -124,7 +105,7 @@ export function InboxRow({ item, now, pinned, muted, calls, selected, live, onOp
           </View>
         </View>
       </Press>
-    </ReanimatedSwipeable>
+    </SwipeRow>
   );
 }
 const none: string[] = [];
@@ -148,39 +129,5 @@ function LivePreview({ id, children }: { id: string; children: ReactNode }) {
       <T variant="callout" tone="accent" numberOfLines={1} style={{ flexShrink: 1 }}>{typingText(typing)}</T>
       <TypingDots color={theme.accentInk} />
     </View>
-  );
-}
-function useGrow(progress: SharedValue<number>) {
-  return useAnimatedStyle(() => {
-    const amount = interpolate(progress.get(), [0.2, 1], [0, 1], "clamp");
-    return { opacity: amount, transform: [{ scale: 0.6 + amount * 0.4 }] };
-  });
-}
-function SwipeHint({ progress }: { progress: SharedValue<number> }) {
-  const theme = useTheme(), grow = useGrow(progress);
-  return (
-    <View style={{ width: 92, alignItems: "center", justifyContent: "center" }}>
-      <Animated.View style={[{ alignItems: "center", gap: 4 }, grow]}>
-        <Icon name="checkAll" size={22} color={theme.success} strokeWidth={2.3} />
-        <T variant="caption" weight="semibold" tone="success">Leído</T>
-      </Animated.View>
-    </View>
-  );
-}
-function SwipeAction({ progress, icon, label, onPress }: { progress: SharedValue<number>; icon: IconName; label: string; onPress: () => void }) {
-  const theme = useTheme(), grow = useGrow(progress);
-  return (
-    <Animated.View style={grow}>
-      <Press
-        label={label}
-        haptic="select"
-        focusable={false}
-        onPress={onPress}
-        style={{ width: 70, height: 60, alignItems: "center", justifyContent: "center", gap: 4, borderRadius: theme.radius.md, backgroundColor: theme.raised, borderWidth: 1, borderColor: theme.line }}
-      >
-        <Icon name={icon} size={20} color={theme.ink} />
-        <T variant="caption">{label}</T>
-      </Press>
-    </Animated.View>
   );
 }

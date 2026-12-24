@@ -5,6 +5,9 @@
 - Added a catalog of texts in Spanish and English, starting with Settings, the status and the common controls. The language is chosen in Settings, and lint rejects any new text outside the catalog.
 - Glass, glow and motion are three separate switches over a solid interface, with four named combinations. The device picks one until the person does, and a Space can no longer turn on what someone turned off.
 - Onest is the letter of Nhur, with Latin and Cyrillic. Spaces keep the letter they chose for their titles.
+- Text goes up to 160 % in Settings, and buttons, rows, tabs and top bars grow with it instead of cutting their names.
+- The phone only vibrates when something changes. It used to do it on every touch.
+- A notice is marked as read by swiping it or with its button, and it can be undone.
 - Privacy in Settings opens again. It was left blank because its options looked new every time they were read.
 
 ## 2026-12-24 — Daily life, care and open source

@@ -45,7 +45,7 @@ export function AuthorLine({ userId, name, spaceId, createdAt, extra, hideSpace 
               <T variant="caption" weight="medium" tone="accent" numberOfLines={1}>{space?.name ?? "Global"}</T>
             </Press>
           )}
-          <T variant="caption" tone="muted" numberOfLines={1}>{hideSpace ? details : `\u00A0· ${details}`}</T>
+          <T variant="caption" tone="muted" style={{ flexShrink: 0 }}>{hideSpace ? details : `\u00A0· ${details}`}</T>
         </View>
       </View>
     </View>

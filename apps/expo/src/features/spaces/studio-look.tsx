@@ -95,7 +95,7 @@ export function ColorPanel({ theme, onChange }: LookPanelProps) {
           <T variant="label" tone="muted">Combinaciones con tu color</T>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 10 }}>
             {harmonies(theme.accent).map((pair) => (
-              <Press key={pair.name} label={`Combinación ${pair.name}`} haptic="select" onPress={() => onChange({ accent: pair.accent, accentAlt: pair.accentAlt }, `harmony:${pair.name}`)} style={{ flexGrow: 1, flexBasis: "45%", minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10, padding: 10, borderRadius: ui.radius.md, borderWidth: 1, borderColor: ui.line }}>
+              <Press key={pair.name} label={`Combinación ${pair.name}`} onPress={() => onChange({ accent: pair.accent, accentAlt: pair.accentAlt }, `harmony:${pair.name}`)} style={{ flexGrow: 1, flexBasis: "45%", minHeight: 48, flexDirection: "row", alignItems: "center", gap: 10, padding: 10, borderRadius: ui.radius.md, borderWidth: 1, borderColor: ui.line }}>
                 <View style={[{ width: 40, height: 24, borderRadius: 12, backgroundColor: pair.accent }, gradient(`linear-gradient(100deg, ${pair.accent}, ${pair.accentAlt})`)]} />
                 <T variant="caption" style={{ flex: 1 }}>{pair.name}</T>
               </Press>
@@ -142,7 +142,7 @@ function Samples<V extends string>({ options, names, value, onChange, theme, fie
       {options.map((option) => (
         <View key={option} style={{ flexGrow: 1, flexBasis: columns }}>
           <ThemeStage theme={{ ...theme, [field]: option }} still={option !== value}>
-            <Press label={names[option]} selected={option === value} haptic="select" onPress={() => onChange(option)} style={{ minHeight: height, padding: 10, justifyContent: "flex-end", overflow: "hidden", borderRadius: ui.radius.md, borderCurve: "continuous", borderWidth: 1, borderColor: ui.lineStrong }}>
+            <Press label={names[option]} selected={option === value} onPress={() => onChange(option)} style={{ minHeight: height, padding: 10, justifyContent: "flex-end", overflow: "hidden", borderRadius: ui.radius.md, borderCurve: "continuous", borderWidth: 1, borderColor: ui.lineStrong }}>
               <Backdrop />
               {children(names[option])}
               {option === value && <GlowEdge radius={ui.radius.md} width={2.5} />}
