@@ -1,10 +1,10 @@
 import { useState, type PropsWithChildren } from "react";
 import { View } from "react-native";
-import { useRouter, type Href } from "expo-router";
+import type { Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import type { SocialSpace } from "@nhur/domain";
 import { useIsMember } from "@/data/social/selectors";
 import { governanceHref } from "@/features/governance";
-import { openCopySheet, openPasteSheet } from "@/features/packs";
 import { openExport } from "@/features/portability";
 import { openReport } from "@/features/safety";
 import { useAreaReady } from "@/features/social/areas";
@@ -23,7 +23,7 @@ function Group({ title, children }: PropsWithChildren<{ title: string }>) {
   );
 }
 
-/** What does not fit in the bar below: what this place agrees on, what is yours in it and what its team does. */
+/** What this place agrees on and what is yours in it. What its team does is in Team. */
 export function SpaceMenu({ space, open, onClose }: { space: SocialSpace; open: boolean; onClose: () => void }) {
   const router = useRouter(), member = useIsMember(space.id), powers = useSpacePowers(space), governed = useAreaReady("governance");
   const { mutate } = useSocialActions();
@@ -44,19 +44,11 @@ export function SpaceMenu({ space, open, onClose }: { space: SocialSpace; open: 
     const result = await mutate({ type: "space_leave", spaceId: space.id });
     if (!result.ok) return toast.error(result.error.message);
     toast.info(`Has salido de ${space.name}`);
-    router.replace(routes.spaces());
+    router.replace(routes.global());
   };
   return (
     <>
       <Sheet open={open} onClose={onClose} title={space.name}>
-        {(powers.design || powers.moderate) && (
-          <Group title="Llevarlo">
-            {powers.design && <Row icon="palette" title="Estudio" subtitle="Aspecto, portada, normas y niveles" onPress={go(routes.spaceStudio(space.id))} />}
-            {powers.moderate && <Row icon="gavel" title="Moderación" subtitle="Denuncias, recursos y lo que espera revisión" onPress={go(routes.spaceModeration(space.id))} />}
-            {powers.design && <Row icon="copy" title="Copiar o hacer un pack" subtitle="Su estructura y su aspecto, sin su gente" onPress={then(() => openCopySheet({ kind: "space", spaceId: space.id }))} />}
-            {powers.design && <Row icon="download" title="Traer piezas" subtitle="De un pack, una plantilla o lo último que copiaste" onPress={then(() => openPasteSheet({ spaceId: space.id }))} />}
-          </Group>
-        )}
         <Group title="Este Entorno">
           {governed && <Row icon="scrollText" title="Normas y votaciones" subtitle="Lo que se acuerda aquí y las medidas que se toman" onPress={go(governanceHref(space.id))} />}
           <Row icon="crown" title="Roles" subtitle="Quién es quién y qué puede hacer" onPress={go(routes.spaceRoles(space.id))} />

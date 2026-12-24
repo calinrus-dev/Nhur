@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { useMember } from "@/data/social/selectors";
 import { RoleBadge, RoleName, topRole } from "@/features/channels/role-crest";
 import { hasConversationMark, markConversation, messageExpired, messageUnlocked, parseMedia, type SocialMessage } from "@nhur/domain";

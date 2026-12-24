@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import { create } from "zustand";
 import { blocksToText, entryPlainText, isPageBlock } from "@nhur/blocks";

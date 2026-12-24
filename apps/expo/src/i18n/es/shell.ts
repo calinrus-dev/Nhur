@@ -12,9 +12,7 @@ export const shell = {
     ideas: [["🌙", "Dibujando"], ["✍️", "Escribiendo"], ["🎲", "En partida"], ["🎧", "Con música"], ["📚", "Estudiando"], ["☕", "Ahora vuelvo"], ["💬", "Con ganas de hablar"], ["😴", "Descansando"]] as [string, string][],
   },
   map: {
-    title: "Así se mueve uno por aquí",
-    done: "Entendido",
-    global: ["Global es la plaza", "Lo que publica la gente de todo Nhur."],
+    global: ["Inicio lo junta todo", "Lo que te espera y lo que publica la gente. Tus Entornos van al lado."],
     spaces: ["Cada Entorno es una casa", "Con sus Canales para hablar, su wiki y su gente."],
     chats: ["Los Chats son tuyos", "Mensajes privados, solo con quien tú eliges."],
   },

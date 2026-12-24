@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import { auras, avatarFrames, buyItem, lxBalance, nameStyles, storeCatalog, type SocialState } from "@nhur/domain";
 import { withAlpha } from "@nhur/ui";

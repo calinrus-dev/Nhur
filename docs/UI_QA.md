@@ -1,5 +1,15 @@
 # QA de la interfaz
 
+## Cimientos de la interfaz del 24 de diciembre de 2026
+
+En navegador, sobre la demostración y con la versión web exportada. Falta el teléfono y la tablet.
+
+- **Navegación.** A 412, 820, 1.180, 1.440 y 1.920 px: Inicio y sus páginas, un Entorno propio y uno ajeno, sus partes, Equipo, Explorar, Tú y una conversación. De 1.920 a 412 px se conserva el Entorno abierto. Los paneles se abrieron con botón y con Ctrl+B y Ctrl+J, se cerraron con Escape y se fijaron. Arrastrarlos en tablet no se ha probado.
+- **Recorrido a clics.** Desde el menú de PC y desde la barra y la fila del móvil: los cinco destinos, tres Entornos, sus partes, la lista de todos, una conversación y Volver. Aquí apareció que ir de un destino a otro no hacía nada, porque el router solo sabía volver desde algo abierto encima; quedó corregido y con prueba. También que un Entorno abierto desde el menú se quedaba al 90 % de su tamaño, porque las entradas de Reanimated en web conservan lo que miden a media animación.
+- **Enlaces.** `/space`, `/channels`, `/wiki`, `/space-members`, `/spaces?view=discover`, `/chats?open=` y `/member` con la propia cuenta llegan a su sitio, y Volver desde un enlace lleva a la lista que toca.
+- **Textos.** Un guion buscó textos cortados con la letra al 160 % a 320 y 412 px, y al 130 % a 412, 820 y 1.180 px. Solo llevan puntos suspensivos los que escribe la gente. Ninguna pantalla se sale de lado.
+- **Contraste.** 4,5:1 en los 24 temas con las ocho combinaciones de efectos, en prueba automática sobre el lienzo y sus superficies. El texto sobre una foto se miró a ojo.
+
 ## Teléfono del 24 de diciembre de 2026
 
 Un teléfono Android ARM64 con Android 17, 120 Hz, navegación de tres botones y letra del sistema al 160 %. El APK compilado en GitHub se instaló con `adb install -r` sobre la versión anterior, sin borrar datos. Se probó la demostración en dos rondas, la segunda con la interfaz de ese mismo día.

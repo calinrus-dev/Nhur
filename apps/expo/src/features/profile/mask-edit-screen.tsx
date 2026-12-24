@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import Animated, { FadeIn, FadeOut, LinearTransition } from "react-native-reanimated";
 import { identityLimits as max, type MaskSection, type MaskTemplate, type PictureRef, type SocialMask } from "@nhur/domain";

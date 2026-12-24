@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { StyleSheet, View } from "react-native";
-import { usePathname, useRouter } from "expo-router";
+import { usePathname } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { create } from "zustand";
 import {
   channelRating, entryIsShut, entryRating, maskIsShut, placedRating, reachesAge, spaceRating, veilOf, wikiPageIsShut,

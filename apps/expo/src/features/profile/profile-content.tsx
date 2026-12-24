@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useWindowDimensions, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import type { ProfileViewer } from "@nhur/domain";
 import { useMember, useMySpaces } from "@/data/social/selectors";
 import { RoleBadge, staffRoles } from "@/features/channels/role-crest";

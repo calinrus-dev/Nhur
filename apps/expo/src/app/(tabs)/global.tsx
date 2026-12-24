@@ -1,1 +1,1 @@
-export { GlobalScreen as default } from "@/features/content/global-screen";
+export { HomeScreen as default } from "@/features/home/home-screen";

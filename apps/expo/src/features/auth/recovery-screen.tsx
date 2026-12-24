@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { isSupabaseConfigured } from "@/auth/supabase.client";
 import { useSession } from "@/auth/session-provider";
 import { exchangeAuthCode, requestPasswordReset, updatePassword } from "@/auth/social-auth.service";

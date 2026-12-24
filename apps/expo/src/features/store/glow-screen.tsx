@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import Animated, { FadeIn } from "react-native-reanimated";
 import type { MemberView } from "@nhur/domain";
 import { useMember, useOwnerId } from "@/data/social/selectors";

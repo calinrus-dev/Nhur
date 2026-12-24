@@ -2,7 +2,7 @@
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import Animated, { FadeIn, FadeOut, LinearTransition, useAnimatedStyle, useDerivedValue, withSpring } from "react-native-reanimated";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import {
   canReadChannel,
   compareChannels,

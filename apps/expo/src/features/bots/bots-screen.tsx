@@ -51,7 +51,7 @@ function Studio() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
   if (!canConfigureBots(ownerId, demo))
-    return <Empty icon="lock" title="Sin acceso" body="El estudio de bots está reservado al propietario de Nhur." action={{ children: "Ir a Global", href: "/global" }} />;
+    return <Empty icon="lock" title="Sin acceso" body="El estudio de bots está reservado al propietario de Nhur." action={{ children: "Ir a Inicio", href: "/global" }} />;
 
   const patch = (value: Partial<BotConfiguration>) => setDraft((current) => ({ ...current, ...value }));
   const select = (bot: BotConfiguration) => {

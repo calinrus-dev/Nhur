@@ -9,8 +9,8 @@ Nhur is an open-source social network for communities of any kind, built with Ex
 ## Product language (repository-wide)
 
 - Nhur is the product. Glow and Glow Up are its two paid subscriptions; free is the default account state.
-- Spanish UI: Global, Entornos, Canales, Entradas, Máscaras, Smart Blocks.
-- English code: Global, Spaces, Channels, Entries, ChannelMask, Block.
+- Spanish UI: Inicio, Explorar, Chats, Avisos, Tú, Entornos, Canales, Entradas, Máscaras, Smart Blocks.
+- English code: Global (the route and the code of Home), Spaces, Channels, Entries, ChannelMask, Block.
 - Do not call Entornos servers/groups or Entradas posts.
 - Community describes people; Entorno names the product place.
 - Glass, glow and motion (Cristal, Brillos, Movimiento) are three switches of each person, free and kept on the device: `useEffects()`. Sólida, Calma, Equilibrio and Inmersivo name four of their combinations. A Space never turns on what someone turned off. Glow and Glow Up only name the plans, and a plan only changes how someone looks.
@@ -24,7 +24,9 @@ docs/EXPERIENCE_MAP.md decides it, and a screen that contradicts it is wrong. Re
 - Each thing has one home. It may show up elsewhere, but touching it leads there.
 - Create (`features/shell/create-sheet.tsx`) offers only what can live where the person is.
 - `useSignals()` holds every mark: a number means someone speaks to you, a dot that there is news.
-- The four main tabs use `MainHeader` and the four parts of a Space use `SpaceHeader`, both in `features/shell/headers.tsx`.
+- The five destinations (`features/shell/destinations.ts`) use `MainHeader`. The five parts of a Space are one page, `features/spaces/space-page.tsx`, inside Home for its members. `features/shell/shell.tsx` folds and pins the panels.
+- Use `useRouter` from `@/hooks/use-router` and `Relocate` from `@/ui`: they go back to a destination instead of opening a second copy of it. Lint rejects the router of Expo.
+- `useWide()` measures the room that is left for the screen, and `useSize()` the window. Only the navigation reads `useSize()`.
 - When something confuses, remove a step before writing an explanation.
 
 ## Structure

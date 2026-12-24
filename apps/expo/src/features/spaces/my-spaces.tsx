@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { View } from "react-native";
-import { useRouter, type Href } from "expo-router";
+import type { Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { hasConversationMark, messageLine, messageSpeaker, type SocialSpace } from "@nhur/domain";
 import { useChannel, useConversationList, useMySpaces, useOwnerId, useSpace, type ConversationSummary } from "@/data/social/selectors";
 import { channelIcon, isRoom } from "@/features/channels/channel-kinds";

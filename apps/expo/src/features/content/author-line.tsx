@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { useMember, useSpace } from "@/data/social/selectors";
 import { RoleBadge, RoleName, topRole } from "@/features/channels/role-crest";
 import { openMemberSheet } from "@/features/profile/member-sheet";
@@ -36,7 +36,7 @@ export function AuthorLine({ userId, name, spaceId, createdAt, extra, hideSpace 
           {!hideSpace && (
             <Press
               role="link"
-              label={space ? `Ir a ${space.name}` : "Ir a Global"}
+              label={space ? `Ir a ${space.name}` : "Ir a Inicio"}
               pressScale={1}
               hitSlop={{ top: 4, bottom: 10, left: 4, right: 4 }}
               onPress={() => router.push(space ? routes.space(space.id) : routes.global())}

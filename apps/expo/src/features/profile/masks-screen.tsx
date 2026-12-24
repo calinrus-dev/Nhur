@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import type { SocialMask } from "@nhur/domain";
 import { useIsMember, useMySpaces, useOwnerId } from "@/data/social/selectors";
 import { useSocialSelector } from "@/features/social/social-context";

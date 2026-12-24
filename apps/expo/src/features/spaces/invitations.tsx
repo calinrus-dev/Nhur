@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import { ok, ValidationFailure, type Failure, type Result } from "@nhur/core";
 import { redeemInvite, validInviteCreator, type SocialSpace, type SpaceInvite } from "@nhur/domain";

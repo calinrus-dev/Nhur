@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { forwardOf, type ChannelForward } from "@nhur/domain";
 import { useSocialActions, useSocialSelector, useSocialStore } from "@/features/social/social-context";
 import { Button, Card, Icon, routes, Section, T, toast, useTheme } from "@/ui";

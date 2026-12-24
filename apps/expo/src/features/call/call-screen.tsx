@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { demoSpeakerAt } from "@/data/social/demo/call";
 import { useSpacePresence } from "@/data/realtime";
 import { useSpace } from "@/data/social/selectors";

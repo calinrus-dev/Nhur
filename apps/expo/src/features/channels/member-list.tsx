@@ -1,15 +1,14 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import { View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
-import { LegendList } from "@legendapp/list/react-native";
-import { activeModeration, hasSpacePermission, memberRank, type MemberView, type RolePermission, type SocialSpace } from "@nhur/domain";
+import { useRouter } from "@/hooks/use-router";
+import { AnimatedLegendList } from "@legendapp/list/reanimated";
+import { activeModeration, hasSpacePermission, memberRank, type MemberView, type SocialSpace } from "@nhur/domain";
 import { useSpacePresence, type PresenceStatus } from "@/data/realtime";
 import { useMemberPages } from "@/data/social/members";
-import { useIsMember, useOwnerId, useSpace } from "@/data/social/selectors";
+import { useIsMember, useOwnerId } from "@/data/social/selectors";
 import { openMemberSheet } from "@/features/profile/member-sheet";
-import { SpaceHeader } from "@/features/shell/headers";
-import { SpaceDock } from "@/features/shell/space-dock";
 import { useSocialActions, useSocialSelector } from "@/features/social/social-context";
+import { useFormat, useText } from "@/i18n";
 import {
   ActionSheet,
   Badge,
@@ -25,8 +24,6 @@ import {
   Row,
   routes,
   ScrollRow,
-  Screen,
-  ScreenHeader,
   SearchField,
   Sheet,
   Skeleton,
@@ -34,7 +31,6 @@ import {
   T,
   toast,
   useScreen,
-  useScreenScroll,
   ListColumn,
   useTheme,
 } from "@/ui";
@@ -44,42 +40,10 @@ import { RoleSheet } from "./role-sheet";
 import { useSpacePeople } from "./use-people";
 
 
-export function MembersScreen() {
-  const { space: spaceId = "" } = useLocalSearchParams<{ space?: string }>();
-  const space = useSpace(spaceId);
-  const can = useSocialSelector((s) => {
-    const found = s.spaces.find((item) => item.id === spaceId);
-    const has = (permission: RolePermission) => !!found && hasSpacePermission(s, found, permission);
-    return { moderate: has("mute_members") || has("kick_members") || has("ban_members") || has("review_entries") };
-  });
-  return (
-    <Screen
-      title="Miembros"
-      spaceId={spaceId}
-      scroll={false}
-      dock={space ? <SpaceDock spaceId={spaceId} active="members" /> : false}
-      header={
-        space ? (
-          <SpaceHeader
-            space={space}
-            section="Miembros"
-            right={can.moderate ? <IconButton icon="gavel" label="Moderación" variant="glass" href={routes.spaceModeration(spaceId)} /> : <IconButton icon="shield" label="Roles" variant="glass" href={routes.spaceRoles(spaceId)} />}
-          />
-        ) : <ScreenHeader title="Miembros" fallback={routes.spaces()} />
-      }
-    >
-      {space ? (
-        <MemberList space={space} />
-      ) : (
-        <Empty icon="users" title="Entorno no disponible" body="Puede que ya no tengas acceso." action={{ children: "Ver Entornos", href: routes.spaces() }} />
-      )}
-    </Screen>
-  );
-}
-
-function MemberList({ space }: { space: SocialSpace }) {
-  const { top, bottom } = useScreen(), onScroll = useScreenScroll();
-  const router = useRouter();
+/** People of a Space, the team first. */
+export function MemberList({ space }: { space: SocialSpace }) {
+  const { top, bottom, scrollY } = useScreen();
+  const router = useRouter(), { members: t } = useText(), { number } = useFormat();
   const people = useSpacePeople(space.id);
   const presence = useSpacePresence(space.id);
   const { hasMore, loading, error, loadMore } = useMemberPages(space.id, useIsMember(space.id));
@@ -123,25 +87,24 @@ function MemberList({ space }: { space: SocialSpace }) {
 
   return (
     <>
-      <LegendList
+      <AnimatedLegendList
         data={rows}
         keyExtractor={(person) => person.userId}
         extraData={`${muted.join()}|${JSON.stringify(presence)}`}
         estimatedItemSize={68}
         recycleItems
-        onScroll={onScroll}
         onEndReached={loadMore}
         onEndReachedThreshold={1}
-        scrollEventThrottle={16}
+        sharedValues={{ scrollOffset: scrollY }}
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ paddingTop: top + 12, paddingBottom: bottom + 24 }}
         ListHeaderComponent={
           <ListColumn><View style={{ gap: 12, paddingHorizontal: 16, paddingBottom: 12 }}>
-            <SearchField value={query} onChangeText={setQuery} placeholder="Buscar personas" />
-            <ScrollRow label="Filtrar miembros">
-              <Chip selected={filter === "all"} onPress={() => setFilter("all")}>Todos</Chip>
-              <Chip selected={filter === "online"} onPress={() => setFilter("online")}>{`En línea · ${online}`}</Chip>
-              <Chip selected={filter === "team"} onPress={() => setFilter("team")}>Equipo</Chip>
+            <SearchField value={query} onChangeText={setQuery} placeholder={t.search} />
+            <ScrollRow label={t.filter}>
+              <Chip selected={filter === "all"} onPress={() => setFilter("all")}>{t.all}</Chip>
+              <Chip selected={filter === "online"} onPress={() => setFilter("online")}>{t.onlineCount(online)}</Chip>
+              <Chip selected={filter === "team"} onPress={() => setFilter("team")}>{t.team}</Chip>
               {roles.map((role) => (
                 <Chip key={role.id} selected={filter === role.id} color={roleInk(theme, role)} onPress={() => setFilter(role.id)}>{role.name}</Chip>
               ))}
@@ -149,17 +112,17 @@ function MemberList({ space }: { space: SocialSpace }) {
             {chosen && (
               <Row
                 title={chosen.name}
-                subtitle="Ver qué puede hacer y quién lo tiene"
+                subtitle={t.roleLine}
                 left={<RoleCrest role={chosen} size={42} />}
                 onPress={() => setViewing(true)}
               />
             )}
-            <T variant="caption" tone="muted">{total === 1 ? "1 persona" : `${total.toLocaleString("es-ES")} personas`}</T>
+            <T variant="caption" tone="muted">{t.people(total, number(total))}</T>
             {!!error && <Notice tone="warning">{error}</Notice>}
           </View></ListColumn>
         }
-        ListFooterComponent={loading ? <Skeleton height={56} /> : error && hasMore ? <Button variant="glass" full icon="refresh" onPress={loadMore}>Cargar el resto</Button> : null}
-        ListEmptyComponent={<Empty icon="users" title="Nadie por aquí" body="Prueba con otro nombre o quita el filtro." action={{ children: "Ver a todos", onPress: () => { setQuery(""); setFilter("all"); } }} />}
+        ListFooterComponent={loading ? <Skeleton height={56} /> : error && hasMore ? <Button variant="glass" full icon="refresh" onPress={loadMore}>{t.loadRest}</Button> : null}
+        ListEmptyComponent={<Empty icon="users" title={t.nobody} body={t.nobodyLine} action={{ children: t.seeAll, onPress: () => { setQuery(""); setFilter("all"); } }} />}
         renderItem={({ item }) => (
           <ListColumn><MemberRow
             person={item}
@@ -174,16 +137,16 @@ function MemberList({ space }: { space: SocialSpace }) {
         open={!!menu}
         onClose={() => setMenu(null)}
         title={menu?.name}
-        subtitle={menu && !below && !menu.own ? "Tiene tu mismo rango o uno superior." : undefined}
+        subtitle={menu && !below && !menu.own ? t.sameRank : undefined}
         actions={
           menu
             ? [
-                { label: "Ver perfil", icon: "user", onPress: () => openMemberSheet(menu.userId, space.id) },
-                can.roles && (below || menu.own) && { label: "Asignar roles", icon: "shield", onPress: () => setRolesFor(menu.userId) },
-                can.mute && below && !muted.includes(menu.userId) && { label: "Silenciar", icon: "volumeOff", onPress: measureAction("mute") },
-                can.kick && below && { label: "Expulsar", icon: "leave", danger: true, onPress: measureAction("kick") },
-                can.ban && below && { label: "Vetar", icon: "ban", danger: true, onPress: measureAction("ban") },
-                can.mute && below && muted.includes(menu.userId) && { label: "Ver sus medidas", icon: "gavel", onPress: () => router.push(routes.spaceModeration(space.id)), hint: "Puedes retirarlas en Moderación." },
+                { label: t.profile, icon: "user", onPress: () => openMemberSheet(menu.userId, space.id) },
+                can.roles && (below || menu.own) && { label: t.giveRoles, icon: "shield", onPress: () => setRolesFor(menu.userId) },
+                can.mute && below && !muted.includes(menu.userId) && { label: t.mute, icon: "volumeOff", onPress: measureAction("mute") },
+                can.kick && below && { label: t.kick, icon: "leave", danger: true, onPress: measureAction("kick") },
+                can.ban && below && { label: t.ban, icon: "ban", danger: true, onPress: measureAction("ban") },
+                can.mute && below && muted.includes(menu.userId) && { label: t.measures, icon: "gavel", onPress: () => router.push(routes.spaceModeration(space.id)), hint: t.measuresLine },
               ]
             : []
         }
@@ -196,9 +159,9 @@ function MemberList({ space }: { space: SocialSpace }) {
 }
 
 function MemberRow({ person, space, presence, muted, onMenu }: { person: MemberView; space: SocialSpace; presence?: PresenceStatus; muted: boolean; onMenu?: () => void }) {
-  const theme = useTheme();
+  const theme = useTheme(), { members: t } = useText();
   const role = topRole(person);
-  const status = muted ? "Silenciado" : presence === "online" ? "En línea" : presence === "away" ? "Ausente" : "Desconectado";
+  const status = muted ? t.muted : presence === "online" ? t.online : presence === "away" ? t.away : t.offline;
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4, paddingLeft: 8, paddingRight: 6 }}>
       <Press
@@ -213,7 +176,7 @@ function MemberRow({ person, space, presence, muted, onMenu }: { person: MemberV
         <View style={{ flex: 1, minWidth: 0, gap: 4 }}>
           <View style={{ flexDirection: "row", alignItems: "center", gap: 6 }}>
             <RoleName name={person.name} role={role} look={person.cosmetics?.name} variant="subheading" style={{ flexShrink: 1 }} />
-            {person.own && <T variant="caption" tone="faint">(tú)</T>}
+            {person.own && <T variant="caption" tone="faint">{t.you}</T>}
             {muted && <Icon name="volumeOff" size={14} color={theme.warning} />}
           </View>
           <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 5 }}>
@@ -226,13 +189,13 @@ function MemberRow({ person, space, presence, muted, onMenu }: { person: MemberV
           </View>
         </View>
       </Press>
-      {onMenu && <IconButton icon="more" label={`Acciones sobre ${person.name}`} onPress={onMenu} />}
+      {onMenu && <IconButton icon="more" label={t.actions(person.name)} onPress={onMenu} />}
     </View>
   );
 }
 
 function AssignRoles({ space, userId, name, onClose }: { space: SocialSpace; userId: string | null; name?: string; onClose: () => void }) {
-  const { mutate } = useSocialActions();
+  const { mutate } = useSocialActions(), { members: t } = useText();
   const ownerId = useOwnerId();
   const rank = memberRank(space, ownerId);
   const roles = [...(space.presentation?.roles ?? [])].sort((a, b) => (b.rank ?? 10) - (a.rank ?? 10));
@@ -241,12 +204,12 @@ function AssignRoles({ space, userId, name, onClose }: { space: SocialSpace; use
     if (!result.ok) toast.error(result.error.message);
   }
   return (
-    <Sheet open={!!userId} onClose={onClose} title="Asignar roles" subtitle={name}>
+    <Sheet open={!!userId} onClose={onClose} title={t.giveRoles} subtitle={name}>
       {!!userId && userId !== ownerId && [staffRoles.admin, staffRoles.moderator].filter((role) => role.rank! < rank).map((role) => (
         <Row
           key={role.id}
           title={role.name}
-          subtitle={role.id === "admin" ? "Podrá hacer casi todo aquí." : "Podrá revisar y silenciar."}
+          subtitle={role.id === "admin" ? t.canAlmostAll : t.canReview}
           left={<RoleCrest role={role} size={36} />}
           right={<Switch label={role.name} value={(role.id === "admin" ? space.admins : space.moderators)?.includes(userId) ?? false} onChange={(on) => void assign(role.id, on)} />}
         />
@@ -255,12 +218,12 @@ function AssignRoles({ space, userId, name, onClose }: { space: SocialSpace; use
         <Row
           key={role.id}
           title={role.name}
-          subtitle={(role.rank ?? 10) >= rank ? "Está por encima de tu rango." : undefined}
+          subtitle={(role.rank ?? 10) >= rank ? t.above : undefined}
           left={<RoleCrest role={role} size={36} />}
           right={<Switch label={role.name} disabled={(role.rank ?? 10) >= rank} value={!!userId && role.memberIds.includes(userId)} onChange={(on) => void assign(role.id, on)} />}
         />
       ))}
-      {!roles.length && <Empty icon="shield" title="Sin roles" body="Crea el primero desde la pantalla de roles." action={{ children: "Ir a roles", href: routes.spaceRoles(space.id), onPress: onClose }} />}
+      {!roles.length && <Empty icon="shield" title={t.noRoles} body={t.noRolesLine} action={{ children: t.goRoles, href: routes.spaceRoles(space.id), onPress: onClose }} />}
     </Sheet>
   );
 }

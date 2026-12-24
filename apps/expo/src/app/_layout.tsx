@@ -1,5 +1,5 @@
 import { useEffect, useSyncExternalStore } from "react";
-import { Platform, View } from "react-native";
+import { Platform } from "react-native";
 import { DarkTheme, Stack, ThemeProvider as NavigationTheme, usePathname } from "expo-router";
 import Head from "expo-router/head";
 import { StatusBar } from "expo-status-bar";
@@ -22,14 +22,12 @@ import { PortabilityHost } from "@/features/portability";
 import { MemberSheetHost } from "@/features/profile/member-sheet";
 import { SafetyHost } from "@/features/safety";
 import { CreateHost } from "@/features/shell/create-sheet";
-import { DrawerHost, EdgeSwipe } from "@/features/shell/drawer";
-import { Rail } from "@/features/shell/rail";
+import { Shell } from "@/features/shell/shell";
 import { ConnectionPill, FirstFrame, LoadingVeil } from "@/features/shell/status";
-import { PlacesHost } from "@/features/shell/places";
 import { StatusSheetHost } from "@/features/shell/status-sheet";
 import { LanguageLoader } from "@/i18n";
 import { DevicePrefsLoader } from "@/hooks/use-device-prefs";
-import { CelebrationHost, ConfirmHost, GlowClockProvider, PortalHost, ThemeScope, ToastHost, useTheme, useWide } from "@/ui";
+import { CelebrationHost, ConfirmHost, GlowClockProvider, PortalHost, ThemeScope, ToastHost, useTheme } from "@/ui";
 import "@/global.css";
 
 void SplashScreen.preventAutoHideAsync().catch(() => {});
@@ -63,14 +61,12 @@ export default function RootLayout() {
               <GlowClockProvider>
                 <SoundProvider>
                   <ThemeScope>
-                    {hydrated ? <Shell /> : <FirstFrame />}
+                    {hydrated ? <Screens /> : <FirstFrame />}
                     <ConnectionPill />
                     <LoadingVeil />
                     <LanguageLoader />
                     <DevicePrefsLoader />
-                    <DrawerHost />
                     <CreateHost />
-                    <PlacesHost />
                     <NewChatHost />
                     <ChannelMenuHost />
                     <RoleCeremonyHost />
@@ -98,30 +94,22 @@ export default function RootLayout() {
 
 /** Before entering there is nothing to navigate to. */
 const outside = new Set(["/", "/auth-callback", "/forgot-password", "/reset-password", "/onboarding"]);
-/** Siblings of one place fade. Going deeper keeps the platform transition. */
-const siblings = ["space", "channels", "wiki", "space-members"] as const;
-function Shell() {
-  const theme = useTheme(), wide = useWide(), pathname = usePathname();
+function Screens() {
+  const theme = useTheme(), off = outside.has(usePathname());
   return (
-    <View style={{ flex: 1, flexDirection: "row", backgroundColor: theme.canvas }}>
-      {wide && !outside.has(pathname) && <Rail />}
-      {!outside.has(pathname) && <PushHost />}
-      <EdgeSwipe key="content">
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            animation: theme.motion ? "default" : "none",
-            fullScreenGestureEnabled: true,
-            contentStyle: { backgroundColor: theme.canvas },
-          }}
-        >
-          <Stack.Screen name="(tabs)" options={{ animation: theme.motion ? "fade" : "none" }} />
-          {siblings.map((name) => (
-            <Stack.Screen key={name} name={name} options={{ animation: theme.motion ? "fade" : "none", animationDuration: 180 }} />
-          ))}
-          <Stack.Screen name="compose" options={{ animation: theme.motion ? "slide_from_bottom" : "none" }} />
-        </Stack>
-      </EdgeSwipe>
-    </View>
+    <Shell off={off}>
+      {!off && <PushHost />}
+      <Stack
+        screenOptions={{
+          headerShown: false,
+          animation: theme.motion ? "default" : "none",
+          fullScreenGestureEnabled: true,
+          contentStyle: { backgroundColor: theme.canvas },
+        }}
+      >
+        <Stack.Screen name="(tabs)" options={{ animation: theme.motion ? "fade" : "none" }} />
+        <Stack.Screen name="compose" options={{ animation: theme.motion ? "slide_from_bottom" : "none" }} />
+      </Stack>
+    </Shell>
   );
 }

@@ -1,5 +1,6 @@
 import { View } from "react-native";
-import { useRouter, type Href } from "expo-router";
+import type { Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { canManageSpace } from "@nhur/domain";
 import { useMySpaces } from "@/data/social/selectors";
 import { useSocialSelector } from "@/features/social/social-context";

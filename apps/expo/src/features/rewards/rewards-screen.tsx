@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { levelName, levelProgress, levelsEnabled, type SocialSpace } from "@nhur/domain";
 import { useMySpaces } from "@/data/social/selectors";
 import { useContentQuery } from "@/features/content/derived";

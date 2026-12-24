@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { useSession } from "@/auth/session-provider";
 import { getSession } from "@/auth/session.service";
 import { deleteOwnAccount } from "@/data/social/account-erasure";

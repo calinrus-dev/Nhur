@@ -1,14 +1,15 @@
 import { useState } from "react";
 import { View } from "react-native";
 import Animated, { LinearTransition } from "react-native-reanimated";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { relativeTime } from "@nhur/domain";
 import { useSpace } from "@/data/social/selectors";
 import { openMeasure } from "@/features/governance";
 import { counted } from "@/features/content/formats";
+import { MainHeader } from "@/features/shell/headers";
 import { useSocialSelector } from "@/features/social/social-context";
 import { useText } from "@/i18n";
-import { Button, Card, Empty, Icon, IconButton, MemberAvatar, PageTabs, Press, Row, Screen, ScreenHeader, Section, Sheet, SpaceIcon, SwipeRow, T, ThemeScope, toast, useTheme, type IconName } from "@/ui";
+import { Button, Card, Empty, Icon, IconButton, MemberAvatar, PageTabs, Press, Row, Screen, Section, Sheet, SpaceIcon, SwipeRow, T, ThemeScope, toast, useTheme, type IconName } from "@/ui";
 import { readAllNotices, readNotices, unreadNotices, useNoticeEvents, useNotices, type ActivityNotice, type NoticeKind } from "./notices";
 import { Outbox } from "./outbox";
 import { QuickReply } from "./quick-reply";
@@ -29,12 +30,13 @@ export function ActivityScreen() {
   const notices = useNotices(), events = useNoticeEvents();
   const shown = notices.filter((notice) => shows(filter, notice));
   const fresh = shown.filter((notice) => notice.unread), seen = shown.filter((notice) => !notice.unread);
-  const unread = notices.some((notice) => notice.unread);
+  const unread = notices.some((notice) => notice.unread), { nav: t } = useText();
   const list = (items: ActivityNotice[]) => <Places notices={items} replying={replying} onReply={setReplying} />;
   return (
     <Screen
-      title="Avisos"
-      header={<ScreenHeader title="Avisos" right={unread && <Button size="sm" variant="ghost" icon="checkAll" onPress={() => readAllNotices(events)}>Marcar todo</Button>} />}
+      title={t.places.notifications}
+      dock
+      header={<MainHeader title={t.places.notifications} right={unread && <Button size="sm" variant="ghost" icon="checkAll" onPress={() => readAllNotices(events)}>Marcar todo</Button>} />}
       sticky={
         <PageTabs
           label="Qué avisos ver"

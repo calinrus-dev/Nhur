@@ -1,6 +1,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { BackHandler, View } from "react-native";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { LegendList } from "@legendapp/list/react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { blocksToText, isPageBlock } from "@nhur/blocks";

@@ -130,6 +130,8 @@ export function ScrollRow({ children, label, gap = 8, bleed = 16, snap, focus, b
     <ScrollView
       ref={scroller}
       horizontal
+      // Inside a page that also moves sideways, Android gives the finger to the row only when it asks for it.
+      nestedScrollEnabled={content > frame}
       accessibilityLabel={label}
       showsHorizontalScrollIndicator={false}
       keyboardShouldPersistTaps="handled"

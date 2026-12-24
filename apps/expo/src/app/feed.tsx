@@ -1,6 +1,5 @@
-import { Redirect } from "expo-router";
-import { routes } from "@/ui";
+import { Relocate, routes } from "@/ui";
 
 export default function Feed() {
-  return <Redirect href={routes.global()} />;
+  return <Relocate href={routes.global()} />;
 }

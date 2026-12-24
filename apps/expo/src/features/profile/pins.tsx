@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Linking, StyleSheet, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { canReadEntry, canReadWikiPage, entryRating, pinKey, pinSpace, placedRating, profilePins, viewerState, visibleSpace, type PictureRef, type ProfilePin, type ProfileViewer, type SocialState } from "@nhur/domain";
 import { mixHex, withAlpha } from "@nhur/ui";
 import { useOwnerId } from "@/data/social/selectors";

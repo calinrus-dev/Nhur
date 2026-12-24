@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { StyleSheet, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import Animated, { FadeInRight, FadeOutLeft } from "react-native-reanimated";
 import { visibleSpace } from "@nhur/domain";
 import { withAlpha } from "@nhur/ui";
@@ -43,7 +43,7 @@ function Steps({ step, onStep: setStep }: { step: number; onStep: (step: number)
     setBusy(false);
     if (failure) return setError(failure);
     celebrate();
-    router.replace(routes.spaces());
+    router.replace(routes.global());
   }
   function next() {
     setError("");

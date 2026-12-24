@@ -1,5 +1,5 @@
 import { StyleSheet, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { isPlainRating, type SocialSpace, type WikiCategory, type WikiPage, type WikiStatus } from "@nhur/domain";
 import { RatingBadge } from "@/features/safety";
 import { Badge, Glass, gradient, Icon, Picture, Press, routes, spaceCover, T, useTheme, type IconName } from "@/ui";

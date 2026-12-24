@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import { canReadEntry, type Block, type SocialState } from "@nhur/domain";
 import { blocksToText, textToBlocks } from "@nhur/blocks";

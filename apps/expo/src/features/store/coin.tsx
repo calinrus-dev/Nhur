@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { lxBalance } from "@nhur/domain";
 import { useSocialSelector, useSocialStatus } from "@/features/social/social-context";
 import { accentGradient, AnimatedNumber, glowShadow, Icon, Press, T, useTheme } from "@/ui";

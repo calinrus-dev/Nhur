@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import {
   canWriteChannel,
   coversRating,

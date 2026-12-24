@@ -24,13 +24,13 @@ import { startReading } from "./reading";
 import { ReactionSheet } from "./reactions";
 import { useConversationInfo, useMessageActions, useReadMark, type ConversationInfo } from "./use-conversation";
 
-/** A whole conversation with its own look. `embedded` is the right side of a wide screen, and `message` the one to open it at. */
-export function Conversation({ id, message, embedded = false }: { id: string; message?: string; embedded?: boolean }) {
+/** A whole conversation with its own look. `message` is the one to open it at. */
+export function Conversation({ id, message }: { id: string; message?: string }) {
   const { ready, error } = useSocialStatus();
   const info = useConversationInfo(id);
   if (!ready || !info.readable)
     return (
-      <Screen title="Chat" header={<ScreenHeader title={ready ? info.name : "Chat"} back={!embedded} fallback={routes.chats()} />}>
+      <Screen title="Chat" header={<ScreenHeader title={ready ? info.name : "Chat"} fallback={routes.chats()} />}>
         {ready ? (
           <Unavailable target={{ kind: "channel", id }}>
             <MovedChannel channelId={id} />
@@ -52,9 +52,9 @@ export function Conversation({ id, message, embedded = false }: { id: string; me
         )}
       </Screen>
     );
-  return <OpenConversation key={id} id={id} message={message} info={info} embedded={embedded} />;
+  return <OpenConversation key={id} id={id} message={message} info={info} />;
 }
-function OpenConversation({ id, message: linked, info, embedded }: { id: string; message?: string; info: ConversationInfo; embedded: boolean }) {
+function OpenConversation({ id, message: linked, info }: { id: string; message?: string; info: ConversationInfo }) {
   const ownerId = useOwnerId(), { demo } = useSocialStatus(), { react } = useMessageActions();
   const [local] = useState(() => ({ openedAt: Date.now(), arrived: new Set<string>(), unfolded: new Set<string>(), ui: createChatUi() }));
   const chat: ChatContextValue = {
@@ -82,7 +82,7 @@ function OpenConversation({ id, message: linked, info, embedded }: { id: string;
         spaceId={info.space?.id}
         channelId={info.channel?.id}
         scroll={false}
-        header={<ConversationHeader info={info} typing={typing} online={Math.max(info.space?.onlineCount ?? 0, Object.values(presence).filter((status) => status === "online").length)} embedded={embedded} />}
+        header={<ConversationHeader info={info} typing={typing} online={Math.max(info.space?.onlineCount ?? 0, Object.values(presence).filter((status) => status === "online").length)} />}
       >
         <ConversationBody info={info} linked={linked} presence={presence} typing={typing} notifyTyping={notifyTyping} />
       </Screen>
@@ -90,14 +90,14 @@ function OpenConversation({ id, message: linked, info, embedded }: { id: string;
   );
 }
 
-function ConversationHeader({ info, typing, online, embedded }: { info: ConversationInfo; typing: TypingPerson[]; online: number; embedded: boolean }) {
+function ConversationHeader({ info, typing, online }: { info: ConversationInfo; typing: TypingPerson[]; online: number }) {
   const theme = useTheme(), { ui } = useChat();
   const place = info.kind === "direct" ? "Mensaje directo" : (info.space?.name ?? (info.conversation ? `Grupo de ${info.conversation.participantIds.length}` : ""));
   const subtitle = online && info.member ? `${place} · ${online} en línea` : place;
   return (
     <ScreenHeader
-      back={!embedded}
-      fallback={routes.chats()}
+     
+      fallback={info.kind === "channel" && info.space ? routes.channels(info.space.id) : routes.chats()}
       right={
         <>
           {info.member && (info.channel?.kind === "voice" || info.channel?.kind === "stage") && <IconButton icon="headphones" label="Entrar en el Canal de voz" color={theme.accentInk} href={routes.call(info.channel.id)} />}

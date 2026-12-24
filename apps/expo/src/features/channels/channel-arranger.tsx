@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { Gesture, GestureDetector } from "react-native-gesture-handler";
 import Animated, { useAnimatedStyle, useSharedValue, withSpring, type SharedValue } from "react-native-reanimated";
 import { scheduleOnRN } from "react-native-worklets";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { compareChannels, hasSpacePermission, spaceChannelGroups, type ChannelGroup, type SocialChannel } from "@nhur/domain";
 import { useSocialActions, useSocialSelector } from "@/features/social/social-context";
 import { ActionSheet, Button, confirm, Field, Glass, haptics, Icon, IconButton, routes, Row, Section, Sheet, springs, T, toast, useTheme } from "@/ui";

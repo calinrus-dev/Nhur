@@ -6,4 +6,5 @@ export { ClosingNotice, OwnershipInvite } from "./ownership";
 export { governanceHref, type GovernanceTab } from "./parts";
 export { openPersonFile } from "./person-file";
 export { PowersField } from "./powers-field";
+export { useWaitingCases } from "./queries";
 export { openRuleChanges, RulesNews, RulesSheet } from "./rules";

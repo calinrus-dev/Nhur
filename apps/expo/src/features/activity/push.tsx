@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from "react";
 import { AppState } from "react-native";
-import { useGlobalSearchParams, usePathname, useRouter, type Href } from "expo-router";
+import { useGlobalSearchParams, usePathname, type Href } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { canReadConversation, mutedConversations, pushFor, pushTarget, type PushTarget, type SocialState } from "@nhur/domain";
 import { askPermission, canPush, clearAllNotices, forgetTouched, readPermission, useTouched, type PushPermission } from "@/data/push/device";
 import { discardDevice, registerDevice, timeZone } from "@/data/push/registration";

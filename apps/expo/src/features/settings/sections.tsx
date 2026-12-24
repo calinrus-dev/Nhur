@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Linking, Platform, View } from "react-native";
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { defaultPrivacy, ownDirectPolicy, ownPrivacy, privacyOptions, type DirectPolicy, type PrivacyPreferences } from "@nhur/domain";
 import { useSession } from "@/auth/session-provider";
 import { useSound, type SoundCue } from "@/components/sound-provider";

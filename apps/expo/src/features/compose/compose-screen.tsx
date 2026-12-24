@@ -1,7 +1,8 @@
 import { useEffect, useEffectEvent, useState } from "react";
 import { AppState, Keyboard, Platform, StyleSheet, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { useIsFocused, useLocalSearchParams, useNavigation, useRouter } from "expo-router";
+import { useIsFocused, useLocalSearchParams, useNavigation } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import { randomUUID } from "expo-crypto";
 import { canEditEntry, ENTRY_BODY_LIMIT, rememberCopy, type EntryDraft, type EntryFormat, type SocialState } from "@nhur/domain";
 import { blocksToText, entryPlainText } from "@nhur/blocks";

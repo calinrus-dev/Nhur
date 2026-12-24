@@ -17,7 +17,6 @@ export interface InboxRowProps {
   muted: boolean;
   /** What is new speaks to this person: a direct, a mention or an answer. */
   calls: boolean;
-  selected: boolean;
   /** Listens to who is writing. Only for the ones at the top. */
   live: boolean;
   onOpen: () => void;
@@ -26,7 +25,7 @@ export interface InboxRowProps {
   onPin: () => void;
   onMute: () => void;
 }
-export function InboxRow({ item, now, pinned, muted, calls, selected, live, onOpen, onMore, onRead, onPin, onMute }: InboxRowProps) {
+export function InboxRow({ item, now, pinned, muted, calls, live, onOpen, onMore, onRead, onPin, onMute }: InboxRowProps) {
   const theme = useTheme();
   const space = useSpace(item.spaceId), channel = useChannel(item.kind === "channel" ? item.id : null);
   const draft = useSocialSelector((s) => s.messageDrafts?.[item.id] ?? "");
@@ -56,18 +55,17 @@ export function InboxRow({ item, now, pinned, muted, calls, selected, live, onOp
       <Press
         label={`${item.name}${place ? `, ${place}` : ""}. ${urgent ? "Te hablan a ti. " : ""}${item.unread ? `${item.unread} sin leer. ` : ""}${pinned ? "Fijado. " : ""}${muted ? "Silenciado. " : ""}${speaker}${line}`}
         hint="Mantén pulsado para más opciones"
-        selected={selected}
         onPress={onOpen}
         onLongPress={onMore}
         pressScale={0.985}
         hoverStyle={{ backgroundColor: theme.wash }}
         style={{
           minHeight: 78, flexDirection: "row", alignItems: "center", gap: 13, paddingLeft: 13, paddingRight: 11, paddingVertical: 10, borderRadius: theme.radius.md, overflow: "hidden",
-          backgroundColor: selected ? theme.washStrong : urgent ? theme.wash : fresh ? theme.glassFill : "transparent",
+          backgroundColor: urgent ? theme.wash : fresh ? theme.glassFill : "transparent",
         }}
       >
         {urgent && <View style={[{ position: "absolute", left: 0, top: 12, bottom: 12, width: 3.5, borderRadius: 2, backgroundColor: theme.accent }, gradient(`linear-gradient(180deg, ${theme.accent}, ${theme.accentAlt})`)]} />}
-        <View style={{ opacity: muted && !selected ? 0.62 : 1 }}>
+        <View style={{ opacity: muted ? 0.62 : 1 }}>
           {direct ? <MemberAvatar userId={item.id.slice(3)} name={item.name} size={54} shape="circle" />
             : space ? <SpaceIcon space={space} size={54} />
               : <GroupFace people={people} />}

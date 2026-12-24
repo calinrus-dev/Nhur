@@ -1,5 +1,6 @@
-import { charterOf, deskItems, findMeasure, measuresOf, publicLog, type SocialState } from "@nhur/domain";
+import { charterOf, deskItems, findMeasure, measuresOf, publicLog, type SocialSpace, type SocialState } from "@nhur/domain";
 import { useContentQuery } from "@/features/content/derived";
+import { useNow } from "@/hooks/use-now";
 
 const measureInputs = (s: SocialState) => [s.measureCases, s.moderationActions, s.spaces];
 export const useMeasures = (spaceId: string) => useContentQuery(`measures:${spaceId}`, measureInputs, (s) => measuresOf(s, spaceId));
@@ -19,3 +20,5 @@ export const useDesk = (spaceId: string, now: number) =>
     (s) => [...measureInputs(s), s.memberReports, s.entryReports, s.reports, s.entries, s.wikiPages, s.heldMessages, s.memberships, s.installationOperators],
     (s) => deskItems(s, spaceId, now),
   );
+/** How much waits for whoever looks after a Space. */
+export const useWaitingCases = (space: SocialSpace) => useDesk(space.id, useNow(false)).length;

@@ -1,4 +1,4 @@
-import { useRouter } from "expo-router";
+import { useRouter } from "@/hooks/use-router";
 import type { SocialMask } from "@nhur/domain";
 import { useSocialSelector } from "@/features/social/social-context";
 import { useMember, useOwnerId } from "@/data/social/selectors";
