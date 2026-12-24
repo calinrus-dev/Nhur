@@ -25,7 +25,7 @@ Empieza por [Producto](PRODUCT.md) y [Marca](BRAND.md). Después lee [Arquitectu
 - [CI y builds](CI_CD.md)
 - [Contrato entre cliente y servidor](CONTRACTS.md)
 - [Formato de las copias](ARCHIVE_FORMAT.md)
-- Decisiones: [inicio](decisions/0001-foundation.md), [seguir en Expo](decisions/0002-stay-on-expo.md), [edad y contenido adulto](decisions/0003-age-and-adult-content.md)
+- Decisiones: [inicio](decisions/0001-foundation.md), [seguir en Expo](decisions/0002-stay-on-expo.md), [edad y contenido adulto](decisions/0003-age-and-adult-content.md), [una red para cualquier comunidad](decisions/0004-any-community.md)
 
 ## Seguimiento
 

@@ -4,9 +4,19 @@
 
 **Nhur da un lugar a lo que te apasiona y a las personas con quienes quieres compartirlo.**
 
+Es una red social de código abierto para comunidades de cualquier tema. Quien monta una decide cómo es y puede llevarse una copia de lo que ha construido.
+
 Una conversación puede iniciar una amistad; una Entrada puede convertirse en la guía que todo un Entorno consulta. Nhur conecta ambos momentos y permite que cada comunidad construya su propia cultura.
 
-La primera beta se dirige a comunidades que ya tienen algo que compartir. Un club de anime puede comentar episodios y reunir sus teorías. Un grupo de rol puede separar la conversación, las escenas y las fichas. Una afición pequeña puede organizar preguntas, recomendaciones y recursos que serían difíciles de encontrar en un chat general. Cada Entorno decide sus reglas y su manera de recibir a quien llega.
+## Para quién
+
+Para comunidades que ya tienen algo que compartir, sea lo que sea. Un grupo de estudio puede reunir apuntes y contestar dudas. Un club de anime puede comentar episodios y ordenar sus teorías. Gente que dibuja puede enseñar procesos y proponer retos. Un grupo de rol puede separar la conversación, las escenas y las fichas. Una afición pequeña puede guardar recursos que se perderían en un chat general. Cada Entorno decide sus reglas y su manera de recibir a quien llega.
+
+El rol es uno de esos usos y tiene herramientas propias: Máscaras, narración, acciones y dados. Son opciones de un Canal. Quien monta otra cosa no tiene que encontrárselas ni entenderlas para usar Nhur.
+
+Al diseñar una función compartida, pruébala con dos comunidades muy distintas, por ejemplo una de estudio y una de rol. Si solo tiene sentido en una, es una opción de esa comunidad.
+
+## Primera prueba
 
 La primera prueba de producto será con pocos Entornos activos. Una persona nueva debe poder entender de qué va cada uno, leer sus reglas, encontrar un Canal y participar con la identidad que ha elegido. Una persona que regresa debe poder encontrar una conversación o una Entrada útil sin volver a preguntar dónde estaba.
 
@@ -22,7 +32,7 @@ La primera prueba de producto será con pocos Entornos activos. Una persona nuev
 
 ## Identidad contextual
 
-Una cuenta mantiene un perfil global. En cada Entorno puede adoptar una identidad local. Dentro de un Canal, una **Máscara** permite un nombre y avatar contextual, especialmente útil para rol.
+Una cuenta mantiene un perfil global. En cada Entorno puede adoptar una identidad local. Dentro de un Canal, una **Máscara** permite un nombre y avatar contextual. La usan sobre todo los Canales de rol.
 
 La interfaz debe mostrar con qué identidad se participa antes de enviar o publicar. Una Máscara no cambia los permisos de la cuenta ni promete anonimato frente a moderación. El diseño de investigación y acceso a datos de moderación debe limitarse por rol y auditarse.
 

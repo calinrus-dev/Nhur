@@ -1,8 +1,172 @@
 # Roadmap
 
-> El 23 de diciembre de 2026 se rehízo la interfaz, el almacén y el servidor. El 24 se aplicó en un proyecto alojado de pruebas y dos cuentas reales completaron el recorrido. Siguiente orden de trabajo: terminar las pruebas en un teléfono real, notificaciones push, y después voz con un servidor de medios. El estado por área está en [PROGRESS](../PROGRESS.md).
+> El 23 de diciembre de 2026 se rehízo la interfaz, el almacén y el servidor. El 24 se aplicó en un proyecto alojado de pruebas y dos cuentas reales completaron el recorrido. Lo que toca ahora está en el [orden de trabajo](#orden-de-trabajo). El estado por área está en [PROGRESS](../PROGRESS.md).
 
 Cada etapa termina con un resultado verificable.
+
+## Una red para cualquier comunidad
+
+Decidido el 24 de diciembre de 2026. Nhur es una red social de código abierto para comunidades de cualquier tema, y el rol es uno de sus usos. [La decisión](decisions/0004-any-community.md) explica por qué y [Producto](PRODUCT.md#para-quién), para quién. La base ya sirve: hay siete tipos de comunidad con su punto de partida y las Máscaras y los dados son opciones de cada Canal. Lo que queda es que se note al llegar.
+
+### Orden de trabajo
+
+Una sola cola. Cada tanda se prueba en un teléfono antes de empezar la siguiente, y lo que se decide en una no se rehace en otra.
+
+1. **El cierre al abrir Perfil en Android.** En un teléfono con Android 17, tocar Perfil cierra la app. El registro da un desbordamiento de pila en `RenderThread`, con `RenderNode::prepareTree` llamándose a sí mismo. Encaja con un cristal que desenfoca un contenedor donde está él mismo; falta confirmarlo. Se mira en `apps/expo/src/ui/glass.tsx` y en el `BlurTargetView` de `screen.tsx`. Aceptación: veinte aperturas seguidas de Perfil sin cierres, en ese teléfono.
+2. **Maquetas.** Dos o tres formas de navegar, con la portada de un Entorno, un chat y un perfil, para elegir una. De aquí salen también la base sólida, las letras y dos ambientes de muestra. No se escribe código de la app hasta elegir.
+3. **Cimientos.** La navegación elegida, los textos en catálogo con español e inglés, la base sólida con cristal, brillos y movimiento por separado, la tipografía, los tamaños de letra y de pantalla, los gestos, la vibración y las animaciones comunes. Todo lo demás se apoya aquí.
+4. **Lo de cada día.** Global, la portada de un Entorno, el chat, los avisos y el perfil con sus apartados, con deslizar y mantener pulsado.
+5. **Crear.** El editor de Entradas, copiar y pegar, montar un Entorno en un minuto y editar Canales y perfiles. Después, escribir entre varios.
+6. **Enseñarla.** Los ambientes que falten, la demostración con comunidades corrientes y la primera impresión. Al acabar esta tanda se puede enseñar en público.
+7. **Abrir la beta.** Invitar a un Entorno con un enlace, la mesa de quien modera, el panel de administración con lo que falta de la app de Amino y los avisos del equipo. Nadie de fuera entra antes de que se pueda moderar.
+8. **Que la gente vuelva.** Contador de seguidores, clasificación de miembros que cada Entorno pueda apagar, Monedas en lugar de LX, regalos, stickers propios y portugués de Brasil.
+9. **Voz entre personas**, que necesita un servidor de medios. [Comunicación](#3-comunicación-y-archivos-compartidos). Los demás idiomas entran según la gente que llegue.
+
+Los avisos push van en paralelo y no esperan a nadie.
+
+Lo que se pide a tres de ellas:
+
+- Demostración. La de ahora se tira entera: personas, conversaciones, Entradas, portadas y textos. No se arregla ni se traduce. La nueva se escribe de cero, en español y en inglés por separado, para que ninguna suene a traducción. [Qué comunidades trae](#las-comunidades-de-la-demostración).
+- Primera impresión. La pantalla de entrada, el asistente y los intereses de la bienvenida empiezan por el rol. Se cambian con las imágenes de la demostración nueva, y se recorre la app entera como una comunidad de estudio para apuntar cada palabra o control que no venga a cuento.
+- Enlace de invitación. Aceptación: una persona sin cuenta lo abre, ve a qué la invitan, se registra y acaba dentro.
+
+### La interfaz definitiva
+
+Se decide con maquetas antes de tocar más pantallas, y se prueba en un teléfono. El [mapa](EXPERIENCE_MAP.md) queda abierto en este punto y recogerá el resultado.
+
+- Dónde va cada cosa. Está mezclado: en el móvil conviven la barra de abajo, un panel que sale por la izquierda y el Perfil, y los tres enseñan cosas tuyas. Hay que decidir qué va abajo, si el panel se queda, cómo se cambia de Entorno y cómo es la portada de uno. Cada destino tiene una sola entrada principal.
+- El paso de Global a Entornos se siente raro, y la tarjeta «Así se mueve uno por aquí» explica con texto lo que debería entenderse al verlo.
+- El panel no sigue al dedo al abrirse. `EdgeSwipe` reconoce el gesto y lanza una animación aparte; al cerrar sí lo sigue. Si el panel se queda, se mueve con el dedo en los dos sentidos.
+- Todo lo que se pulsa vibra, porque `Press` trae `haptic = "tap"` de serie. La vibración se reserva para lo que cambia algo: enviar, reaccionar, fichar o confirmar.
+- Los textos se cortan, por ejemplo Responder, Copiar y Fijar en el menú de un mensaje. El teléfono de prueba usa la letra al 160 % y hay 159 textos limitados a una línea en 82 archivos. Un control con texto crece, pasa a otra línea o se recoloca, y las Entradas no se rompen en ningún ancho. Se comprueba a 320, 412 y 840 puntos, con la letra al 100 %, al 130 % y al 160 %.
+- Faltan gestos. Un aviso se desliza para marcarlo como leído o quitarlo, igual que ya se desliza un chat de la lista. Se revisa qué más se resuelve deslizando: cambiar de pestaña, cerrar una hoja, volver o responder. El mismo gesto hace lo mismo en toda la app, sigue al dedo, se puede deshacer y tiene un botón equivalente.
+- Mantener pulsado abre siempre lo que esa persona puede hacer con lo que tiene debajo: un mensaje, una Entrada, un Canal, un Entorno, alguien de la lista o un aviso. El menú sale de sus [permisos](GOVERNANCE.md): quien modera ve retirar, silenciar o fijar, y a quien no puede no se le enseñan apagadas. Las mismas acciones están también en un botón visible.
+- Las animaciones cuentan de dónde sale algo y adónde va, y se cortan si la persona toca otra cosa. Se apagan con el movimiento reducido.
+- El perfil tiene que ser de quien lo lleva y reconocerse de un vistazo. Se rehace su portada y se ordenan sus apartados: lo destacado, lo publicado, lo compartido y el muro, cada uno en su sitio. Lo guardado es privado mientras la persona no diga otra cosa.
+- Compartido es un apartado nuevo: lo que alguien ha querido enseñar de otras personas, sea una Entrada, una página de wiki, un Entorno o un perfil, con su comentario. Lleva a la casa del original y nombra a quien lo hizo. Solo lo ve quien ya podía ver el original, y si se borra o se cierra deja de verse.
+- Crear y editar se parecen en todas partes: Entorno, Canal, perfil, Máscara, rol y Entrada. Se ve cómo queda mientras se cambia, se sabe qué falta por guardar y se puede deshacer. Los ajustes frecuentes van delante y el resto, detrás.
+- Quien modera tiene una sola mesa con lo que le espera: denuncias, recursos, contenido retenido y avisos. Cada caso enseña el contexto, las medidas anteriores de esa persona y lo que se puede hacer, y se resuelve sin salir de ahí. A la persona afectada le llega el motivo y cómo recurrir. Las reglas de [Gobierno](GOVERNANCE.md) no cambian; cambia cómo se usan.
+- Un aviso del equipo de un Entorno se ve siempre dentro de la app: queda arriba en Avisos y en el Entorno hasta que la persona lo abre, aunque lo tenga silenciado. Al teléfono solo llega si ella ha encendido los avisos. Quien lo manda sabe cuántas personas lo han abierto, no quiénes, y hay un límite para que no se use de altavoz.
+- Montar un Entorno tiene que costar un minuto: nombre, tema y dentro. Lo demás viene puesto según el tipo de comunidad y se cambia después desde la propia portada, tocando lo que se quiere cambiar. Una lista corta dice qué falta para abrirlo a la gente, y se puede ignorar.
+- Administrar se hace desde un solo panel con miembros, roles, Canales, normas, aspecto y actividad. Lo de todos los días se resuelve en dos toques, se puede hacer con varias personas o Canales a la vez, y lo que no tiene vuelta atrás se confirma.
+
+Aceptación: una persona que no conoce la app llega a un Entorno, a un chat y a su perfil sin ayuda y sin tarjeta explicativa, y Calin da por buena la sensación al usarla en su teléfono.
+
+#### Idiomas
+
+La app está solo en español, con unos 2.200 textos escritos dentro del código y ninguna pieza para traducirlos. Se resuelve en los cimientos: lo que se rehaga nace ya con sus textos en un catálogo, y así no se toca dos veces.
+
+- Primero español e inglés, completos los dos. Después portugués de Brasil, y luego francés, ruso y alemán. El árabe va al final porque cambia el sentido de lectura, pero desde el principio se maqueta con inicio y fin en vez de izquierda y derecha. Son los siete idiomas que tuvo [Amino](https://en.wikipedia.org/wiki/Amino_(app)); el orden se revisa con la gente que llegue.
+- Los textos de ahora no se traducen. Los de la interfaz se escriben de nuevo con cada pantalla que se rehace, y los de la demostración, desde cero.
+- Se escribe en cada idioma, sin traducir palabra por palabra. Entorno, Canal, Entrada, Máscara y las monedas tienen su nombre decidido en cada uno. Plurales, fechas, números y nombres largos salen bien, y un idioma no se publica hasta que lo ha leído alguien que lo habla.
+- La app sigue el idioma del teléfono y se puede cambiar dentro. Los avisos, los errores del servidor, las plantillas, los correos y la demostración van en el mismo idioma.
+- Lo que escribe la gente se queda como está. Cada persona dice qué idiomas lee, y Global y Descubrir le enseñan esos. Un Entorno dice los suyos. Traducir un mensaje a petición se estudia aparte, porque manda el texto fuera.
+- Las normas, la ayuda ante una urgencia y la seguridad infantil no se quedan a medias: sin ellas traducidas y con teléfonos del país, ese idioma no se abre.
+
+Aceptación: una persona que solo lee inglés completa el primer recorrido sin ver una palabra en español que no haya escrito alguien, y la CI falla si aparece un texto fuera del catálogo.
+
+#### Cristal, brillos y movimiento
+
+La base es una interfaz sólida, sin transparencias ni luz, que ya tiene que ser bonita. Encima hay tres controles que cada persona enciende por separado:
+
+- Cristal: transparencia y desenfoque de barras, hojas y tarjetas.
+- Brillos: neón, halos, auras y luz de los ambientes. Se pueden llevar con cristal o sobre superficies sólidas.
+- Movimiento: fondos animados, partículas y transiciones vistosas. Lo que explica un gesto se queda, más corto.
+
+Hoy hay un solo ajuste con tres niveles que une brillos y movimiento, y el cristal lo pone el tema de cada Entorno. Calma, Equilibrio e Inmersivo pasan a ser combinaciones hechas de los tres controles, más una sólida. Manda la persona: un Entorno propone su aspecto y no puede encender lo que alguien ha apagado. Las ocho combinaciones se ven bien y pasan el contraste.
+
+Rendimiento, con cifras de un teléfono modesto y del de prueba:
+
+- La primera vez se elige una combinación según el aparato, y se avisa de que se puede cambiar. Con ahorro de batería o el teléfono caliente, los brillos y el movimiento bajan solos y vuelven después.
+- En segundo plano, con la pantalla apagada o detrás de otra pantalla, no se anima ni se dibuja nada, y solo queda la red que haga falta. Hoy los fondos paran al cambiar de pantalla; falta comprobar qué pasa al salir de la app.
+- Se mide cada combinación: cuadros con tirón al desplazarse, memoria, batería en diez minutos de uso y en una hora en segundo plano.
+
+#### Las comunidades de la demostración
+
+Se parte de lo que reunía a la gente en Amino y se hace una versión propia. No hay una clasificación fiable de sus comunidades. Consta que sus dos primeras aplicaciones fueron de [K-pop y de fotografía](https://en.wikipedia.org/wiki/Amino_(app)), que el K-pop fue [una de las más grandes](https://www.cheddar.com/media/the-most-popular-app-youve-never-heard-of/) y que también se citaban el anime y el rol. El resto es criterio nuestro para que quien la vea encuentre algo suyo.
+
+Primeras seis, terminadas del todo antes de empezar otra:
+
+1. Música y conciertos, con el K-pop dentro: calendario de lanzamientos, votaciones, listas y crónicas.
+2. Videojuegos: buscar equipo, guías, capturas y torneos.
+3. Fotografía: retos semanales, series, equipo y revisión de fotos.
+4. Cine y series: estrenos, debates sin destripes, clasificaciones y reseñas.
+5. Anime y manga: temporada, recomendaciones y dibujos.
+6. Cocina: recetas con foto y pasos, dudas y menú de la semana.
+
+Después: deporte, libros, dibujo, viajes, estudio y rol.
+
+Cada una se distingue de las demás a un metro de la pantalla. Trae su ambiente, entre ocho y doce personas con retrato y forma de escribir propia, cuatro Canales con conversaciones que se entienden, seis Entradas buenas de tipos distintos, una wiki empezada, normas suyas y alguna broma interna. Las cifras de miembros son creíbles. Los nombres, los textos y las imágenes son propios o tienen licencia: se habla de aficiones sin usar logotipos, personajes ni fotos de nadie. Se avisa de que es una demostración sin que estorbe.
+
+Aceptación: ningún tema ocupa más de uno de los tres primeros sitios, alguien que no conoce Nhur cree que son comunidades de verdad hasta que lee el aviso, y se puede enseñar sin pedir disculpas.
+
+#### Tipografía
+
+- Se revisa la escala completa: tamaños, grosores, interlineado y longitud de línea, con una letra de interfaz que se lea bien en pequeño y otra para los títulos. Hoy hay ocho letras para elegir y la escala es la misma para todas.
+- Más letras y mejor escogidas, por familias: limpias, con remate, redondas, de máquina, a mano y de fantasía. Cada una se ve con una frase antes de elegirla, y se comprueba que tenga los caracteres de los idiomas que ofrece la app.
+- Cada persona elige la letra de su nombre y la de sus burbujas, aparte de la que usa para leer la app.
+- En Ajustes, quien lee decide cómo ve a los demás: con la letra de cada uno o todas con una misma que elige. Lo mismo vale para el color y la forma de las burbujas. Solo cambia lo que ve esa persona, y nadie se entera.
+- Hay una letra de lectura fácil. Las muy decorativas no se usan en textos largos ni en avisos del equipo, y a partir de cierto tamaño de letra del teléfono se cambian solas por la de lectura.
+
+#### El editor de Entradas
+
+Tiene que dar un salto. Hoy hay bloques de texto, imagen, galería, vídeo enlazado, tabla, lista, encuesta y separadores, y aun así cuesta que algo quede bonito sin pelearse con él.
+
+- Se escribe en la página, tal como se va a leer. Las herramientas salen donde está el cursor y no tapan el texto con el teclado abierto.
+- Empezar por una maquetación hecha: artículo, guía, reseña, galería, receta, ficha, crónica o anuncio. Cambiar de maquetación conserva lo escrito.
+- Los bloques se mueven con el dedo, se ponen en columnas y se agrupan. Pegar un enlace, varias fotos o una tabla crea el bloque que toca.
+- Las imágenes mandan: portada, tamaño, encuadre, pie, galerías y texto alrededor. El ambiente del autor o del Entorno viste la Entrada entera.
+- Deshacer y rehacer siempre a mano, versiones guardadas y ninguna pérdida al cerrar la app.
+- Un borrador admite 100.000 caracteres y al publicar solo caben 12.000. O sube el límite de publicación o el editor lo avisa desde el principio; no puede descubrirse al final.
+
+Aceptación: tres personas que no conocen el editor publican desde el móvil una guía con fotos, tabla y galería, sin ayuda, y las tres quedan presentables con la letra al 100 % y al 160 %.
+
+#### Lo que traía la app de administración de Amino
+
+Amino tenía una app aparte para crear y llevar comunidades, ACM. Según [Wikipedia](https://en.wikipedia.org/wiki/Amino_(app)) y su [ficha de Google Play](https://play.google.com/store/apps/details?id=com.narvii.amino.manager), dejaba cambiar esto. En Nhur va dentro de la misma app.
+
+| ACM | Nhur |
+| --- | --- |
+| Tema, icono, lema y descripción | Está, en el estudio del Entorno |
+| Página de inicio por secciones | Está, con diez tipos de sección |
+| Menú lateral propio | Falta: qué destinos salen, en qué orden y con qué nombre |
+| Categorías para ordenar lo publicado | Falta: hoy solo hay etiquetas |
+| Líderes y curadores | Está, con roles y permisos propios |
+| Faltas, expulsiones y contenido denunciado | Está; se junta en la mesa de quien modera |
+| Difusiones a toda la comunidad | A medias: hay Canales de anuncios; faltan los avisos del equipo |
+| Idioma de la comunidad | Está: sale en su ficha y filtra en Descubrir |
+| Pedir salir en Explorar | Falta: una petición con los requisitos a la vista |
+
+Se añade un resumen de actividad para el equipo: gente nueva, gente que vuelve, Canales con vida y denuncias sin contestar. Son cifras del Entorno, sin seguir a nadie en concreto.
+
+#### Copiar, escribir entre varios y monedas
+
+- Copiar se entiende sin explicarlo. Mantener pulsado un bloque, una tabla, una maquetación o un ambiente ofrece copiar; al pegar en otra Entrada, otro Entorno o el chat, se ve antes cómo queda. Lo que se usa a menudo se guarda en una colección propia con nombre y miniatura. Los packs y sus códigos ya hacen el trabajo por debajo y pasan a segundo plano. Copiar algo de otra persona respeta lo que ella permita y conserva su nombre.
+- Escribir entre varios. Hoy se puede nombrar hasta doce colaboradores, que editan por turnos. Falta invitarlos desde la propia Entrada, ver quién está dentro y en qué bloque, dejar notas al margen, proponer cambios sin aplicarlos y recuperar una versión. Primero, un bloque lo edita una sola persona a la vez; escribir dos en el mismo párrafo queda para después. Al publicar firman todos.
+- LX pasa a llamarse Monedas, y Coins en inglés. Se entiende al leerlo y se traduce solo en cada idioma. La personalidad va en el icono, la animación y el sonido: «Bruma te ha dado 20 monedas». El cambio llega a la app, a la documentación y a los identificadores que se ven.
+- Dar monedas o un [regalo](#regalos) a alguien se hace desde su perfil, una Entrada o un mensaje, con una nota y una animación que respeta el control de movimiento. Quien recibe ve de quién vienen y puede apagarlo. Un Entorno puede tener un bote común con sus movimientos a la vista.
+- Se ganan participando y sirven para dar las gracias y para adornos. No se cambian por dinero ni dan permisos, y mandar una imagen o publicar no cuesta monedas. Las compras y los apoyos siguen cerrados a menores. Vender monedas o poder cobrarlas necesita una revisión legal y no entra aquí.
+- Las suscripciones se llaman Glow y Glow Up, y no cambian.
+
+#### Regalos
+
+- Además de monedas, se regalan cosas: una flor, un café, una medalla, un marco o un paquete entero. Cada regalo tiene su dibujo y su animación, de la pequeña a la que ocupa la pantalla un momento.
+- Se manda desde un perfil, una Entrada, un mensaje o una sala, con una nota y a la vista o en privado. Quien lo recibe lo agradece con un toque.
+- El perfil tiene una vitrina con los regalos recibidos, que cada persona ordena, esconde o cierra. Un Entorno puede tener los suyos, dibujados por su gente.
+- Sin trucos para gastar: el precio se ve antes, no hay cuentas atrás, sorteos de pago ni listas de quién regala más, y hay un tope diario que cada persona puede bajar.
+- Los regalos no se cambian por dinero. Las donaciones con dinero de verdad, a una persona o a un Entorno, son otra cosa: piden pagos, impuestos, reglas de las tiendas y revisión legal, y no se empiezan hasta tener eso. Las compras y los apoyos siguen cerrados a menores.
+
+#### Ambientes
+
+Un repertorio que se reutiliza en perfiles, Entornos, Canales, Entradas y burbujas. Hoy hay 24 temas, diez fondos animados, marcos y auras, y cada pieza se elige por su lado. Un ambiente las junta: paleta, fondo, marco, aura, burbujas y portadas que combinan. Es un paquete visual completo. El de nieve, por ejemplo, trae su paleta, su fondo, tres portadas, su marco, su aura, sus burbujas, sus separadores para Entradas, sus stickers y su regalo. Se aplica entero o por piezas y se comparte. La tienda y el perfil enseñan paquetes, y dentro cada pieza puesta en ti antes de elegirla.
+
+- Elementos: fuego, agua, hielo y nieve, tormenta, tierra y viento.
+- Naturaleza: bosque, desierto, montaña, costa, selva y jardín.
+- Cielo: amanecer, noche, aurora y espacio.
+- Sitios: ciudad de noche, cafetería, biblioteca, estudio de música, cancha y taller.
+- Sobrios: papel, tinta, piedra y uno sin nada que se mueva, para quien solo quiera leer.
+
+Cada uno tiene versión clara y oscura, pasa el contraste de texto, funciona sin movimiento y se mide en un teléfono modesto. Los de serie son gratis; Glow añade variantes, como dice la [filosofía](PHILOSOPHY.es.md#personalizar-no-es-pagar-por-existir). Dos salen de las maquetas y el resto se termina antes de la demostración, que los usa.
 
 ## Plan de evolución acordado el 29 de noviembre de 2026
 
@@ -67,7 +231,7 @@ El chat integra texto, citas, burbujas, emojis, stickers, imagen/archivo y graba
 
 Aceptación: revisar escritorio y móvil con controles útiles visibles; comprobar navegar → unirse → conversar → crear → guardar/reabrir → publicar. Registrar resultados en [QA](UI_QA.md). Exportar Android/iOS no equivale a probar el dispositivo.
 
-La siguiente prueba de beta se centra en un recorrido completo con comunidades de anime, rol y aficiones de nicho. La persona recién llegada encuentra un Entorno, entiende sus reglas, se une y envía un primer mensaje. Quien vuelve debe poder retomar el hilo y encontrar una Entrada anterior. Los criterios de salida incluyen probar el recorrido en móvil y escritorio con el servicio alojado y comprobar que las acciones de moderación y los cambios de pertenencia se reflejan en ambas cuentas.
+La siguiente prueba de beta se centra en un recorrido completo con comunidades de temas distintos, por ejemplo una de estudio, una de anime y una de rol. La persona recién llegada encuentra un Entorno, entiende sus reglas, se une y envía un primer mensaje. Quien vuelve debe poder retomar el hilo y encontrar una Entrada anterior. Los criterios de salida incluyen probar el recorrido en móvil y escritorio con el servicio alojado y comprobar que las acciones de moderación y los cambios de pertenencia se reflejan en ambas cuentas.
 
 El editor pasó las pruebas web de altura reducida, zoom, regreso a la posición de edición y publicación. En Android físico se probaron el teclado, la reapertura del borrador y la publicación en la demo al 160 %. Quedan la galería y repetir el recorrido con dos cuentas en un proyecto alojado. [QA del editor](UI_QA.md#editor-móvil-del-29-de-noviembre-de-2026).
 

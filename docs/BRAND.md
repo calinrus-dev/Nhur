@@ -6,9 +6,11 @@
 
 **Lema:** Tus pasiones tienen un lugar.
 
-**Descripción corta:** La red social donde tus intereses se convierten en lugares compartidos.
+**Descripción corta:** Una red social de código abierto para crear tu comunidad, sobre lo que sea.
 
-**Presentación:** Nhur reúne a personas que quieren vivir lo que les apasiona con otros. Descubre Entornos con personalidad propia, conversa en sus Canales y da forma a tus ideas con Entradas que pueden crecer contigo. Cada lugar tiene su cultura; tú eliges cómo formar parte de ella.
+**Presentación:** Nhur reúne a personas que quieren vivir lo que les apasiona con otros. Crea un Entorno con personalidad propia o entra en uno, conversa en sus Canales y guarda lo que hacéis en Entradas y wikis. Cada lugar tiene su cultura, y lo que construís os lo podéis llevar.
+
+**Cómo se cuenta:** primero la comunidad, después las herramientas. Los ejemplos mezclan temas distintos: estudio, música, juegos, arte, una serie, rol. El rol es uno de ellos y no abre la lista ni ocupa todas las capturas. «Llevarte tus cosas» se dice junto a lo que hoy se puede copiar, sin prometer más.
 
 ## Texto para una futura landing
 
@@ -21,9 +23,11 @@
 **Acción de lanzamiento:** Conocer Nhur. Usarla mientras no exista registro público; no ofrecer una lista de espera sin un flujo real.
 
 **Tres argumentos:**
-- Un lugar con personalidad: estética, normas y Canales que expresan cada Entorno.
+- Un lugar con personalidad: estética, normas y Canales que expresan cada Entorno, sea de lo que sea.
 - Ideas que permanecen: guías, relatos, wikis y proyectos hechos con Smart Blocks.
-- Tu identidad, en contexto: un perfil global y formas de expresarte en cada lugar.
+- Tuyo de verdad: una copia de tu comunidad o de tu cuenta cuando quieras, y código abierto para montar tu propia instancia.
+
+La identidad según el sitio, con un perfil global y otro en cada Entorno, se cuenta dentro del primero.
 
 ## Suscripciones
 

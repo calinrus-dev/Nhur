@@ -8,6 +8,8 @@ En diciembre de 2025 Amino cerró. No tuvimos una forma decente de sacar lo que 
 
 Amino también tenía problemas serios. Había moderación arbitraria, rincones muy mal llevados y gente muy joven con poca protección. No quiero reconstruir eso. Quiero que una comunidad vuelva a tener casa propia y que esta vez se pueda llevar sus cosas si la casa falla. Que alguien pueda fallar me incluye a mí, y por eso el código es abierto.
 
+Yo venía del rol, pero Nhur es para cualquier comunidad. El rol tiene sus herramientas, y quien quiera montar un sitio para estudiar, hablar de música o enseñar lo que dibuja tiene que poder hacerlo sin sentir que ha entrado en la app de otra gente.
+
 Abajo está lo que promete Nhur, dónde se comprueba y qué no se cumple todavía. Revisado el 24 de diciembre de 2026. Si el código contradice esta página, es un fallo y se puede denunciar como tal. «Hoy» significa que está en el repositorio: las reglas más recientes del servidor tienen pruebas automáticas y se han usado en un servicio alojado con cuentas de prueba, pero todavía no con personas reales.
 
 ## Tu comunidad es tuya

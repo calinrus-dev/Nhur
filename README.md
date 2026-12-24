@@ -2,17 +2,19 @@
 
 [Español](README.es.md)
 
-Nhur is a social network for communities that make things together: roleplay groups, fandoms, illustrators, writers, small hobbies. Each community gets a **Space** (an *Entorno* in the app) with its own look, rules, roles, channels, posts and wiki.
+Nhur is an open-source social network for communities. Start one about whatever you share with other people: a game, a band, a language, a series, drawing, a hobby nobody around you has. Each community gets a **Space** (an *Entorno* in the app) with its own look, rules, roles, channels, posts and wiki, and it can take a copy of its things and leave.
+
+The tools adapt to the community. A study group can live on its wiki and its daily check-in, an art club on its gallery, and a roleplay group on characters, narration and dice.
 
 It runs on Android, iOS and the web from one Expo and TypeScript codebase. The interface is in Spanish.
 
 > **In development. There is no public release and no public server.** You can run a local demo today. Connecting real people still needs work, listed below.
 
-![Home of a roleplay Space, with its own colours, type and cover](docs/media/space-home.webp)
+![Home of a pixel art Space, with its channels, its streak and its own type and cover](docs/media/space-home.webp)
 
-| Roleplay chat | Global | Space studio |
+| Space studio | Global | A roleplay channel |
 | --- | --- | --- |
-| ![Characters talking in an inn, a dice roll and bubbles with their own light](docs/media/chat-mask.webp) | ![Feed with a story, its cover and who wrote it](docs/media/global-feed.webp) | ![Live preview of a Space above a grid of themes](docs/media/space-studio.webp) |
+| ![Live preview of a Space above a grid of themes](docs/media/space-studio.webp) | ![Feed with a story, its cover and who wrote it](docs/media/global-feed.webp) | ![Characters talking in an inn, a dice roll and bubbles with their own light](docs/media/chat-mask.webp) |
 
 [Why it exists](docs/PHILOSOPHY.md) · [Architecture](docs/ARCHITECTURE.md) · [Run your own](docs/SELF_HOSTING.md) · [Contributing](CONTRIBUTING.md) · [Status, in Spanish](PROGRESS.md)
 
@@ -29,13 +31,13 @@ npm run web
 
 Open the address that Expo prints, normally `http://localhost:8081`, and choose **Explorar Nhur**. The demo comes with sample Spaces, people and conversations. What you do stays in that browser. If the screen asks for an email instead, you have a configured `apps/expo/.env`; choose **Mirar sin cuenta**.
 
-Some places to start: open a Space and its roleplay channel, put on a Mask and roll dice, write a post with blocks, or change the look of a Space. `/lab` shows every interface component with live themes.
+Some places to start: open a Space, write a post with blocks, change the look of a Space, or put on a Mask in a roleplay channel and roll dice. `/lab` shows every interface component with live themes.
 
 ## What works and what does not
 
 | Area | Today | Not yet |
 | --- | --- | --- |
-| Spaces | Design studio with 24 themes, ready-made starting points, home sections, levels, roles with a crest | Inviting by link |
+| Spaces | Design studio with 24 themes, starting points for seven kinds of community, home sections, levels, roles with a crest | Inviting by link |
 | Chat | Text, roleplay and voice channels, direct messages and groups, Masks, narration, dice, reactions, voice notes, long writing | Calls between people; the voice room is a local preview |
 | Posts and wiki | Block editor, library with folders, templates and packs to share, comments, polls, wiki with review | Photos and long text have limits when connected |
 | Identity | Profile with a wall, pinned things and its own look, another profile per Space, character sheets for Masks | A real way of checking an age |

@@ -4,7 +4,7 @@ Read the exact versioned docs at https://docs.expo.dev/versions/v57.0.0/ before 
 
 # Nhur — Agent Guide
 
-Nhur is a social platform for shared interests, belonging and creation, built with Expo SDK 57 and strict TypeScript. Read README.md, docs/PRODUCT.md, docs/EXPERIENCE_MAP.md, docs/ARCHITECTURE.md and PROGRESS.md first.
+Nhur is an open-source social network for communities of any kind, built with Expo SDK 57 and strict TypeScript. Roleplay is one supported use; do not make it the default in copy, examples or shared features. Read README.md, docs/PRODUCT.md, docs/EXPERIENCE_MAP.md, docs/ARCHITECTURE.md and PROGRESS.md first.
 
 ## Product language (repository-wide)
 
