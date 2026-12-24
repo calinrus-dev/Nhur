@@ -2,7 +2,7 @@
 
 Dónde vive cada cosa en Nhur, cómo se llega y qué crea cada botón. Si una pantalla contradice este documento, se corrige la pantalla. Decidido el 24 de diciembre de 2026.
 
-> La navegación del móvil se está replanteando: [qué se decide](ROADMAP.md#la-interfaz-definitiva). Hasta entonces, esto describe lo que hay.
+> La navegación nueva está decidida y sin construir: [una para todas las pantallas](decisions/0005-adaptive-navigation.md). Hasta que esté en la app, esto describe lo que hay.
 
 ## La idea en tres frases
 
